@@ -36,6 +36,8 @@ for s in st:
             for c in q.get("conceitos", []):
                 if not c.get("palavras") or not c.get("pista"): e(f"{w}: conceito sem palavras ou pista")
                 if "essencial" in c and not isinstance(c["essencial"], bool): e(f"{w}: essencial não é true/false")
+            for x in q.get("erros", []):
+                if not x.get("palavras") or not x.get("pista"): e(f"{w}: erro sem palavras ou pista")
         else: e(f"{w}: tipo {t} desconhecido")
     if s["qs"] and s["qs"][-1]["t"] != "txt" and s["id"] not in ("cromos",): e(f"{i}: não acaba numa pergunta escrita")
 for f in sorted(os.listdir(os.path.join(raiz, "img"))):

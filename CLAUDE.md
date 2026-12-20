@@ -8,7 +8,7 @@ Todo o texto da aplicação é em português de Portugal (pequeno-almoço, autoc
 
 ## Estado atual
 
-O site está publicado no GitHub Pages desde 2026-12-20. Tem 26 histórias (12 textos e 14 problemas). As 20 histórias acrescentadas a 2026-12-20 foram escritas por agentes e revistas por uma professora de Português, um professor de Matemática, um revisor de ilustrações e dois validadores do corretor, que testaram mais de 400 respostas inventadas às cegas.
+O site está publicado no GitHub Pages desde 2026-12-20. Tem 61 histórias: 22 de Português, 24 de Matemática e 15 de Estudo do Meio. As 20 histórias acrescentadas a 2026-12-20 foram escritas por agentes e revistas por uma professora de Português, um professor de Matemática, um revisor de ilustrações e dois validadores do corretor, que testaram mais de 400 respostas inventadas às cegas.
 
 - Repositório público: `https://github.com/Eguerraa/lerepensar`, branch `main`.
 - Site: `https://eguerraa.github.io/lerepensar/` (GitHub Pages, branch `main`, pasta `/`). Cada push para `main` publica de novo em cerca de um minuto.
@@ -17,7 +17,9 @@ O site está publicado no GitHub Pages desde 2026-12-20. Tem 26 histórias (12 t
 
 Falta fazer:
 
-1. Em curso (plano aprovado a 2026-12-20): 15 histórias de Estudo do Meio (corpo humano, animais e plantas, 5 por nível), mais 10 de Português (poema, texto dramático, banda desenhada, notícia, carta, texto descritivo, conto tradicional, vocabulário pelo contexto) e mais 10 de Matemática (temas das Aprendizagens Essenciais de 2026 que ainda faltam; ajuda pelas fases do livro PLIM! Aprendo a Resolver Problemas: o que sabes, o que te perguntam, escolhe uma estratégia, confirma). Mesmo processo de autores, professores revisores, revisor de ilustrações e validadores do corretor.
+1. Em curso: revisão de UX e UI (experiência da criança, aspeto visual, responsividade) por três agentes, com propostas a aplicar ao `index.html`.
+
+O 2.º lote (35 histórias, 2026-12-20) seguiu as Aprendizagens Essenciais do 3.º ano de março de 2026. Nos problemas, a ajuda segue as fases do livro PLIM! Aprendo a Resolver Problemas (o que sabes, o que te perguntam, escolhe uma estratégia, confirma), sem copiar enunciados. As páginas do livro não estão online.
 2. Limpeza: a pasta antiga `~/Dev/ler-e-pensar` (versão Docker abandonada) tem uma chave SSH em `.deploy/` que já não é precisa. Perguntar ao Emanuel antes de apagar. Se a chave `claude-ler-e-pensar` chegou a ser autorizada na máquina Spaceship, deve ser retirada de lá.
 
 ## Ficheiros
@@ -34,6 +36,7 @@ Falta fazer:
 - Menu inicial: nome da criança, três cartões de disciplina (Português, Matemática, Estudo do Meio) com as estrelas e o nível de cada uma, e as últimas histórias feitas. Uma disciplina sem histórias aparece como "Em breve". As disciplinas estão em `AREAS` no `index.html`.
 - Página da disciplina: histórias agrupadas por nível, estrelas por história, botão "Mudar de disciplina".
 - Níveis: 1 Fácil, 2 Médio, 3 Difícil (campo `lv`), contados dentro de cada disciplina. Um nível abre quando todas as histórias do nível anterior, da mesma disciplina, têm pelo menos 2 estrelas. Ao desbloquear aparece, por exemplo: "Passaste o nível Fácil de Português! Agora vamos melhorar um bocadinho: o nível Médio está desbloqueado."
+- História: o texto e a imagem ficam sempre à vista enquanto a criança faz scroll nas perguntas (pedido do Emanuel). Em ecrãs largos, o painel do texto acompanha o scroll e tem scroll próprio. Até 820 px, fica preso no topo com metade da altura do ecrã e o botão "Esconder o texto" encolhe-o. Ao responder, a página é redesenhada sem perder o sítio do texto.
 - Pontos por pergunta: 2 à primeira tentativa, 1 à segunda, 0 depois. Com ajuda, no máximo 1 ponto. À terceira tentativa errada mostra a resposta certa (nas escritas, "Uma boa resposta seria: …"). As estrelas da história são `round(pontos / máximo × 3)`.
 - "Preciso de ajuda": cada clique mostra mais um passo do campo `ajuda`.
 - "Ouvir a história": `speechSynthesis` do browser, com voz pt-PT se existir.
@@ -64,7 +67,7 @@ Tipos de pergunta (todas têm `t`, `q` e `ajuda`, uma lista de passos):
 |---|---|---|
 | `mc` | `o` (opções), `a` (índice da certa) | escolha |
 | `num` | `a` (número), `unit` | lê o número: "24", "24 cromos", "0,75", "3 500". Se a criança escrever a conta ("6 x 7 = 42", "24 = 4 x 6", "6 semanas são 42 dias"), lê o lado do "=" (ou "dá", "deu", "são", "fica") que não tem conta. Com `unit` em euros, aceita "1 euro e 55 cêntimos", "1€55", "1 e 55" e "155 cêntimos". Por extenso ("três") não lê e pede algarismos sem contar tentativa |
-| `hora` | `a` ("18:45") | aceita "18h45", "18:45", "18 e 45", "18 horas e 45", "18 e meia", "meio-dia", e a conta "17h30 + 1h15 = 18h45". Se não perceber a hora, pede o formato sem contar tentativa |
+| `hora` | `a` ("18:45") | aceita "18h45", "18:45", "18 e 45", "18h e 45", "18 horas e 45", "18 e meia", "meio-dia", "10 menos um quarto", "um quarto para as 10", e a conta "17h30 + 1h15 = 18h45". Se não perceber a hora, pede o formato sem contar tentativa |
 | `txt` | `model`, `conceitos`, `minimo`, `exemplos` | corretor local, ver abaixo |
 
 Pergunta escrita:
@@ -90,11 +93,12 @@ A decisão é sempre imediata, certo ou errado. O Emanuel recusou explicitamente
 
 1. Normaliza o texto: minúsculas, sem acentos, "+" passa a "mais". As palavras são procuradas em duas versões da resposta: uma com as horas juntas ("1 hora e 15", "17h e 30", "17 e 30" passam a "1h15", "17h30") e outra sem essa junção e com as unidades coladas separadas ("1h" passa a "1 hora", "15min" a "15 minutos"), para não perder "1 hora" nem "15 minutos".
 2. Se a resposta for quase igual à pergunta: errado ("Copiaste a pergunta…").
-3. Para cada conceito, procura qualquer uma das `palavras`. Aceita erros de ortografia (distância de Levenshtein 1 em palavras com 5 a 7 letras, 2 em palavras com 8 ou mais), variações no fim da palavra (molhado, molhada, molhados) e expressões de várias palavras. Palavras com 3 letras ou menos só contam se forem exatamente iguais. Números só contam se forem iguais ou tiverem a unidade colada ("15min", "18h45min", "200m" batem com "15", "18h45", "200"). Este último ponto foi um erro real: uma resposta certa do treino com "15min" deu errado.
-4. Se faltar um conceito com `"essencial": true`: errado, com a pista desse conceito.
-5. Certo e completo se encontrar pelo menos `minimo` conceitos, ou se a semelhança com o `model` ou os `exemplos` (Dice de trigramas) for de 0,62 ou mais.
-6. Parcial se tiver os essenciais e pelo menos um conceito, sem chegar ao `minimo`. Conta como certa, com os pontos todos (decisão do Emanuel), e mostra "Está certo! Uma resposta completa seria assim: " seguido do `model`.
-7. Caso contrário, errado, com a `pista` do primeiro conceito em falta ("Quase!" se encontrou algum conceito, "Ainda não." se não encontrou nenhum).
+3. Para cada conceito, procura qualquer uma das `palavras`. Aceita erros de ortografia (distância de Levenshtein 1 em palavras com 5 a 7 letras, 2 em palavras com 8 ou mais), variações no fim da palavra (molhado, molhada, molhados) e expressões de várias palavras. "<" e ">" passam a "menor que" e "maior que". Palavras com 3 letras ou menos só contam se forem exatamente iguais. Números só contam se forem iguais ou tiverem a unidade colada ("15min", "18h45min", "200m" batem com "15", "18h45", "200"). Este último ponto foi um erro real: uma resposta certa do treino com "15min" deu errado.
+4. Ideias erradas: se a resposta tiver uma expressão de `erros` (lista de `{"palavras": [...], "pista": "..."}`), é errado e aparece "Cuidado!" com a pista. Por exemplo "a cobra rasteja com as patas". Estas expressões aceitam erros de ortografia em cada palavra. Usar só expressões específicas da ideia errada, que não apareçam em respostas certas nem em negações.
+5. Se faltar um conceito com `"essencial": true`: errado, com a pista desse conceito.
+6. Certo e completo se encontrar pelo menos `minimo` conceitos, ou se a semelhança com o `model` ou os `exemplos` (Dice de trigramas) for de 0,62 ou mais.
+7. Parcial se tiver os essenciais e pelo menos um conceito, sem chegar ao `minimo`. Conta como certa, com os pontos todos (decisão do Emanuel), e mostra "Está certo! Uma resposta completa seria assim: " seguido do `model`.
+8. Caso contrário, errado, com a `pista` do primeiro conceito em falta ("Quase!" se encontrou algum conceito, "Ainda não." se não encontrou nenhum).
 
 Regra para as perguntas escritas: se o corretor espera uma justificação, a pergunta tem de a pedir de forma explícita ("Explica porquê.", "Que conta fizeste e com que números?", "O que é e para que serve?"). Foi o erro corrigido em dezembro de 2026: a pergunta da Pipoca só perguntava o que a avó quis dizer e o corretor exigia que a criança dissesse que o Tomás ficou molhado. Marcar como `essencial` o conceito sem o qual a resposta está errada (quem, o quê). A justificação não é essencial. Se a pergunta tem duas partes igualmente válidas, nenhuma é essencial.
 
@@ -102,42 +106,77 @@ Casos testados: "o tomas tambem ficou todo molhdo" dá certo. "Que o Tomás tamb
 
 ## Histórias atuais
 
-| Nível | id | Título | Tipo |
+| Disciplina | Nível | id | Título |
 |---|---|---|---|
-| 1 | pipoca | O Tomás e a Pipoca | Texto |
-| 1 | cromos | Os cromos da Maria | Problema |
-| 1 | horta | A horta da avó Rosa | Texto |
-| 1 | macas | As maçãs do lanche | Problema |
-| 1 | convite | O convite da Leonor | Texto |
-| 1 | mealheiro | O mealheiro do Rui | Problema |
-| 1 | novelo | O Bolinhas e o novelo | Texto |
-| 1 | ovos | Os ovos da quinta | Problema |
-| 2 | golfinhos | Os golfinhos | Texto |
-| 2 | pizza | A pizza do jantar | Problema |
-| 2 | abelhas | As abelhas | Texto |
-| 2 | festa | A festa de anos | Problema |
-| 2 | panquecas | A receita das panquecas | Texto |
-| 2 | calendario | As férias da Páscoa | Problema |
-| 2 | apagao | A noite em que faltou a luz | Texto |
-| 2 | corrida | A corrida da escola | Problema |
-| 2 | carta | Uma carta para o avô | Texto |
-| 2 | sumos | O sabor preferido | Problema |
-| 3 | treino | O treino de futebol | Problema |
-| 3 | visita | A visita de estudo | Problema |
-| 3 | amendoeiras | A lenda das amendoeiras | Texto |
-| 3 | mercado | As compras no mercado | Problema |
-| 3 | tartaruga | A tartaruga que voltou ao mar | Texto |
-| 3 | canteiro | O canteiro da escola | Problema |
-| 3 | cigarra | A cigarra e a formiga | Texto |
-| 3 | mochilas | O peso das mochilas | Problema |
+| Português | 1 | pipoca | O Tomás e a Pipoca |
+| Português | 1 | horta | A horta da avó Rosa |
+| Português | 1 | convite | O convite da Leonor |
+| Português | 1 | novelo | O Bolinhas e o novelo |
+| Português | 1 | poema | A chuva |
+| Português | 1 | bd | No recreio |
+| Português | 1 | postal | Um postal das férias |
+| Português | 2 | golfinhos | Os golfinhos |
+| Português | 2 | abelhas | As abelhas |
+| Português | 2 | panquecas | A receita das panquecas |
+| Português | 2 | apagao | A noite em que faltou a luz |
+| Português | 2 | carta | Uma carta para o avô |
+| Português | 2 | noticia | A feira do livro da escola |
+| Português | 2 | avo | O meu avô |
+| Português | 2 | galo | A lenda do galo de Barcelos |
+| Português | 2 | macaca | O jogo da macaca |
+| Português | 3 | amendoeiras | A lenda das amendoeiras |
+| Português | 3 | tartaruga | A tartaruga que voltou ao mar |
+| Português | 3 | cigarra | A cigarra e a formiga |
+| Português | 3 | sopa | A sopa de pedra |
+| Português | 3 | pastor | O pastor mentiroso |
+| Português | 3 | diario | O diário da Madalena |
+| Matemática | 1 | cromos | Os cromos da Maria |
+| Matemática | 1 | macas | As maçãs do lanche |
+| Matemática | 1 | mealheiro | O mealheiro do Rui |
+| Matemática | 1 | ovos | Os ovos da quinta |
+| Matemática | 1 | espetadas | As espetadas de fruta |
+| Matemática | 1 | biblioteca | Os livros da biblioteca |
+| Matemática | 1 | relogio | O relógio da sala |
+| Matemática | 2 | pizza | A pizza do jantar |
+| Matemática | 2 | festa | A festa de anos |
+| Matemática | 2 | calendario | As férias da Páscoa |
+| Matemática | 2 | corrida | A corrida da escola |
+| Matemática | 2 | sumos | O sabor preferido |
+| Matemática | 2 | semanas | Sete dias, oito patas |
+| Matemática | 2 | caminhada | A caminhada de um quilómetro |
+| Matemática | 2 | colar | O colar de contas |
+| Matemática | 2 | grafico | Os animais da quinta pedagógica |
+| Matemática | 3 | treino | O treino de futebol |
+| Matemática | 3 | visita | A visita de estudo |
+| Matemática | 3 | mercado | As compras no mercado |
+| Matemática | 3 | canteiro | O canteiro da escola |
+| Matemática | 3 | mochilas | O peso das mochilas |
+| Matemática | 3 | chocolates | Os chocolates repartidos |
+| Matemática | 3 | compras | A lista de compras com 40 euros |
+| Matemática | 3 | azulejos | Os azulejos da parede |
+| Estudo do Meio | 1 | digestao | A viagem da sandes |
+| Estudo do Meio | 1 | sentidos | Os cinco sentidos |
+| Estudo do Meio | 1 | revestimento | Penas, pelos e escamas |
+| Estudo do Meio | 1 | locomocao | Quem anda, quem voa, quem nada |
+| Estudo do Meio | 1 | partes | As partes da planta |
+| Estudo do Meio | 2 | respirar | Ar para dentro, ar para fora |
+| Estudo do Meio | 2 | coracao | O coração é uma bomba |
+| Estudo do Meio | 2 | comer | O que comem os animais? |
+| Estudo do Meio | 2 | feijao | O feijão que cresceu no algodão |
+| Estudo do Meio | 2 | precisa | Do que precisa uma planta? |
+| Estudo do Meio | 3 | esqueleto | Ossos, músculos e uma queda |
+| Estudo do Meio | 3 | nascer | Nascer de um ovo ou da barriga da mãe |
+| Estudo do Meio | 3 | cadeia | Quem come quem? |
+| Estudo do Meio | 3 | flor | Da flor ao fruto |
+| Estudo do Meio | 3 | folhas | As folhas fabricam alimento |
 
-Os níveis ficaram com 8, 10 e 8 histórias. O professor de Matemática trocou de nível `sumos` (para o 2) e `mercado` (para o 3).
+Os professores trocaram de nível `sumos` (para o 2) e `mercado` (para o 3) no 1.º lote, e `chocolates` (para o 3) e `grafico` (para o 2) no 2.º lote.
 
 ## Como acrescentar uma história
 
 1. Juntar um objeto ao `stories.json` com `id` único, `lv`, `kind` e `area`.
 2. Cada pergunta tem de ter solução e `ajuda` com 2 a 4 passos. Nos problemas, a ajuda decompõe o problema como um adulto faria ao lado da criança: "Pega numa folha e escreve…", "Desenha…", "Primeiro soma a hora, depois os minutos…". Nunca dá a resposta final no último passo.
-3. Nas perguntas `txt`, definir `conceitos` com muitos sinónimos (palavras de uma criança de 8 anos), `essencial` onde fizer falta, `minimo`, 2 ou 3 `exemplos` e uma `pista` por conceito. A pergunta pede de forma explícita tudo o que o corretor exige. Testar o corretor com respostas certas mal escritas, parciais e erradas.
+3. Nas perguntas `txt`, definir `conceitos` com muitos sinónimos (palavras de uma criança de 8 anos), `essencial` onde fizer falta, `erros` para as ideias erradas mais prováveis, `minimo`, 2 ou 3 `exemplos` e uma `pista` por conceito. A pergunta pede de forma explícita tudo o que o corretor exige. Testar o corretor com respostas certas mal escritas, parciais e erradas.
 4. Fazer uma ilustração SVG nova em `img/<id>.svg`, 640×400, no mesmo estilo das outras: formas planas, céu com gradiente, personagens com cara simples, cores vivas. Nas linhas abertas (`path` com `q`/`l`) usar sempre `fill="none"`.
 5. Juntar casos de teste a `tests/casos.json` (certas, mal escritas, parciais e erradas) e correr os quatro testes de `tests/`. Testar localmente com `python3 -m http.server 8000`.
 

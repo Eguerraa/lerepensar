@@ -81,10 +81,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 
 <style>
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-.reader{background:var(--card);border-radius:24px;overflow:hidden;position:sticky;top:12px}
-.reader .pic{background:#e9f6ff}
-.reader .pic img{width:100%;display:block}
-.reader .txt{padding:16px 22px 22px;font-size:19px;line-height:1.7}
+.reader{background:var(--card);border-radius:24px;overflow:hidden;position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+/* o texto fica sempre à vista: o painel acompanha o scroll e, se o texto for comprido, tem o seu próprio scroll */
+.reader .pic{background:#e9f6ff;flex:0 0 auto}
+.reader .pic img{width:100%;display:block;max-height:30vh;object-fit:cover}
+.reader .txt{padding:16px 22px 22px;font-size:19px;line-height:1.7;overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+.reader .txt p{white-space:pre-line} /* versos de um poema separados por \n */
 .reader h2{font-size:34px;margin-bottom:6px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
 .qs{display:flex;flex-direction:column;gap:16px}
@@ -112,7 +114,14 @@ textarea{width:100%;min-height:96px;font-size:18px;padding:10px 12px;border-radi
 .adult.show{display:flex}
 .adult .y{background:var(--ok);color:#fff}.adult .n{background:var(--no);color:#fff}
 .pts{float:right;color:var(--sun);font-size:22px}
-@media(max-width:820px){.story{grid-template-columns:1fr}.reader{position:static}}
+#mini{display:none}
+/* ecrãs estreitos: o texto fica preso no topo, com altura limitada, e pode encolher para dar espaço às perguntas */
+@media(max-width:820px){.story{grid-template-columns:1fr}
+  .reader{top:0;z-index:5;max-height:50vh;max-height:50dvh;border-radius:0 0 22px 22px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .reader .pic img{max-height:13vh}.reader h2{font-size:22px}.reader .txt{padding:10px 16px 14px;font-size:18px}
+  .reader .bar{margin:4px 0 8px;gap:8px}.reader .bar button{min-height:40px;padding:6px 12px;font-size:15px;border-radius:12px}
+  #mini{display:inline-flex}
+  .reader.min .pic,.reader.min .txt>p,.reader.min .txt>.tag{display:none}.reader.min .txt{overflow:visible}.reader.min h2{font-size:20px}}
 </style>
 
 <style>
@@ -135,7 +144,7 @@ let STORIES=[];
 const LEVELS=[{n:1,name:'Fácil',txt:'Para começar. Histórias curtas e perguntas de escolha.'},{n:2,name:'Médio',txt:'Mais números e mais respostas escritas.'},{n:3,name:'Difícil',txt:'Problemas com vários passos e horas.'}];
 const AREAS=[{id:'portugues',name:'Português',cor:'#e8660c',img:'carta',txt:'Lê histórias, cartas, notícias e poemas e responde às perguntas.'},
   {id:'matematica',name:'Matemática',cor:'#1f9d55',img:'mealheiro',txt:'Resolve problemas com contas, dinheiro, horas e medidas.'},
-  {id:'estudo',name:'Estudo do Meio',cor:'#1d6fb8',img:'abelhas',txt:'Descobre o corpo humano, os animais e as plantas.'}];
+  {id:'estudo',name:'Estudo do Meio',cor:'#1d6fb8',img:'partes',txt:'Descobre o corpo humano, os animais e as plantas.'}];
 const areaOf=s=>s.area||(s.kind==='Problema'?'matematica':'portugues');
 const areaById=id=>AREAS.find(a=>a.id===id)||AREAS[0];
 const inArea=a=>STORIES.filter(s=>areaOf(s)===a);
@@ -147,29 +156,36 @@ const PRAISE=['Muito bem','Excelente','Boa','Fantástico','Isso mesmo','És um c
 const RETRY=['Quase! Tenta outra vez.','Ainda não. Lê outra vez o texto.','Não é bem isso. Tu consegues!'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
-let S={view:'menu',area:null,sid:null,name:'',ans:{},best:{}};
+let S={view:'menu',area:null,sid:null,name:'',ans:{},best:{},mini:false};
 let hist=[],ptVoice=null;
 const RKEY='lep-resultados';
 function loadResults(){try{return JSON.parse(localStorage.getItem(RKEY)||'[]')}catch(e){return []}}
 function saveResult(row){const all=loadResults();all.push(row);try{localStorage.setItem(RKEY,JSON.stringify(all.slice(-200)))}catch(e){}return row}
 
 /* Corretor local das respostas escritas: ideias-chave, sinónimos, tolerância a erros e exemplos */
-const base=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\+/g,' mais ');
+const base=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\+/g,' mais ').replace(/</g,' menor que ').replace(/>/g,' maior que ');
 const clean=t=>t.replace(/[^a-z0-9h\s]/g,' ').replace(/\s+/g,' ').trim();
 /* horas juntas: 17h30, 17:30, 17h e 30, 17 horas e 30, 17 e 30 passam a 17h30 */
 const norm=t=>clean(base(t).replace(/(\d+)\s*(?:h\s*e?|:|horas?\s*e?)\s*(\d+)/g,'$1h$2').replace(/\b(\d{1,2})\s+e\s+(\d{2})\b/g,'$1h$2'));
 /* sem juntar as horas, com as unidades coladas separadas: 1h passa a "1 hora", 15min a "15 minutos" */
 const normPlain=t=>clean(base(t).replace(/(\d+)\s*h(?![a-z0-9])/g,'$1 hora').replace(/(\d+)\s*min(?:utos?)?(?![a-z])/g,'$1 minutos'));
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
-function hasWord(tokens,text,w){const k=norm(w);if(!k)return false;if(k.includes(' '))return(' '+text+' ').includes(' '+k+' ');
-  return tokens.some(t=>{if(t===k)return true;if(/\d/.test(k))return t.startsWith(k)&&/^[a-z]{1,8}$/.test(t.slice(k.length));if(k.length<=3)return false;if(k.length>=5&&t.startsWith(k.slice(0,k.length-1))&&t.length<=k.length+3)return true;const tol=k.length>=8?2:k.length>=5?1:0;return tol>0&&lev(t,k)<=tol})}
+/* uma palavra da resposta bate com uma palavra-chave: igual, com a unidade colada (15min), com outro fim (molhado, molhada) ou com erros de ortografia */
+function matchTok(t,k){if(t===k)return true;if(/\d/.test(k))return t.startsWith(k)&&/^[a-z]{1,8}$/.test(t.slice(k.length));if(k.length<=3)return false;if(k.length>=5&&t.startsWith(k.slice(0,k.length-1))&&t.length<=k.length+3)return true;const tol=k.length>=8?2:k.length>=5?1:0;return tol>0&&lev(t,k)<=tol}
+/* expressões de várias palavras: iguais; nas ideias erradas (erros), palavras seguidas com a mesma tolerância ("rastega com as patas") */
+function hasWord(tokens,text,w,fuzzy){const k=norm(w);if(!k)return false;if(k.includes(' ')){if(!fuzzy)return(' '+text+' ').includes(' '+k+' ');const ks=k.split(' ');for(let i=0;i+ks.length<=tokens.length;i++)if(ks.every((x,j)=>matchTok(tokens[i+j],x)))return true;return false}
+  return tokens.some(t=>matchTok(t,k))}
 function tri(s){const x='  '+s+' ',m=new Map();for(let i=0;i<x.length-2;i++){const g=x.slice(i,i+3);m.set(g,(m.get(g)||0)+1)}return m}
 function dice(a,b){const A=tri(a),B=tri(b);let n=0,ta=0,tb=0;A.forEach(v=>ta+=v);B.forEach(v=>tb+=v);A.forEach((v,g)=>n+=Math.min(v,B.get(g)||0));return ta+tb?2*n/(ta+tb):0}
 const GOOD=['Muito bem! Percebeste a ideia principal.','Excelente resposta!','Isso mesmo, explicaste muito bem!','Boa! Leste com atenção.'];
 function gradeText(q,resposta){
   const text=norm(resposta),plain=normPlain(resposta),tk=text.split(' ').filter(Boolean),pk=plain.split(' ').filter(Boolean);
   if(dice(text,norm(q.q))>0.8)return{certo:false,feedback:'Copiaste a pergunta. Agora escreve a resposta por palavras tuas.'};
-  const groups=(q.conceitos||[]).map(c=>({pista:c.pista,essencial:!!c.essencial,ok:c.palavras.some(w=>hasWord(tk,text,w)||hasWord(pk,plain,w))}));
+  const tem=w=>hasWord(tk,text,w)||hasWord(pk,plain,w);
+  /* ideias erradas conhecidas ("a cobra rasteja com as patas"): a resposta está errada e a pista explica porquê */
+  const temErro=w=>hasWord(tk,text,w,true)||hasWord(pk,plain,w,true);
+  for(const e of q.erros||[])if(e.palavras.some(temErro))return{certo:false,feedback:'Cuidado! '+e.pista};
+  const groups=(q.conceitos||[]).map(c=>({pista:c.pista,essencial:!!c.essencial,ok:c.palavras.some(tem)}));
   const found=groups.filter(g=>g.ok).length,need=q.minimo||groups.length;
   const ex=Math.max(0,...[q.model,...(q.exemplos||[])].map(e=>dice(text,norm(e))));
   const falta=groups.find(g=>g.essencial&&!g.ok)||groups.find(g=>!g.ok);
@@ -251,10 +267,11 @@ function renderStory(){
   const {pts,max}=starsFor(st);
   const allDone=st.qs.every((q,i)=>(S.ans[st.id]||{})[i]?.done);
   $('#app').innerHTML=`<div class="bar"><button class="ghost" id="back">Voltar às histórias</button></div>
-  <div class="story"><section class="reader"><div class="pic"><img src="img/${esc(st.img||'capa')}.svg" alt=""></div><div class="txt"><span class="tag ${tagClass(st)}">${esc(st.kind)}</span><h2>${esc(st.title)}</h2><div class="bar"><button class="ghost" id="ouvir" hidden>Ouvir a história</button></div>${st.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div></section>
+  <div class="story"><section class="reader ${S.mini?'min':''}"><div class="pic"><img src="img/${esc(st.img||'capa')}.svg" alt=""></div><div class="txt"><span class="tag ${tagClass(st)}">${esc(st.kind)}</span><h2>${esc(st.title)}</h2><div class="bar"><button class="ghost" id="ouvir" hidden>Ouvir a história</button><button class="ghost" id="mini" aria-expanded="${S.mini?'false':'true'}">${S.mini?'Mostrar o texto':'Esconder o texto'}</button></div>${st.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div></section>
   <section class="qs"><p style="margin:0;font-weight:800">Pontos: ${pts} de ${max}</p>${st.qs.map((q,i)=>qHTML(q,i,st)).join('')}${allDone?`<button class="big" id="fin">Ver o resultado</button>`:''}</section></div>`;
   $('#back').onclick=()=>{S.area=areaOf(st);S.view='area';snap();render()};
   if($('#fin'))$('#fin').onclick=finish;
+  $('#mini').onclick=()=>{S.mini=!S.mini;renderKeep(-1)};
   setupTTS(st);
   document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>checkMC(st,+b.dataset.q,+b.dataset.o));
   document.querySelectorAll('[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=+f.dataset.f;const v=$(`#in-${st.id}-${i}`).value;st.qs[i].t==='txt'?checkTxt(st,i,v):checkVal(st,i,v)});
@@ -265,7 +282,7 @@ function rec(st,i){S.ans[st.id]=S.ans[st.id]||{};return S.ans[st.id][i]=S.ans[st
 function right(st,i,extra){const a=rec(st,i);a.tries++;a.done=true;a.pts=a.tries===1?2:a.tries===2?1:0;if(a.help&&a.pts>1)a.pts=1;a.msg=(extra||pick(PRAISE)+nm()+'!')+(a.pts?'':' Já sabes a resposta para a próxima vez.');a.msgc='ok';snap();renderKeep(i)}
 function wrong(st,i,m){const a=rec(st,i);a.tries++;if(a.tries>=3){a.done=true;a.pts=0;a.msg=(st.qs[i].t==='txt'?'Uma boa resposta seria: ':'A resposta certa é: ')+answerText(st.qs[i])+(st.qs[i].t==='txt'?'':'.')+' Para a próxima já sabes!';a.msgc='no'}else{a.msg=m||pick(RETRY);a.msgc='no'}snap();renderKeep(i)}
 function answerText(q){return q.t==='txt'?q.model:q.t==='mc'?q.o[q.a]:q.t==='hora'?q.a.replace(':','h'):(/euro/.test(q.unit||'')&&!Number.isInteger(q.a)?q.a.toFixed(2):String(q.a)).replace('.',',')+' '+(q.unit||'')}
-function renderKeep(i){const y=scrollY;renderStory();scrollTo(0,y);const el=$('#q-'+(i+1))||$('#fin');}
+function renderKeep(i){const y=scrollY,tx=$('.reader .txt'),t=tx?tx.scrollTop:0;renderStory();scrollTo(0,y);const nt=$('.reader .txt');if(nt)nt.scrollTop=t} /* mantém o sítio do texto que a criança estava a ler */
 
 function checkMC(st,i,k){const q=st.qs[i];const a=rec(st,i);if(k===q.a)return right(st,i);a.wrong.push(k);wrong(st,i)}
 /* Se a criança escreve a conta ("6 x 7 = 42", "24 = 4 x 6", "6 semanas são 42 dias", "17h30 + 1h15 dá 18h45"), conta o lado do "=" (ou "dá", "deu", "são", "fica") que não tem conta */
@@ -279,7 +296,10 @@ function parseNum(v,unit){let s=semAcentos(lastPart(v));
   s=s.replace(/(\d)[ .](?=\d{3}(?!\d))/g,'$1').replace(',','.'); /* 3 500 e 3.500 são 3500 */
   const m=s.match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN}
 function parseHora(v){const s=semAcentos(lastPart(v));if(/meio[\s-]*dia/.test(s))return 12*60;
-  const m=s.match(/(\d{1,2})\s*(?:horas?\s*e?|h|:|\.|e)?\s*(\d{1,2})?/);if(!m)return null;
+  /* "10 menos um quarto", "um quarto para as 10", "10 menos 5", "5 para as 10" */
+  const q=s.match(/(\d{1,2})\s*(?:h|horas?)?\s*menos\s+(um\s+quarto|\d{1,2})/)||s.match(/(um\s+quarto|\d{1,2})\s*(?:minutos?\s*)?para\s+as\s+(\d{1,2})/);
+  if(q){const h=/menos/.test(q[0])?+q[1]:+q[2],m=/quarto/.test(q[0])?15:+(/menos/.test(q[0])?q[2]:q[1]);return (h*60-m+1440)%1440}
+  const m=s.match(/(\d{1,2})\s*(?:horas?\s*e?|h\s*e\b|h|:|\.|e)?\s*(\d{1,2})?/);if(!m)return null;
   const min=m[2]!==undefined?+m[2]:/e\s+meia/.test(s)?30:/e\s+um\s+quarto/.test(s)?15:0;return (+m[1])*60+min}
 function checkVal(st,i,v){
   const q=st.qs[i];const a=rec(st,i);a.val=v;
