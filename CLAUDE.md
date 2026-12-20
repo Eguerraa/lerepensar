@@ -17,7 +17,7 @@ O site está publicado no GitHub Pages desde 2026-12-20. Tem 61 histórias: 22 d
 
 Falta fazer:
 
-1. Em curso: revisão de UX e UI (experiência da criança, aspeto visual, responsividade) por três agentes, com propostas a aplicar ao `index.html`.
+1. Experimentar num aparelho real o que não se consegue simular aqui (os testes correram em Chromium, sem Safari): no iPhone ou iPad, responder errado com o teclado aberto e ver se o teclado fica aberto e o painel do texto à vista; o teclado do campo das horas (tem de ter "h" e ":"); o gesto de voltar do tablet; "Ouvir a história" com uma voz portuguesa.
 
 O 2.º lote (35 histórias, 2026-12-20) seguiu as Aprendizagens Essenciais do 3.º ano de março de 2026. Nos problemas, a ajuda segue as fases do livro PLIM! Aprendo a Resolver Problemas (o que sabes, o que te perguntam, escolhe uma estratégia, confirma), sem copiar enunciados. As páginas do livro não estão online.
 2. Limpeza: a pasta antiga `~/Dev/ler-e-pensar` (versão Docker abandonada) tem uma chave SSH em `.deploy/` que já não é precisa. Perguntar ao Emanuel antes de apagar. Se a chave `claude-ler-e-pensar` chegou a ser autorizada na máquina Spaceship, deve ser retirada de lá.
@@ -36,7 +36,10 @@ O 2.º lote (35 histórias, 2026-12-20) seguiu as Aprendizagens Essenciais do 3.
 - Menu inicial: nome da criança, três cartões de disciplina (Português, Matemática, Estudo do Meio) com as estrelas e o nível de cada uma, e as últimas histórias feitas. Uma disciplina sem histórias aparece como "Em breve". As disciplinas estão em `AREAS` no `index.html`.
 - Página da disciplina: histórias agrupadas por nível, estrelas por história, botão "Mudar de disciplina".
 - Níveis: 1 Fácil, 2 Médio, 3 Difícil (campo `lv`), contados dentro de cada disciplina. Um nível abre quando todas as histórias do nível anterior, da mesma disciplina, têm pelo menos 2 estrelas. Ao desbloquear aparece, por exemplo: "Passaste o nível Fácil de Português! Agora vamos melhorar um bocadinho: o nível Médio está desbloqueado."
-- História: o texto e a imagem ficam sempre à vista enquanto a criança faz scroll nas perguntas (pedido do Emanuel). Em ecrãs largos, o painel do texto acompanha o scroll e tem scroll próprio. Até 820 px, fica preso no topo com metade da altura do ecrã e o botão "Esconder o texto" encolhe-o. Ao responder, a página é redesenhada sem perder o sítio do texto.
+- História: o texto fica sempre legível enquanto a criança faz scroll nas perguntas (pedido do Emanuel). A imagem fica por cima, inteira, e sai com o scroll; o painel do texto fica preso e tem scroll próprio, com a última linha esbatida e a faixa "Continua ↓" quando há mais texto. O botão "Ver a imagem" abre a imagem inteira numa janela (para gráficos e relógios). Até 820 px de largura, o painel fica no topo e "Esconder o texto" encolhe-o. Ao responder, a página é redesenhada sem perder o sítio do texto, o foco volta ao campo se a resposta estiver errada (o teclado do telemóvel não fecha) e a página sobe só o necessário para se ver a mensagem.
+- O botão voltar do browser e o gesto de voltar do tablet andam entre história, disciplina e menu sem sair da aplicação (`pushState`/`popstate`).
+- Cores: cada disciplina tem a sua cor (variáveis `--c`, `--c-txt`, `--c-btn` com `body[data-cor]`), com contraste WCAG AA nos temas claro e escuro. Uma pergunta falhada 3 vezes fica com moldura neutra e o valor errado riscado.
+- A interface foi revista a 2026-12-20 por três agentes (experiência da criança e acessibilidade, aspeto visual, responsividade em 11 tamanhos de ecrã) e as propostas juntadas numa só versão. Relatórios no scratchpad dessa sessão.
 - Pontos por pergunta: 2 à primeira tentativa, 1 à segunda, 0 depois. Com ajuda, no máximo 1 ponto. À terceira tentativa errada mostra a resposta certa (nas escritas, "Uma boa resposta seria: …"). As estrelas da história são `round(pontos / máximo × 3)`.
 - "Preciso de ajuda": cada clique mostra mais um passo do campo `ajuda`.
 - "Ouvir a história": `speechSynthesis` do browser, com voz pt-PT se existir.

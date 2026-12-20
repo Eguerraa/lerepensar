@@ -2,22 +2,35 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Ler e pensar</title>
 <meta name="claude:search" content="Jogo de leitura para crianças do 3.º ano: a criança lê uma história ilustrada, ouve-a em voz alta e responde a perguntas de escolha múltipla, números e respostas escritas. Cada resposta é corrigida na hora, com estrelas, dicas e mensagens de parabéns ou de tentar outra vez. Parece um caderno de fichas de interpretação e problemas de matemática transformado em jogo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#bfe6ff,#0f2238);--card:light-dark(#ffffff,#18314f);--ink:light-dark(#13233a,#eef5ff);--soft:light-dark(#4b5d75,#a9bed8);--line:light-dark(#d5e3f0,#2c4a6e);--acc:#ff7a1a;--ok:#1f9d55;--no:#d93b3b;--sun:#ffd23f}
+:root{color-scheme:light dark;--bg:light-dark(#bfe6ff,#0f2238);--card:light-dark(#ffffff,#18314f);--ink:light-dark(#13233a,#eef5ff);--soft:light-dark(#4b5d75,#a9bed8);--line:light-dark(#d5e3f0,#2c4a6e);--acc:#ff7a1a;--ok:#1f9d55;--no:#d93b3b;--sun:#ffd23f;
+  --field:light-dark(#5b7a9a,#6f93bd); /* bordas das caixas de resposta, 3:1 ou mais contra o cartão e contra o fundo azul */
+  --cadeado:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313233a' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5' fill='%2313233a'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* cor da disciplina: --c decorativa (barras, contornos, sem texto), --c-txt para texto (4,5:1 ou mais no cartão e no fundo, nos dois temas),
+   --c-btn para fundos de botões com texto branco (4,5:1 ou mais). O body e os cartões do menu têm data-cor com a disciplina. */
+:root{--c:#ff7a1a;--c-txt:light-dark(#a94000,#ff9a4d);--c-btn:#c94f0a}
+[data-cor=portugues]{--c:#e8660c;--c-txt:light-dark(#a94000,#ff9a4d);--c-btn:#c94f0a}
+[data-cor=matematica]{--c:#1f9d55;--c-txt:light-dark(#13703a,#4cc985);--c-btn:#178045}
+[data-cor=estudo]{--c:#1d6fb8;--c-txt:light-dark(#185e9c,#6cb4f5);--c-btn:#1d6fb8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:800}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:not(:disabled):active{transform:translateY(1px)}
+/* anel de foco na cor do texto: vê-se nos dois temas (12:1) */
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
-.big{background:var(--acc);color:#fff;font-size:18px}
+.big{background:var(--c-btn);color:#fff;font-size:18px}
 .ghost{background:var(--card);border:2px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -26,25 +39,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 
 <style>
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;max-width:1100px;margin:0 auto}
-.top h1{font-size:30px;flex:1}
+.top h1{font-size:clamp(24px,7vw,30px);flex:1;white-space:nowrap}
 .top h1 b{color:var(--acc)}
 .score{background:var(--card);border-radius:999px;padding:6px 16px;font-weight:800;display:flex;gap:6px;align-items:center}
 .star{color:var(--sun);font-size:22px;line-height:1}
 </style>
 <header class="top">
   <h1>Ler e <b>pensar</b></h1>
-  <div class="score" aria-live="polite"><span class="star">★</span><span id="tot">0</span> estrelas</div>
+  <div class="score" aria-live="polite"><span class="star" aria-hidden="true">★</span><span id="tot">0</span> estrelas</div>
 </header>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:22px}
 .hero h2{font-size:clamp(34px,6vw,52px)}
 .hero p{color:var(--soft);font-size:18px}
+.hero .art img{width:100%;height:auto;border-radius:24px;display:block}
 .namebox{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.namebox input{flex:1;min-width:180px;font-size:18px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);min-height:48px}
+.namebox input{flex:1;min-width:180px;font-size:18px;padding:10px 14px;border-radius:14px;border:2px solid var(--field);background:var(--card);min-height:48px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .st{background:var(--card);border-radius:22px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;border:3px solid transparent;transition:transform .15s}
-.st:hover{transform:translateY(-3px);border-color:var(--acc)}
+/* o hover só em aparelhos com rato: num tablet não fica "preso" depois de um toque */
+@media(hover:hover){.st:not(:disabled):hover{transform:translateY(-3px);border-color:var(--c)}}
 .st .pic{aspect-ratio:16/10;background:#e9f6ff}
 .st .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .st .b{padding:12px 16px 16px}
@@ -52,88 +67,149 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .tag{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;margin-bottom:6px;background:#ffe9d6;color:#9a4300}
 .tag.m{background:#dff5e6;color:#14663a}
 .tag.e{background:#dceaff;color:#1a4f8f}
-.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:10px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-bottom:10px}
 .area{background:var(--card);border-radius:26px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;border:4px solid transparent;transition:transform .15s}
-.area:hover:not(:disabled){transform:translateY(-4px);border-color:var(--c)}
-.area .pic{aspect-ratio:16/10;background:#e9f6ff}.area .pic img{width:100%;height:100%;object-fit:cover;display:block}
+@media(hover:hover){.area:hover:not(:disabled){transform:translateY(-4px);border-color:var(--c)}}
+.area .pic{aspect-ratio:16/10;background:#e9f6ff;position:relative}.area .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .area .b{padding:14px 18px 18px;border-top:8px solid var(--c)}
-.area h3{font-size:32px;color:var(--c)}
+.area h3{font-size:clamp(26px,3.4vw,32px);color:var(--c-txt)}
 .area p{margin:6px 0 10px;color:var(--soft);font-weight:700;font-size:16px;line-height:1.4}
 .area .prog{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
 .area .barra{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.area .barra i{display:block;height:100%;background:var(--sun)}
-.area:disabled{cursor:not-allowed}.area:disabled .pic{filter:grayscale(1);opacity:.5}
+.area:disabled{cursor:not-allowed}.area:disabled .pic img{filter:grayscale(1);opacity:.5}.area:disabled .b>*{opacity:.75}
+.soon{position:absolute;top:12px;right:12px;background:var(--card);color:var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px;box-shadow:0 2px 8px rgba(19,35,58,.18)}
 .areah{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.areah h2{font-size:clamp(34px,6vw,48px);color:var(--c);flex:1}
+.areah h2{font-size:clamp(34px,6vw,48px);color:var(--c-txt);flex:1}
 .areah p{flex-basis:100%;margin:0;color:var(--soft);font-size:18px}
-.stars{margin-top:6px;letter-spacing:2px;color:var(--line);font-size:20px}
-.stars i{font-style:normal;color:var(--sun)}
+/* estrelas com contorno: a cheia destaca-se do branco e a vazia vê-se como lugar por ganhar */
+.stars{margin-top:6px;letter-spacing:2px;color:light-dark(#eef3f8,#203a5a);-webkit-text-stroke:1.5px light-dark(#9fb3c8,#5f7ea3);font-size:20px}
+.stars i{font-style:normal;color:var(--sun);-webkit-text-stroke-color:#d49b00}
 .lv{margin-bottom:26px}.lvh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}.lvh h2{font-size:30px}.lvh p{margin:0;color:var(--soft);font-weight:700}
-.lv.locked .grid{filter:grayscale(1);opacity:.45}.lv.locked .st{cursor:not-allowed;transform:none}
+.lvh h2::before{content:"";display:inline-block;width:14px;height:14px;border-radius:5px;background:var(--c);margin-right:10px;vertical-align:.08em}
+/* nível fechado: cadeado no título e em cada cartão, e quanto falta para abrir */
+.lv.locked .lvh h2::before{display:none}
+.cad{display:inline-block;width:1.15em;height:1.15em;border-radius:50%;background:#fff var(--cadeado) center/62% no-repeat;box-shadow:0 1px 5px rgba(0,0,0,.25);margin-right:10px;vertical-align:-.15em}
+.lv.locked .lvh p{color:var(--ink)}
+.lv.locked .lvh p b{background:var(--sun);color:#13233a;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.lv.locked .st .pic img,.lv.locked .st .b{filter:grayscale(1);opacity:.45}.lv.locked .st{cursor:not-allowed;transform:none;background:light-dark(#e6f3fc,#162b45)}
+.lv.locked .st .pic{position:relative}
+.lv.locked .st .pic::after{content:"";position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:#fff var(--cadeado) center/28px no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .up{background:var(--sun);color:#13233a;border-radius:20px;padding:14px 18px;margin:14px 0;font-weight:800;font-size:19px}
 .hist{margin-top:26px;background:var(--card);border-radius:22px;padding:16px 20px}
 .hist h3{font-size:22px;margin-bottom:8px}
 .hist ul{margin:0;padding:0;list-style:none}
 .hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .hist small{color:var(--soft)}
-@media(max-width:720px){.hero{grid-template-columns:1fr}.hero .art{order:-1;max-height:220px}}
+/* a capa fica limitada pela imagem (e não pela caixa), para não tapar o título; no telemóvel sai, os cartões já têm ilustração */
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:14px}.hero .art{order:-1}.hero .art img{width:auto;max-width:100%;max-height:min(200px,24vh);margin:0 auto}}
+@media(max-width:560px){.hero .art{display:none}.hero{margin-bottom:16px}.areah{gap:10px 14px}.areah h2{flex-basis:100%}}
 </style>
 <main class="wrap" id="app"></main>
 
 <style>
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-.reader{background:var(--card);border-radius:24px;overflow:hidden;position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
-/* o texto fica sempre à vista: o painel acompanha o scroll e, se o texto for comprido, tem o seu próprio scroll */
-.reader .pic{background:#e9f6ff;flex:0 0 auto}
-.reader .pic img{width:100%;display:block;max-height:30vh;object-fit:cover}
-.reader .txt{padding:16px 22px 22px;font-size:19px;line-height:1.7;overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+/* coluna do texto: a imagem fica por cima, inteira, e sai com o scroll; só o painel do texto acompanha o scroll até ao fim das perguntas */
+.lado{align-self:stretch;display:flex;flex-direction:column;gap:12px}
+.lado>.pic{background:#e9f6ff;border-radius:24px;overflow:hidden;flex:none}
+.lado>.pic img{width:100%;height:auto;max-height:45vh;object-fit:contain;display:block}
+/* o texto fica sempre à vista: top + altura máxima deixam 16 px em baixo (a margem da página), para o painel não subir no fim do scroll */
+.reader{background:var(--card);border-radius:24px;overflow:hidden;position:sticky;top:12px;z-index:1;flex:none;display:flex;flex-direction:column;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px)}
+/* sem overscroll-behavior:contain: com o rato ou o dedo em cima do texto, a página continua a andar quando o texto acaba ou é curto */
+.reader .txt{padding:16px 22px 22px;font-size:19px;line-height:1.7;overflow:auto;flex:1 1 auto;min-height:0}
+/* enquanto há mais texto para baixo, a última linha esbate-se e aparece a faixa "Continua", fora da zona do texto (não tapa nenhuma linha) */
+.reader.mais .txt{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}
+.reader .more{flex:none;display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:4px 12px;border-radius:0;background:light-dark(#f2f8fd,#22405f);color:var(--c-txt);font-size:16px;border-top:2px solid var(--line)}
+.reader .more[hidden]{display:none}
 .reader .txt p{white-space:pre-line} /* versos de um poema separados por \n */
 .reader h2{font-size:34px;margin-bottom:6px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
 .qs{display:flex;flex-direction:column;gap:16px}
+.ptsq{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:999px;padding:6px 16px 6px 12px;font-weight:800;margin:0}
+.ptsq .barra{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.ptsq .barra i{display:block;height:100%;background:var(--sun);transition:width .3s}
 .q{background:var(--card);border-radius:22px;padding:16px 18px;border:3px solid transparent}
 .q.ok{border-color:var(--ok)}
+/* a resposta certa foi mostrada depois de 3 tentativas: moldura neutra, nem o verde de "certo" nem vermelho, e o valor errado riscado */
+.q.miss{border-color:var(--line)}
 .q.lock{opacity:.55;pointer-events:none}
-.q h3{font-size:21px;margin-bottom:10px;font-family:Nunito,sans-serif;font-weight:800;line-height:1.35}
-.q h3 span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;margin-right:8px;font-size:16px}
+.q h3{font-size:21px;margin-bottom:10px;font-family:Nunito,sans-serif;font-weight:800;line-height:1.35;display:flex;gap:10px;align-items:flex-start}
+.q h3 .qn{flex:0 0 32px;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c-btn);color:#fff;font-size:16px;margin-top:-1px}
 .opts{display:grid;gap:10px}
 .opt{text-align:left;background:light-dark(#f2f8fd,#22405f);border:2px solid var(--line);font-weight:700}
+@media(hover:hover){.opt:not(:disabled):hover{border-color:var(--c);background:light-dark(#fff,#2a4b70)}}
+/* pergunta fechada: as outras opções recuam e fica em destaque a certa */
+.q.ok .opt:disabled:not(.good):not(.bad),.q.miss .opt:disabled:not(.good):not(.bad){opacity:.55}
 .opt.bad{background:light-dark(#fde8e8,#4a2228);border-color:var(--no);text-decoration:line-through;opacity:.7}
 .opt.good{background:light-dark(#e2f6ea,#1d4a33);border-color:var(--ok)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row input{width:150px;font-size:22px;font-weight:800;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:light-dark(#f7fbff,#102740);min-height:52px;text-align:center}
+.row input{width:150px;font-size:22px;font-weight:800;padding:8px 12px;border-radius:14px;border:2px solid var(--field);background:light-dark(#f7fbff,#102740);min-height:52px;text-align:center}
 .unit{font-weight:800;color:var(--soft)}
-textarea{width:100%;min-height:96px;font-size:18px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:light-dark(#f7fbff,#102740);resize:vertical}
+textarea{width:100%;min-height:96px;font-size:18px;padding:10px 12px;border-radius:14px;border:2px solid var(--field);background:light-dark(#f7fbff,#102740);resize:vertical}
+/* depois de fechada, a caixa fica legível (sem o cinzento do browser) e o botão "Verificar" desaparece */
+.q input:disabled,.q textarea:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink);background:var(--card);border-style:dashed}
+.q.miss .row input{text-decoration:line-through;color:var(--soft);-webkit-text-fill-color:var(--soft)}
+.q form .big:disabled{display:none}
 .msg{margin-top:10px;font-weight:800;border-radius:14px;padding:10px 14px;display:none}
 .msg.show{display:block}
 .msg.ok{background:light-dark(#e2f6ea,#1d4a33);color:light-dark(#0f5c30,#bff0d2)}
 .msg.no{background:light-dark(#fde8e8,#4a2228);color:light-dark(#8f1e1e,#ffd0d0)}
 .msg.wait{background:light-dark(#fff6d6,#4a4220);color:light-dark(#6b5200,#ffeaa0)}
-.hint{background:none;color:var(--acc);text-decoration:underline;min-height:44px;padding:6px 4px}
-.steps{list-style:none;margin:12px 0 4px;padding:12px 16px;border-radius:14px;background:light-dark(#fff6d6,#3a3418);line-height:1.5}.steps li{margin:4px 0}.hnote{color:var(--soft);font-size:14px;margin-left:6px}
+/* "Preciso de ajuda" é um botão amarelo, da mesma família da caixa dos passos (7:1 ou mais) */
+.hint{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:light-dark(#fff6d6,#3a3418);color:light-dark(#6b4a00,#ffe08a);border:2px solid light-dark(#f0d684,#6b5a20);min-height:44px;padding:6px 16px 6px 8px}
+.hint::before{content:"?";content:"?" / "";display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#13233a;font-size:17px}
+@media(hover:hover){.hint:hover{border-color:#d49b00}}
+.steps{list-style:none;margin:12px 0 4px;padding:12px 16px;border-radius:14px;background:light-dark(#fff6d6,#3a3418);line-height:1.5}.steps li{margin:4px 0}
+.hnote{color:var(--soft);font-size:14px;margin:10px 0 0 6px;display:inline-block;vertical-align:middle}
 .adult{margin-top:10px;display:none;gap:10px;flex-wrap:wrap}
 .adult.show{display:flex}
 .adult .y{background:var(--ok);color:#fff}.adult .n{background:var(--no);color:#fff}
 .pts{float:right;color:var(--sun);font-size:22px}
-#mini{display:none}
-/* ecrãs estreitos: o texto fica preso no topo, com altura limitada, e pode encolher para dar espaço às perguntas */
-@media(max-width:820px){.story{grid-template-columns:1fr}
-  .reader{top:0;z-index:5;max-height:50vh;max-height:50dvh;border-radius:0 0 22px 22px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
-  .reader .pic img{max-height:13vh}.reader h2{font-size:22px}.reader .txt{padding:10px 16px 14px;font-size:18px}
-  .reader .bar{margin:4px 0 8px;gap:8px}.reader .bar button{min-height:40px;padding:6px 12px;font-size:15px;border-radius:12px}
+.qs .foot{padding:4px 0 0;margin:0}
+#mini,.bar .sm{display:none}
+/* "Ver a imagem": a imagem inteira numa janela, para as imagens com dados (gráficos, relógios) */
+dialog.ver{border:0;border-radius:22px;padding:14px;background:var(--card);color:var(--ink);width:min(96vw,1000px);max-width:none;max-height:96dvh}
+dialog.ver::backdrop{background:rgba(10,20,35,.78)}
+dialog.ver img{width:100%;height:auto;max-height:calc(96dvh - 110px);object-fit:contain;display:block;border-radius:14px;background:#e9f6ff}
+dialog.ver .row{justify-content:flex-end;margin-top:10px}
+/* ecrãs estreitos: uma coluna; a imagem fica por cima e sai com o scroll, e só o texto fica preso no topo, com metade do ecrã; pode encolher */
+@media(max-width:820px){.story{grid-template-columns:1fr;gap:0}.qs{margin-top:16px}
+  .lado{display:contents} /* a imagem e o painel passam a ser filhos da grelha: o painel fica preso no topo durante todas as perguntas */
+  .lado>.pic{border-radius:22px 22px 0 0}.lado>.pic img{max-height:38vh}
+  /* svh: a altura não muda quando a barra do browser aparece ou desaparece, por isso as perguntas não saltam durante o scroll */
+  .reader{top:0;z-index:5;max-height:50vh;max-height:50svh;border-radius:0 0 22px 22px;border-bottom:4px solid var(--c);box-shadow:0 10px 24px light-dark(rgba(19,35,58,.22),rgba(0,0,0,.65))}
+  .reader h2{font-size:22px}.reader .txt{padding:10px 16px 14px;font-size:18px}.reader .txt>.tag{display:none}
+  .reader .bar{margin:4px 0 8px;gap:8px}.reader .bar button{min-height:44px;padding:6px 12px;font-size:15px;border-radius:12px}
   #mini{display:inline-flex}
-  .reader.min .pic,.reader.min .txt>p,.reader.min .txt>.tag{display:none}.reader.min .txt{overflow:visible}.reader.min h2{font-size:20px}}
+  .reader.min .txt>p{display:none}.reader.min .txt{overflow:visible}.reader.min h2{font-size:20px}}
+/* telemóveis: os três botões numa só linha ("Ouvir", "Imagem", "Esconder o texto"), para sobrar mais espaço para o texto */
+@media(max-width:480px){.reader .bar .lg{display:none}.reader .bar .sm{display:inline}.reader .bar button{padding:6px 8px}}
+/* ecrãs baixos (telemóvel deitado, zoom de 200%, teclado aberto): título e botões na mesma linha, se couberem, botões com nomes curtos e faixa "Continua" mais baixa, para sobrarem mais linhas de texto */
+@media(max-height:560px){
+  .reader .txt>.tag{display:none}.reader h2{font-size:20px;margin-bottom:2px}
+  .reader .txt{padding:8px 16px 12px;line-height:1.6}
+  .reader .bar{margin:2px 0 6px;gap:8px}.reader .bar button{min-height:44px;padding:6px 12px;font-size:15px;border-radius:12px;white-space:nowrap}
+  .reader .cab{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}
+  .reader .bar .lg{display:none}.reader .bar .sm{display:inline}.reader .bar button{padding:6px 8px}
+  .reader .more{min-height:34px;font-size:15px}
+  .reader.mais .txt{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}}
 </style>
 
 <style>
-.done{background:var(--card);border-radius:28px;padding:28px 22px;text-align:center;position:relative;overflow:hidden;max-width:720px;margin:10px auto}
+.done{background:var(--card);border-radius:28px;padding:34px 22px 28px;text-align:center;position:relative;overflow:hidden;max-width:720px;margin:10px auto}
+.done::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--c)}
+.done>:not(.conf){position:relative;z-index:1} /* os confetes caem por trás do texto */
 .done h2{font-size:clamp(36px,7vw,54px)}
-.done .bigstars{font-size:60px;color:var(--sun);letter-spacing:6px;margin:6px 0}
+.done .bigstars{font-size:60px;color:var(--sun);letter-spacing:6px;margin:6px 0;-webkit-text-stroke:2px #d49b00}
+.done .bigstars span{color:light-dark(#eef3f8,#203a5a);-webkit-text-stroke-color:light-dark(#9fb3c8,#5f7ea3)}
+.done .bigstars b{display:inline-block;font-weight:inherit;animation:pop .45s cubic-bezier(.3,1.6,.5,1) backwards}
+.done .bigstars b:nth-child(2){animation-delay:.25s}.done .bigstars b:nth-child(3){animation-delay:.5s}
+@keyframes pop{from{transform:scale(0) rotate(-40deg);opacity:0}}
 .done p{font-size:19px;color:var(--soft)}
-.conf{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s linear forwards}
+.conf{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s linear forwards;z-index:0}
 @keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
 .foot{color:var(--soft);font-size:14px;text-align:center;padding:18px}
+@media(max-width:560px){.done{padding:28px 16px 22px}.done .bigstars{font-size:52px}.done .up{font-size:17px}}
 </style>
-<p class="foot" id="foot">Se não souberes, carrega em "Preciso de ajuda" e vai passo a passo.</p>
+<div id="sr" class="sr" role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -142,9 +218,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 let STORIES=[];
 const LEVELS=[{n:1,name:'Fácil',txt:'Para começar. Histórias curtas e perguntas de escolha.'},{n:2,name:'Médio',txt:'Mais números e mais respostas escritas.'},{n:3,name:'Difícil',txt:'Problemas com vários passos e horas.'}];
-const AREAS=[{id:'portugues',name:'Português',cor:'#e8660c',img:'carta',txt:'Lê histórias, cartas, notícias e poemas e responde às perguntas.'},
-  {id:'matematica',name:'Matemática',cor:'#1f9d55',img:'mealheiro',txt:'Resolve problemas com contas, dinheiro, horas e medidas.'},
-  {id:'estudo',name:'Estudo do Meio',cor:'#1d6fb8',img:'partes',txt:'Descobre o corpo humano, os animais e as plantas.'}];
+/* as cores de cada disciplina estão no CSS, em [data-cor=<id>] */
+const AREAS=[{id:'portugues',name:'Português',img:'carta',txt:'Lê histórias, cartas, notícias e poemas e responde às perguntas.'},
+  {id:'matematica',name:'Matemática',img:'mealheiro',txt:'Resolve problemas com contas, dinheiro, horas e medidas.'},
+  {id:'estudo',name:'Estudo do Meio',img:'partes',txt:'Descobre o corpo humano, os animais e as plantas.'}];
 const areaOf=s=>s.area||(s.kind==='Problema'?'matematica':'portugues');
 const areaById=id=>AREAS.find(a=>a.id===id)||AREAS[0];
 const inArea=a=>STORIES.filter(s=>areaOf(s)===a);
@@ -203,29 +280,46 @@ function total(){return Object.values(S.best).reduce((a,b)=>a+b,0)}
 function storyById(id){return STORIES.find(s=>s.id===id)}
 function nm(){return S.name?', '+S.name:''}
 function starsFor(st){const a=S.ans[st.id]||{};const max=st.qs.length*2;const pts=Object.values(a).reduce((s,x)=>s+(x.pts||0),0);return {pts,max,stars:Math.round(pts/max*3)}}
+const reduz=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+let lastView=null,popping=false;
 function render(){
   $('#tot').textContent=total();
-  if(S.view==='story')return renderStory();
-  if(S.view==='done')return renderDone();
-  if(S.view==='area'&&S.area)return renderArea();
-  renderMenu();
+  /* a voz pára quando se sai da história */
+  if(S.view!=='story'&&'speechSynthesis' in window&&speechSynthesis.speaking)speechSynthesis.cancel();
+  if(S.view==='story')renderStory();else if(S.view==='done')renderDone();else if(S.view==='area'&&S.area)renderArea();else{S.view='menu';renderMenu()}
+  const st=storyById(S.sid),de=document.documentElement;
+  de.dataset.view=S.view;if(S.view!=='story')de.style.scrollPaddingTop='';
+  /* a cor da disciplina acompanha a criança: o menu fica com o laranja da marca */
+  document.body.dataset.cor=S.view==='menu'?'':S.view==='area'?S.area:areaOf(st||{});
+  /* título do separador, foco no título do ecrã novo (leitor de ecrã) e histórico do browser:
+     o botão voltar do browser e o gesto de voltar do tablet mudam de ecrã em vez de fechar a aplicação */
+  const key=S.view+'|'+(S.area||'')+'|'+(S.view==='story'||S.view==='done'?S.sid:'');
+  document.title=(S.view==='story'&&st?st.title:S.view==='done'?'Resultado':S.view==='area'?areaById(S.area).name:'Início')+' · Ler e pensar';
+  if(key!==lastView){if(lastView!==null){const h=$('#titulo');if(h)h.focus({preventScroll:true})}
+    if(!popping){const h={v:S.view,a:S.area,s:S.sid};if(lastView===null||S.view==='done')history.replaceState(h,'');else history.pushState(h,'')}
+    lastView=key}
 }
+addEventListener('popstate',e=>{const h=e.state;if(!h||!h.v)return;S.view=h.v;S.area=h.a;S.sid=h.s;
+  const st=storyById(S.sid);if(S.view==='done'&&!(st&&st.qs.every((q,i)=>(S.ans[st.id]||{})[i]?.done)))S.view='area';
+  if(S.view==='story'&&!S.ans[S.sid])S.ans[S.sid]={};
+  popping=true;render();popping=false;scrollTo(0,0)});
 
-function nameForm(){return `<form class="namebox" id="nf"><label for="nome" class="sr" style="position:absolute;left:-9999px">O teu nome</label><input id="nome" placeholder="Escreve o teu nome" value="${esc(S.name)}" autocomplete="off"><button class="big" type="submit">Guardar</button></form>`}
+function nameForm(){return `<form class="namebox" id="nf"><label for="nome" class="sr">O teu nome</label><input id="nome" placeholder="Escreve o teu nome" value="${esc(S.name)}" autocomplete="off"><button class="big" type="submit">Guardar</button></form>`}
 function renderMenu(){
-  $('#app').innerHTML=`<section class="hero"><div><h2>O que queres treinar hoje?</h2><p>Escolhe uma disciplina. Cada resposta certa à primeira vale 2 pontos, à segunda vale 1. Se precisares de ajuda, há pistas passo a passo. No fim de cada história ganhas até 3 estrelas e, com 2 estrelas em todas as histórias de um nível, sobes de nível.</p>${nameForm()}</div><div class="art"><img src="img/capa.svg" alt="" style="width:100%;border-radius:24px;display:block"></div></section>
+  $('#app').innerHTML=`<section class="hero"><div><h2 id="titulo" tabindex="-1">O que queres treinar hoje${esc(nm())}?</h2><p>Escolhe uma disciplina. Cada resposta certa à primeira vale 2 pontos, à segunda vale 1. Se precisares de ajuda, há pistas passo a passo. No fim de cada história ganhas até 3 estrelas e, com 2 estrelas em todas as histórias de um nível, sobes de nível.</p>${nameForm()}</div><div class="art"><img src="img/capa.svg" alt="" width="640" height="400"></div></section>
   <div class="areas">${AREAS.map(ar=>{const l=inArea(ar.id),max=l.length*3,got=l.reduce((t,st)=>t+(S.best[st.id]||0),0);const lvs=[...new Set(l.map(st=>st.lv||4))].sort();const top=lvs.filter(n=>unlocked(n,ar.id)).pop();
-    return `<button class="area" data-area="${ar.id}" style="--c:${ar.cor}" ${l.length?'':'disabled'} aria-label="${esc(ar.name)}"><div class="pic"><img src="img/${esc(ar.img)}.svg" alt=""></div><div class="b"><h3>${esc(ar.name)}</h3><p>${esc(ar.txt)}</p>${l.length?`<div class="prog"><span>${l.length} histórias · Nível ${top} · ${esc(lvName(top))}</span><span><span class="star">★</span> ${got} de ${max}</span></div><div class="barra"><i style="width:${max?Math.round(got/max*100):0}%"></i></div>`:'<div class="prog"><span>Em breve</span></div>'}</div></button>`}).join('')}</div>
+    return `<button class="area" data-area="${ar.id}" data-cor="${ar.id}" ${l.length?'':'disabled'}><div class="pic"><img src="img/${esc(ar.img)}.svg" alt="" width="640" height="400">${l.length?'':'<span class="soon" aria-hidden="true">Em breve</span>'}</div><div class="b"><h3>${esc(ar.name)}</h3><p>${esc(ar.txt)}</p>${l.length?`<div class="prog"><span>${l.length} histórias · Nível ${top} · ${esc(lvName(top))}</span><span><span class="star" aria-hidden="true">★</span> ${got} de ${max} estrelas</span></div><div class="barra"><i style="width:${max?Math.round(got/max*100):0}%"></i></div>`:'<div class="prog"><span>Em breve</span></div>'}</div></button>`}).join('')}</div>
   <section class="hist" id="hist"><h3>Últimas histórias feitas</h3><ul id="hl"></ul></section>`;
-  $('#nf').onsubmit=e=>{e.preventDefault();S.name=$('#nome').value.trim().slice(0,30);snap();loadHist()};
+  $('#nf').onsubmit=e=>{e.preventDefault();S.name=$('#nome').value.trim().slice(0,30);snap();loadHist();const g=$('#nf button');if(g)g.focus();say(S.name?'Olá, '+S.name+'! O teu nome ficou guardado.':'Nome apagado.')};
   document.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{S.area=b.dataset.area;S.view='area';snap();render();scrollTo(0,0)});
   drawHist();
 }
 function renderArea(){
   const ar=areaById(S.area),l=inArea(ar.id);
-  $('#app').innerHTML=`<div class="areah" style="--c:${ar.cor}"><button class="ghost" id="menu">Mudar de disciplina</button><h2>${esc(ar.name)}</h2><p>${esc(ar.txt)}</p></div>
-  ${[...new Set(l.map(s=>s.lv||4))].sort().map(n=>{const ok=unlocked(n,ar.id);const L=LEVELS.find(x=>x.n===n);return `<section class="lv ${ok?'':'locked'}"><div class="lvh"><h2>Nível ${n} · ${esc(lvName(n))}</h2><p>${ok?esc(L?L.txt:'Histórias extra.'):'Bloqueado. Ganha pelo menos 2 estrelas em cada história do nível '+esc(lvName(n-1))+' para abrir este nível.'}</p></div><div class="grid">${l.filter(s=>(s.lv||4)===n).map(st=>{const b=S.best[st.id]||0;return `<button class="st" data-go="${esc(st.id)}" ${ok?'':'disabled'}><div class="pic"><img src="img/${esc(st.img||'capa')}.svg" alt="" loading="lazy"></div><div class="b"><span class="tag ${tagClass(st)}">${esc(st.kind)}</span><h3>${esc(st.title)}</h3><div class="stars" aria-label="${b} de 3 estrelas"><i>${'★'.repeat(b)}</i>${'★'.repeat(3-b)}</div></div></button>`}).join('')}</div></section>`}).join('')}`;
+  $('#app').innerHTML=`<div class="areah"><button class="ghost" id="menu">Mudar de disciplina</button><h2 id="titulo" tabindex="-1">${esc(ar.name)}</h2><p>${esc(ar.txt)}</p></div>
+  ${[...new Set(l.map(s=>s.lv||4))].sort().map(n=>{const ok=unlocked(n,ar.id);const L=LEVELS.find(x=>x.n===n);const prev=l.filter(s=>s.lv===n-1),feitas=prev.filter(s=>(S.best[s.id]||0)>=2).length;
+    return `<section class="lv ${ok?'':'locked'}"><div class="lvh"><h2>${ok?'':'<span class="cad" aria-hidden="true"></span>'}Nível ${n} · ${esc(lvName(n))}</h2><p>${ok?esc(L?L.txt:'Histórias extra.'):'Ainda está fechado. Para abrir, ganha 2 estrelas em cada história do nível '+esc(lvName(n-1))+'. <b>Já tens '+feitas+' de '+prev.length+'</b>'}</p></div><div class="grid">${l.filter(s=>(s.lv||4)===n).map(st=>{const b=S.best[st.id]||0;return `<button class="st" data-go="${esc(st.id)}" ${ok?'':'disabled'}><div class="pic"><img src="img/${esc(st.img||'capa')}.svg" alt="" width="640" height="400" loading="lazy"></div><div class="b"><span class="tag ${tagClass(st)}">${esc(st.kind)}</span><h3>${esc(st.title)}</h3><div class="stars" aria-hidden="true"><i>${'★'.repeat(b)}</i>${'★'.repeat(3-b)}</div><span class="sr">${b} de 3 estrelas${ok?'':', ainda fechada'}</span></div></button>`}).join('')}</div></section>`}).join('')}`;
   $('#menu').onclick=()=>{S.view='menu';snap();render();scrollTo(0,0)};
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.sid=b.dataset.go;S.ans[S.sid]={};S.view='story';snap();render();scrollTo(0,0)});
 }
@@ -256,33 +350,71 @@ function qHTML(q,i,st){
   const done=a.done;
   let body='';
   if(q.t==='mc')body=`<div class="opts">${q.o.map((o,k)=>`<button class="opt ${(a.wrong||[]).includes(k)?'bad':''} ${done&&k===q.a?'good':''}" data-q="${i}" data-o="${k}" ${done||(a.wrong||[]).includes(k)?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
-  else if(q.t==='num'||q.t==='hora')body=`<form class="row" data-f="${i}"><input id="in-${st.id}-${i}" inputmode="${q.t==='num'?'decimal':'numeric'}" placeholder="${q.t==='hora'?'ex: 15h20':'?'}" ${done?'disabled':''} value="${esc(a.val||'')}" autocomplete="off"><span class="unit">${esc(q.unit||'')}</span><button class="big" ${done?'disabled':''}>Verificar</button></form>`;
-  else body=`<form data-f="${i}"><textarea id="in-${st.id}-${i}" placeholder="Escreve aqui a tua resposta com uma frase completa." ${done?'disabled':''}>${esc(a.val||'')}</textarea><div class="row" style="margin-top:8px"><button class="big" ${done?'disabled':''}>Verificar</button></div></form>`;
-  const ptsTxt=done?`<span class="pts" aria-label="${a.pts} pontos">${'★'.repeat(a.pts)}</span>`:'';
-  return `<article class="q ${done?'ok':''}" id="q-${i}">${ptsTxt}<h3><span>${i+1}</span>${esc(q.q)}</h3>${body}<div class="msg ${a.msgc||''} ${a.msg?'show':''}" id="m-${i}">${esc(a.msg||'')}</div>${helpHTML(q,i,a,done)}</article>`;
+  /* hora: teclado normal (o teclado só de números não tem "h" nem ":"), sem correção automática */
+  else if(q.t==='num'||q.t==='hora')body=`<form class="row" data-f="${i}"><input id="in-${st.id}-${i}" aria-labelledby="qt-${i}" inputmode="${q.t==='num'?'decimal':'text'}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${q.t==='hora'?'ex: 15h20':'?'}" ${done?'disabled':''} value="${esc(a.val||'')}" autocomplete="off"><span class="unit">${esc(q.unit||'')}</span><button class="big" ${done?'disabled':''}>Verificar</button></form>`;
+  else body=`<form data-f="${i}"><textarea id="in-${st.id}-${i}" aria-labelledby="qt-${i}" placeholder="Escreve aqui a tua resposta com uma frase completa." ${done?'disabled':''}>${esc(a.val||'')}</textarea><div class="row" style="margin-top:8px"><button class="big" ${done?'disabled':''}>Verificar</button></div></form>`;
+  const ptsTxt=done?`<span class="pts" aria-hidden="true">${'★'.repeat(a.pts)}</span>`:'';
+  /* acabada: verde se a última resposta foi a certa, moldura neutra se a resposta certa teve de ser mostrada */
+  return `<article class="q ${done?(a.msgc==='ok'?'ok':'miss'):''}" id="q-${i}">${ptsTxt}<h3 id="qt-${i}"><span class="qn" aria-hidden="true">${i+1}</span><span class="sr">Pergunta ${i+1}. </span>${esc(q.q)}${done?`<span class="sr"> (${a.pts} ${a.pts===1?'ponto':'pontos'})</span>`:''}</h3>${body}<div class="msg ${a.msgc||''} ${a.msg?'show':''}" id="m-${i}">${esc(a.msg||'')}</div>${helpHTML(q,i,a,done)}</article>`;
 }
 
 function renderStory(){
   const st=storyById(S.sid);if(!st){S.view='menu';return render()}
   const {pts,max}=starsFor(st);
   const allDone=st.qs.every((q,i)=>(S.ans[st.id]||{})[i]?.done);
+  const img=`img/${esc(st.img||'capa')}.svg`;
   $('#app').innerHTML=`<div class="bar"><button class="ghost" id="back">Voltar às histórias</button></div>
-  <div class="story"><section class="reader ${S.mini?'min':''}"><div class="pic"><img src="img/${esc(st.img||'capa')}.svg" alt=""></div><div class="txt"><span class="tag ${tagClass(st)}">${esc(st.kind)}</span><h2>${esc(st.title)}</h2><div class="bar"><button class="ghost" id="ouvir" hidden>Ouvir a história</button><button class="ghost" id="mini" aria-expanded="${S.mini?'false':'true'}">${S.mini?'Mostrar o texto':'Esconder o texto'}</button></div>${st.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div></section>
-  <section class="qs"><p style="margin:0;font-weight:800">Pontos: ${pts} de ${max}</p>${st.qs.map((q,i)=>qHTML(q,i,st)).join('')}${allDone?`<button class="big" id="fin">Ver o resultado</button>`:''}</section></div>`;
+  <div class="story"><div class="lado"><div class="pic"><img src="${img}" alt="" width="640" height="400"></div><section class="reader ${S.mini?'min':''}" aria-labelledby="titulo"><div class="txt"><span class="tag ${tagClass(st)}">${esc(st.kind)}</span><div class="cab"><h2 id="titulo" tabindex="-1">${esc(st.title)}</h2><div class="bar"><button class="ghost" id="ouvir" hidden>${OUVIR}</button><button class="ghost" id="verimg" aria-haspopup="dialog" aria-label="Ver a imagem"><span class="lg">Ver a imagem</span><span class="sm">Imagem</span></button><button class="ghost" id="mini" aria-expanded="${S.mini?'false':'true'}">${S.mini?'Mostrar o texto':'Esconder o texto'}</button></div></div>${st.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div><button class="more" id="more" type="button" hidden tabindex="-1" aria-hidden="true">Continua ↓</button></section></div>
+  <section class="qs"><p class="ptsq"><span><span class="star" aria-hidden="true">★</span> ${pts} de ${max} pontos</span><span class="barra" aria-hidden="true"><i style="width:${max?Math.round(pts/max*100):0}%"></i></span></p>${st.qs.map((q,i)=>qHTML(q,i,st)).join('')}${allDone?`<button class="big" id="fin">Ver o resultado</button>`:''}<p class="foot">Se não souberes, carrega em "Preciso de ajuda" e vai passo a passo.</p></section></div>
+  <dialog class="ver" id="ver" aria-label="Imagem da história"><img src="${img}" alt="Imagem da história ${esc(st.title)}" width="640" height="400"><form method="dialog" class="row"><button class="big">Fechar</button></form></dialog>`;
   $('#back').onclick=()=>{S.area=areaOf(st);S.view='area';snap();render()};
   if($('#fin'))$('#fin').onclick=finish;
   $('#mini').onclick=()=>{S.mini=!S.mini;renderKeep(-1)};
-  setupTTS(st);
+  $('#verimg').onclick=()=>$('#ver').showModal();$('#ver').onclick=e=>{if(e.target.id==='ver')$('#ver').close()};
+  setupTTS(st);moreCue();
   document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>checkMC(st,+b.dataset.q,+b.dataset.o));
   document.querySelectorAll('[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=+f.dataset.f;const v=$(`#in-${st.id}-${i}`).value;st.qs[i].t==='txt'?checkTxt(st,i,v):checkVal(st,i,v)});
-  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;const a=rec(st,i);a.help=(a.help||0)+1;snap();renderKeep(i)});
+  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;const a=rec(st,i);a.help=(a.help||0)+1;snap();renderKeep(i,'help')});
 }
 
 function rec(st,i){S.ans[st.id]=S.ans[st.id]||{};return S.ans[st.id][i]=S.ans[st.id][i]||{tries:0,wrong:[]}}
-function right(st,i,extra){const a=rec(st,i);a.tries++;a.done=true;a.pts=a.tries===1?2:a.tries===2?1:0;if(a.help&&a.pts>1)a.pts=1;a.msg=(extra||pick(PRAISE)+nm()+'!')+(a.pts?'':' Já sabes a resposta para a próxima vez.');a.msgc='ok';snap();renderKeep(i)}
+/* certa à terceira tentativa (0 pontos): sem parabéns */
+function right(st,i,extra,parcial){const a=rec(st,i);a.tries++;a.done=true;a.pts=a.tries===1?2:a.tries===2?1:0;if(a.help&&a.pts>1)a.pts=1;a.msg=a.pts?(extra||pick(PRAISE)+nm()+'!'):(parcial?extra:'É essa a resposta certa.')+' Para a próxima já sabes!';a.msgc='ok';snap();renderKeep(i)}
 function wrong(st,i,m){const a=rec(st,i);a.tries++;if(a.tries>=3){a.done=true;a.pts=0;a.msg=(st.qs[i].t==='txt'?'Uma boa resposta seria: ':'A resposta certa é: ')+answerText(st.qs[i])+(st.qs[i].t==='txt'?'':'.')+' Para a próxima já sabes!';a.msgc='no'}else{a.msg=m||pick(RETRY);a.msgc='no'}snap();renderKeep(i)}
 function answerText(q){return q.t==='txt'?q.model:q.t==='mc'?q.o[q.a]:q.t==='hora'?q.a.replace(':','h'):(/euro/.test(q.unit||'')&&!Number.isInteger(q.a)?q.a.toFixed(2):String(q.a)).replace('.',',')+' '+(q.unit||'')}
-function renderKeep(i){const y=scrollY,tx=$('.reader .txt'),t=tx?tx.scrollTop:0;renderStory();scrollTo(0,y);const nt=$('.reader .txt');if(nt)nt.scrollTop=t} /* mantém o sítio do texto que a criança estava a ler */
+function renderKeep(i,how){const y=scrollY,tx=$('.reader .txt'),t=tx?tx.scrollTop:0,ae=document.activeElement,fid=ae&&ae!==document.body?ae.id:'';
+  renderStory();scrollTo(0,y);const nt=$('.reader .txt');if(nt)nt.scrollTop=t;moreCue(); /* mantém o sítio do texto que a criança estava a ler */
+  if(i<0){const f=fid&&document.getElementById(fid);if(f)f.focus({preventScroll:true});return}
+  /* o foco não se perde: resposta errada, volta ao campo (no telemóvel o teclado não fecha) ou à primeira opção ainda livre;
+     pergunta acabada, vai para a mensagem; ajuda, fica no botão do passo seguinte. A mensagem é lida na região role="status". */
+  const q=$('#q-'+i);if(!q)return;const m=$('#m-'+i),a=(S.ans[S.sid]||{})[i]||{};let f;
+  if(how==='help')f=q.querySelector('[data-h]')||q.querySelector('.steps');
+  else if(a.done)f=m;
+  else f=q.querySelector('input:not(:disabled),textarea:not(:disabled)')||q.querySelector('.opt:not(:disabled)');
+  if(f){if(!f.matches('button,input,textarea'))f.tabIndex=-1;f.focus({preventScroll:true});
+    if(f.tagName==='INPUT')f.select();else if(f.tagName==='TEXTAREA'){const n=f.value.length;f.setSelectionRange(n,n)}}
+  showBelow(i,how);
+  if(how==='help'){const li=q.querySelectorAll('.steps li');if(li.length)say(li[li.length-1].textContent)}else if(!a.done&&a.msg)say(a.msg)}
+/* se a mensagem ou os passos de ajuda ficaram abaixo do fundo do ecrã (ou atrás do teclado), sobe a página só o necessário,
+   sem esconder o campo de resposta debaixo do painel do texto */
+function showBelow(i,how){
+  const q=$('#q-'+i);if(!q)return;
+  const el=[$('#m-'+i),q.querySelector('.steps'),how==='help'&&q.querySelector('[data-h]')].filter(e=>e&&e.offsetHeight).sort((a,b)=>b.getBoundingClientRect().bottom-a.getBoundingClientRect().bottom)[0];if(!el)return;
+  const vv=window.visualViewport,fundo=vv?vv.offsetTop+vv.height:innerHeight,falta=el.getBoundingClientRect().bottom+12-fundo;if(falta<=0)return;
+  const rd=$('.reader'),tapa=rd&&rd.offsetWidth>innerWidth*.8?(parseFloat(getComputedStyle(rd).top)||0)+rd.offsetHeight:0; /* numa só coluna o painel tapa o topo do ecrã */
+  const ancora=q.querySelector('input,textarea,.opts')||q;
+  scrollBy(0,Math.max(0,Math.min(falta,ancora.getBoundingClientRect().top-tapa-8)))}
+/* enquanto houver texto por ler no painel: a última linha esbate-se e aparece a faixa "Continua", que faz descer o texto */
+function moreCue(){const t=$('.reader .txt'),m=$('#more'),rd=$('.reader');if(!t||!m)return;
+  /* a faixa ocupa espaço: quando está à vista, conta a altura dela, para não ficar a piscar no fim do texto */
+  const f=()=>{const mais=!S.mini&&t.scrollHeight-t.clientHeight-t.scrollTop>=16+(m.hidden?0:m.offsetHeight);m.hidden=!mais;rd.classList.toggle('mais',mais)};
+  f();t.onscroll=f;
+  m.onclick=()=>t.scrollBy({top:t.clientHeight*.7,behavior:reduz()?'auto':'smooth'});
+  /* numa só coluna o painel tapa o topo do ecrã: o que recebe o foco fica abaixo dele */
+  document.documentElement.style.scrollPaddingTop=rd.offsetWidth>innerWidth*.8?rd.offsetHeight+12+'px':''}
+addEventListener('resize',()=>{if(S.view==='story')moreCue()});
+if(document.fonts)document.fonts.ready.then(()=>{if(S.view==='story')moreCue()});
+function say(t){const s=$('#sr');if(!s)return;s.textContent='';setTimeout(()=>{s.textContent=t},60)}
 
 function checkMC(st,i,k){const q=st.qs[i];const a=rec(st,i);if(k===q.a)return right(st,i);a.wrong.push(k);wrong(st,i)}
 /* Se a criança escreve a conta ("6 x 7 = 42", "24 = 4 x 6", "6 semanas são 42 dias", "17h30 + 1h15 dá 18h45"), conta o lado do "=" (ou "dá", "deu", "são", "fica") que não tem conta */
@@ -312,15 +444,17 @@ function checkTxt(st,i,v){
   const q=st.qs[i];const a=rec(st,i);a.val=v;
   if(v.trim().split(/\s+/).length<3){a.msg='Escreve uma frase completa, com mais palavras.';a.msgc='wait';return renderKeep(i)}
   const r=gradeText(q,v);
-  return r.certo?right(st,i,r.feedback||pick(PRAISE)):wrong(st,i,r.feedback||pick(RETRY));
+  return r.certo?right(st,i,r.feedback||pick(PRAISE),r.parcial):wrong(st,i,r.feedback||pick(RETRY));
 }
 
+const OUVIR='Ouvir<span class="lg"> a história</span>';
 function setupTTS(st){
-  const b=$('#ouvir');if(!b||!('speechSynthesis' in window))return;b.hidden=false;
-  b.onclick=()=>{const ss=speechSynthesis;if(ss.speaking){ss.cancel();b.textContent='Ouvir a história';return}
+  const b=$('#ouvir');if(!b||!('speechSynthesis' in window))return;b.hidden=false;if(speechSynthesis.speaking)b.textContent='Parar';
+  b.onclick=()=>{const ss=speechSynthesis;if(ss.speaking){ss.cancel();b.innerHTML=OUVIR;return}
     const u=new SpeechSynthesisUtterance(st.title+'. '+st.text.join(' '));u.lang='pt-PT';u.rate=0.9;
     const vs=ss.getVoices();u.voice=vs.find(v=>v.lang==='pt-PT')||vs.find(v=>/^pt/i.test(v.lang))||null;
-    u.onend=u.onerror=()=>{b.textContent='Ouvir a história'};b.textContent='Parar';ss.speak(u)};
+    /* o botão é redesenhado a cada resposta: procura-se o atual */
+    u.onend=u.onerror=()=>{const x=$('#ouvir');if(x)x.innerHTML=OUVIR};b.textContent='Parar';ss.speak(u)};
 }
 
 async function finish(){
@@ -328,7 +462,7 @@ async function finish(){
   const ar=areaOf(st),nxt=(st.lv||4)+1,was=unlocked(nxt,ar);S.area=ar;
   S.best[st.id]=Math.max(S.best[st.id]||0,stars);
   S.levelUp=(!was&&unlocked(nxt,ar)&&inArea(ar).some(s=>s.lv===nxt))?nxt:0;
-  S.view='done';snap();render();
+  S.view='done';snap();render();scrollTo(0,0); /* o resultado abre sempre no topo */
   const row={historia:st.id,titulo:st.title,disciplina:ar,nivel:st.lv||0,nome:S.name||'',pontos:pts,max,respostas:st.qs.map((q,i)=>{const a=(S.ans[st.id]||{})[i]||{};return {pergunta:q.q,resposta:String(a.val??(q.t==='mc'&&a.done?q.o[q.a]:'')),tentativas:a.tries||0,pontos:a.pts||0,ajuda:a.help||0,esperado:q.t==='txt'?q.model:answerText(q)}})};
   row.quando=Date.now();row.estrelas=stars;hist.unshift(saveResult(row));
 }
@@ -337,11 +471,11 @@ function renderDone(){
   const st=storyById(S.sid);const {pts,max,stars}=starsFor(st);
   const title=stars===3?'Parabéns'+nm()+'!':stars===2?'Muito bem'+nm()+'!':stars===1?'Boa tentativa'+nm()+'!':'Vamos tentar outra vez'+nm()+'?';
   const sub=pts===max?'Acertaste tudo à primeira. És um verdadeiro detetive das histórias!':stars===3?'Acertaste quase tudo à primeira. És um verdadeiro detetive das histórias!':stars>=1?'Já percebeste muita coisa. Se repetires a história, ainda ganhas mais estrelas.':'Lê a história outra vez com calma e usa as dicas. Tu consegues!';
-  $('#app').innerHTML=`<section class="done" id="dn"><h2>${esc(title)}</h2><div class="bigstars" aria-label="${stars} de 3 estrelas">${'★'.repeat(stars)}<span style="color:var(--line)">${'★'.repeat(3-stars)}</span></div><p><b>${pts}</b> de ${max} pontos em "${esc(st.title)}"</p><p>${esc(sub)}</p>${S.levelUp?`<div class="up">Passaste o nível ${esc(lvName(S.levelUp-1))} de ${esc(areaById(areaOf(st)).name)}! Agora vamos melhorar um bocadinho: o nível ${esc(lvName(S.levelUp))} está desbloqueado.</div>`:''}<div class="row" style="justify-content:center;margin-top:14px"><button class="ghost" id="again">Repetir esta história</button><button class="big" id="home">${S.levelUp?'Ir para o nível '+esc(lvName(S.levelUp)):'Escolher outra história'}</button></div></section>`;
+  $('#app').innerHTML=`<section class="done" id="dn"><h2 id="titulo" tabindex="-1">${esc(title)}</h2><div class="bigstars" aria-hidden="true">${'<b>★</b>'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><p class="sr">${stars} de 3 estrelas</p><p><b>${pts}</b> de ${max} pontos em "${esc(st.title)}"</p><p>${esc(sub)}</p>${S.levelUp?`<div class="up">Passaste o nível ${esc(lvName(S.levelUp-1))} de ${esc(areaById(areaOf(st)).name)}! Agora vamos melhorar um bocadinho: o nível ${esc(lvName(S.levelUp))} está desbloqueado.</div>`:''}<div class="row" style="justify-content:center;margin-top:14px"><button class="ghost" id="again">Repetir esta história</button><button class="big" id="home">${S.levelUp?'Ir para o nível '+esc(lvName(S.levelUp)):'Escolher outra história'}</button></div></section>`;
   $('#again').onclick=()=>{S.ans[st.id]={};S.view='story';snap();render();scrollTo(0,0)};
-  $('#home').onclick=()=>{S.area=areaOf(st);S.view='area';snap();render();if(L){const t=[...document.querySelectorAll('.lv')][L-1];t?.scrollIntoView({behavior:'smooth'})}else scrollTo(0,0)};
+  $('#home').onclick=()=>{S.area=areaOf(st);S.view='area';snap();render();if(L){const t=[...document.querySelectorAll('.lv')][L-1];t?.scrollIntoView({behavior:reduz()?'auto':'smooth'})}else scrollTo(0,0)};
   const L=S.levelUp;S.levelUp=0;
-  if(stars>=2&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const d=$('#dn');const cs=['#ff7a1a','#ffd23f','#1f9d55','#1d6fb8','#e63946'];for(let k=0;k<40;k++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cs[k%5];c.style.animationDelay=(Math.random()*0.8)+'s';d.append(c)}}
+  if(stars>=2&&!reduz()){const d=$('#dn');const cs=['#ff7a1a','#ffd23f','#1f9d55','#1d6fb8','#e63946'];for(let k=0;k<40;k++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cs[k%5];c.style.animationDelay=(Math.random()*0.8)+'s';d.append(c)}}
 }
 
 function start(){try{const p=JSON.parse(localStorage.getItem('lep-v1')||'null');if(p){S.name=p.name||'';S.best=p.best||{}}}catch(e){}
