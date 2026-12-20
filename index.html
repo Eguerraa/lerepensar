@@ -133,22 +133,32 @@ function loadResults(){try{return JSON.parse(localStorage.getItem(RKEY)||'[]')}c
 function saveResult(row){const all=loadResults();all.push(row);try{localStorage.setItem(RKEY,JSON.stringify(all.slice(-200)))}catch(e){}return row}
 
 /* Corretor local das respostas escritas: ideias-chave, sinónimos, tolerância a erros e exemplos */
-const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d+)\s*(?:h|:|horas?\s*e?)\s*(\d+)/g,'$1h$2').replace(/[^a-z0-9h\s]/g,' ').replace(/\s+/g,' ').trim();
+const base=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\+/g,' mais ');
+const clean=t=>t.replace(/[^a-z0-9h\s]/g,' ').replace(/\s+/g,' ').trim();
+/* horas juntas: 17h30, 17:30, 17h e 30, 17 horas e 30, 17 e 30 passam a 17h30 */
+const norm=t=>clean(base(t).replace(/(\d+)\s*(?:h\s*e?|:|horas?\s*e?)\s*(\d+)/g,'$1h$2').replace(/\b(\d{1,2})\s+e\s+(\d{2})\b/g,'$1h$2'));
+/* sem juntar as horas, com as unidades coladas separadas: 1h passa a "1 hora", 15min a "15 minutos" */
+const normPlain=t=>clean(base(t).replace(/(\d+)\s*h(?![a-z0-9])/g,'$1 hora').replace(/(\d+)\s*min(?:utos?)?(?![a-z])/g,'$1 minutos'));
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
 function hasWord(tokens,text,w){const k=norm(w);if(!k)return false;if(k.includes(' '))return(' '+text+' ').includes(' '+k+' ');
-  return tokens.some(t=>{if(t===k)return true;if(/\d/.test(k)||k.length<=3)return false;if(k.length>=5&&t.startsWith(k.slice(0,k.length-1))&&t.length<=k.length+3)return true;const tol=k.length>=8?2:k.length>=5?1:0;return tol>0&&lev(t,k)<=tol})}
+  return tokens.some(t=>{if(t===k)return true;if(/\d/.test(k))return t.startsWith(k)&&/^[a-z]{1,8}$/.test(t.slice(k.length));if(k.length<=3)return false;if(k.length>=5&&t.startsWith(k.slice(0,k.length-1))&&t.length<=k.length+3)return true;const tol=k.length>=8?2:k.length>=5?1:0;return tol>0&&lev(t,k)<=tol})}
 function tri(s){const x='  '+s+' ',m=new Map();for(let i=0;i<x.length-2;i++){const g=x.slice(i,i+3);m.set(g,(m.get(g)||0)+1)}return m}
 function dice(a,b){const A=tri(a),B=tri(b);let n=0,ta=0,tb=0;A.forEach(v=>ta+=v);B.forEach(v=>tb+=v);A.forEach((v,g)=>n+=Math.min(v,B.get(g)||0));return ta+tb?2*n/(ta+tb):0}
 const GOOD=['Muito bem! Percebeste a ideia principal.','Excelente resposta!','Isso mesmo, explicaste muito bem!','Boa! Leste com atenção.'];
 function gradeText(q,resposta){
-  const text=norm(resposta),tokens=text.split(' ').filter(Boolean);
+  const text=norm(resposta),plain=normPlain(resposta),tk=text.split(' ').filter(Boolean),pk=plain.split(' ').filter(Boolean);
   if(dice(text,norm(q.q))>0.8)return{certo:false,feedback:'Copiaste a pergunta. Agora escreve a resposta por palavras tuas.'};
-  const groups=(q.conceitos||[]).map(c=>({pista:c.pista,ok:c.palavras.some(w=>hasWord(tokens,text,w))}));
+  const groups=(q.conceitos||[]).map(c=>({pista:c.pista,essencial:!!c.essencial,ok:c.palavras.some(w=>hasWord(tk,text,w)||hasWord(pk,plain,w))}));
   const found=groups.filter(g=>g.ok).length,need=q.minimo||groups.length;
   const ex=Math.max(0,...[q.model,...(q.exemplos||[])].map(e=>dice(text,norm(e))));
-  if((groups.length&&found>=need)||ex>=0.62||(found>0&&ex>=0.45))return{certo:true,feedback:pick(GOOD)};
-  const falta=groups.find(g=>!g.ok);
-  return{certo:false,feedback:falta?'Quase! '+falta.pista:'Ainda não. Lê outra vez o texto e tenta explicar por palavras tuas.'};
+  const falta=groups.find(g=>g.essencial&&!g.ok)||groups.find(g=>!g.ok);
+  const nao=()=>({certo:false,feedback:falta?(found?'Quase! ':'Ainda não. ')+falta.pista:'Ainda não. Lê outra vez o texto e tenta explicar por palavras tuas.'});
+  /* sem as ideias essenciais a resposta está errada */
+  if(groups.some(g=>g.essencial&&!g.ok))return nao();
+  if((groups.length&&found>=need)||ex>=0.62)return{certo:true,feedback:pick(GOOD)};
+  /* resposta parcial: tem parte das ideias, conta como certa e mostra a resposta completa */
+  if(found>0)return{certo:true,parcial:true,feedback:'Está certo! Uma resposta completa seria assim: '+q.model};
+  return nao();
 }
 
 function snap(){try{localStorage.setItem('lep-v1',JSON.stringify({name:S.name,best:S.best}))}catch(e){}}
@@ -223,17 +233,28 @@ function renderStory(){
 function rec(st,i){S.ans[st.id]=S.ans[st.id]||{};return S.ans[st.id][i]=S.ans[st.id][i]||{tries:0,wrong:[]}}
 function right(st,i,extra){const a=rec(st,i);a.tries++;a.done=true;a.pts=a.tries===1?2:a.tries===2?1:0;if(a.help&&a.pts>1)a.pts=1;a.msg=(extra||pick(PRAISE)+nm()+'!')+(a.pts?'':' Já sabes a resposta para a próxima vez.');a.msgc='ok';snap();renderKeep(i)}
 function wrong(st,i,m){const a=rec(st,i);a.tries++;if(a.tries>=3){a.done=true;a.pts=0;a.msg=(st.qs[i].t==='txt'?'Uma boa resposta seria: ':'A resposta certa é: ')+answerText(st.qs[i])+(st.qs[i].t==='txt'?'':'.')+' Para a próxima já sabes!';a.msgc='no'}else{a.msg=m||pick(RETRY);a.msgc='no'}snap();renderKeep(i)}
-function answerText(q){return q.t==='txt'?q.model:q.t==='mc'?q.o[q.a]:q.t==='hora'?q.a.replace(':','h'):q.a+' '+(q.unit||'')}
+function answerText(q){return q.t==='txt'?q.model:q.t==='mc'?q.o[q.a]:q.t==='hora'?q.a.replace(':','h'):(/euro/.test(q.unit||'')&&!Number.isInteger(q.a)?q.a.toFixed(2):String(q.a)).replace('.',',')+' '+(q.unit||'')}
 function renderKeep(i){const y=scrollY;renderStory();scrollTo(0,y);const el=$('#q-'+(i+1))||$('#fin');}
 
 function checkMC(st,i,k){const q=st.qs[i];const a=rec(st,i);if(k===q.a)return right(st,i);a.wrong.push(k);wrong(st,i)}
-function parseNum(v){const m=String(v).replace(',','.').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN}
-function parseHora(v){const m=String(v).match(/(\d{1,2})\s*(?:h|:|\.|horas?\s*e?)?\s*(\d{1,2})?/i);if(!m)return null;return (+m[1])*60+(+(m[2]||0))}
+/* Se a criança escreve a conta ("6 x 7 = 42", "24 = 4 x 6", "6 semanas são 42 dias", "17h30 + 1h15 dá 18h45"), conta o lado do "=" (ou "dá", "deu", "são", "fica") que não tem conta */
+const lastPart=t=>{const p=String(t).split(/=|\b(?:d[aá]|deu|s[aã]o|ficam?|d[aã]o)(?=\s|$)|igual a/i).filter(x=>/\d/.test(x));if(p.length<2)return String(t);
+  const op=/\d\s*(?:x|×|\*|\+|-|−|:|\/|mais|menos|vezes|a dividir por|dividido por)\s*\d/i;return [...p].reverse().find(x=>!op.test(x))||p[p.length-1]};
+const semAcentos=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function parseNum(v,unit){let s=semAcentos(lastPart(v));
+  if(/euro/.test(unit||'')){ /* 1 euro e 55 cêntimos, 1€55, 1 e 55, 155 cêntimos */
+    const m=s.match(/(\d+)\s*(?:€|euros?)\s*(?:e\s*)?(\d{1,2})\s*cent/)||s.match(/(\d+)\s*€\s*(\d{2})\b/)||s.match(/^\s*(\d+)\s*(?:euros?\s*)?e\s+(\d{1,2})\s*$/);
+    if(m)return +m[1]+m[2]/100;const c=s.match(/^\D*(\d+)\s*cent/);if(c)return c[1]/100}
+  s=s.replace(/(\d)[ .](?=\d{3}(?!\d))/g,'$1').replace(',','.'); /* 3 500 e 3.500 são 3500 */
+  const m=s.match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN}
+function parseHora(v){const s=semAcentos(lastPart(v));if(/meio[\s-]*dia/.test(s))return 12*60;
+  const m=s.match(/(\d{1,2})\s*(?:horas?\s*e?|h|:|\.|e)?\s*(\d{1,2})?/);if(!m)return null;
+  const min=m[2]!==undefined?+m[2]:/e\s+meia/.test(s)?30:/e\s+um\s+quarto/.test(s)?15:0;return (+m[1])*60+min}
 function checkVal(st,i,v){
   const q=st.qs[i];const a=rec(st,i);a.val=v;
   if(!String(v).trim()){a.msg='Escreve a tua resposta primeiro.';a.msgc='wait';return renderKeep(i)}
-  if(q.t==='num'){const n=parseNum(v);if(isNaN(n)){a.msg='Escreve só o número.';a.msgc='wait';return renderKeep(i)}return Math.abs(n-q.a)<0.001?right(st,i):wrong(st,i)}
-  const h=parseHora(v),[H,M]=q.a.split(':').map(Number);return h===H*60+M?right(st,i):wrong(st,i,h===null?'Escreve a hora assim: 15h20.':pick(RETRY))
+  if(q.t==='num'){const n=parseNum(v,q.unit);if(isNaN(n)){a.msg='Escreve o número com algarismos, por exemplo 24.';a.msgc='wait';return renderKeep(i)}return Math.abs(n-q.a)<0.001?right(st,i):wrong(st,i)}
+  const h=parseHora(v),[H,M]=q.a.split(':').map(Number);if(h===null){a.msg='Escreve a hora assim: 15h20.';a.msgc='wait';return renderKeep(i)}return h===H*60+M?right(st,i):wrong(st,i,pick(RETRY))
 }
 
 function checkTxt(st,i,v){
@@ -264,7 +285,7 @@ async function finish(){
 function renderDone(){
   const st=storyById(S.sid);const {pts,max,stars}=starsFor(st);
   const title=stars===3?'Parabéns'+nm()+'!':stars===2?'Muito bem'+nm()+'!':stars===1?'Boa tentativa'+nm()+'!':'Vamos tentar outra vez'+nm()+'?';
-  const sub=stars===3?'Acertaste quase tudo à primeira. És um verdadeiro detetive das histórias!':stars>=1?'Já percebeste muita coisa. Se repetires a história, ainda ganhas mais estrelas.':'Lê a história outra vez com calma e usa as dicas. Tu consegues!';
+  const sub=pts===max?'Acertaste tudo à primeira. És um verdadeiro detetive das histórias!':stars===3?'Acertaste quase tudo à primeira. És um verdadeiro detetive das histórias!':stars>=1?'Já percebeste muita coisa. Se repetires a história, ainda ganhas mais estrelas.':'Lê a história outra vez com calma e usa as dicas. Tu consegues!';
   $('#app').innerHTML=`<section class="done" id="dn"><h2>${esc(title)}</h2><div class="bigstars" aria-label="${stars} de 3 estrelas">${'★'.repeat(stars)}<span style="color:var(--line)">${'★'.repeat(3-stars)}</span></div><p><b>${pts}</b> de ${max} pontos em "${esc(st.title)}"</p><p>${esc(sub)}</p>${S.levelUp?`<div class="up">Passaste o nível ${esc(lvName(S.levelUp-1))}! Agora vamos melhorar um bocadinho: o nível ${esc(lvName(S.levelUp))} está desbloqueado.</div>`:''}<div class="row" style="justify-content:center;margin-top:14px"><button class="ghost" id="again">Repetir esta história</button><button class="big" id="home">${S.levelUp?'Ir para o nível '+esc(lvName(S.levelUp)):'Escolher outra história'}</button></div></section>`;
   $('#again').onclick=()=>{S.ans[st.id]={};S.view='story';snap();render();scrollTo(0,0)};
   $('#home').onclick=()=>{S.view='home';snap();render();if(L){const t=[...document.querySelectorAll('.lv')][L-1];t?.scrollIntoView({behavior:'smooth'})}else scrollTo(0,0)};

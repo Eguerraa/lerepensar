@@ -22,8 +22,7 @@
     "a": 1,
     "ajuda": [
      "Volta ao texto e lê o primeiro parágrafo devagar.",
-     "Procura a palavra \"cadela\". Que nome aparece logo a seguir?",
-     "A cadela chama-se como a pipoca do cinema."
+     "Procura a palavra \"cadela\". Que nome aparece logo a seguir?"
     ]
    },
    {
@@ -58,7 +57,7 @@
    },
    {
     "t": "mc",
-    "q": "O que comeu o Tomás ao pequeno-almoço?",
+    "q": "O que comeu e bebeu o Tomás ao pequeno-almoço?",
     "o": [
      "Leite com chocolate e uma torrada",
      "Cereais com leite",
@@ -67,36 +66,40 @@
     "a": 0,
     "ajuda": [
      "Procura as palavras \"pequeno-almoço\" no texto.",
-     "Depois dos dois pontos ( : ) aparece o que ele comeu.",
+     "Depois dos dois pontos ( : ) aparece o que ele comeu e bebeu.",
      "São duas coisas: uma bebida e uma coisa para comer."
     ]
    },
    {
     "t": "txt",
-    "q": "O que quis dizer a avó com \"Agora são os dois que precisam de banho\"?",
-    "model": "O Tomás também ficou molhado e sujo como a Pipoca, por isso tanto a cadela como o Tomás precisam de tomar banho.",
+    "q": "O que quis dizer a avó com \"Agora são os dois que precisam de banho\"? Quem são os dois e porque é que precisam de banho?",
+    "model": "Os dois são a Pipoca e o Tomás. A Pipoca caiu ao lago e, quando se sacudiu, molhou o Tomás. Por isso os dois precisam de banho.",
     "minimo": 2,
     "conceitos": [
      {
       "nome": "o Tomás também",
+      "essencial": true,
       "palavras": [
        "tomas",
-       "ele",
        "menino",
        "rapaz",
        "dono",
-       "tambem",
-       "os dois",
-       "ambos",
-       "todos",
-       "cao e o",
+       "pipoca e o",
        "cadela e o",
-       "pipoca e o"
+       "cao e o",
+       "ele tambem",
+       "tambem ele",
+       "ele precisa",
+       "ele precisava",
+       "ele tinha",
+       "ele ficou",
+       "ele estava",
+       "ele tambem tinha"
       ],
       "pista": "Quem mais precisa de banho, além da Pipoca?"
      },
      {
-      "nome": "ficou molhado ou sujo",
+      "nome": "ficaram molhados ou sujos",
       "palavras": [
        "molhado",
        "molhou",
@@ -109,141 +112,22 @@
        "encharcado",
        "lama",
        "sacudiu",
-       "salpicou"
+       "salpicou",
+       "lago",
+       "caiu"
       ],
       "pista": "O que aconteceu ao Tomás quando a Pipoca se sacudiu?"
      }
     ],
     "exemplos": [
+     "Os dois são o Tomás e a Pipoca porque a Pipoca se sacudiu e molhou o Tomás",
      "O Tomás também ficou molhado por isso os dois precisam de banho",
-     "A Pipoca molhou o Tomás e agora os dois estão sujos",
-     "Ele ficou todo molhado como a cadela"
+     "São a Pipoca e o Tomás porque ficaram os dois molhados"
     ],
     "ajuda": [
      "Pensa: quem precisa de banho por ter caído ao lago?",
      "Agora pensa: quem mais ficou molhado? Como é que isso aconteceu?",
      "A avó diz \"os dois\". Escreve quem são os dois e porque precisam de banho."
-    ]
-   }
-  ]
- },
- {
-  "id": "golfinhos",
-  "lv": 2,
-  "title": "Os golfinhos",
-  "kind": "Texto",
-  "img": "golfinhos",
-  "text": [
-   "Os golfinhos vivem no mar, mas não são peixes. São mamíferos, tal como nós, e por isso precisam de vir à superfície para respirar ar. Respiram por um buraco que têm no alto da cabeça, chamado espiráculo.",
-   "Os golfinhos vivem em grupos e comunicam através de assobios e estalidos. Alimentam-se sobretudo de peixes e lulas. Um golfinho pode nadar a mais de 30 quilómetros por hora.",
-   "No estuário do Sado, perto de Setúbal, vive um grupo de golfinhos que muita gente visita de barco."
-  ],
-  "qs": [
-   {
-    "t": "mc",
-    "q": "Os golfinhos são…",
-    "o": [
-     "peixes",
-     "mamíferos",
-     "aves"
-    ],
-    "a": 1,
-    "ajuda": [
-     "Lê a segunda frase do texto.",
-     "O texto diz que os golfinhos são \"tal como nós\". Nós somos peixes ou mamíferos?"
-    ]
-   },
-   {
-    "t": "mc",
-    "q": "Verdadeiro ou falso: os golfinhos respiram debaixo de água.",
-    "o": [
-     "Verdadeiro",
-     "Falso"
-    ],
-    "a": 1,
-    "ajuda": [
-     "Procura no texto o que os golfinhos precisam de fazer para respirar.",
-     "Se respirassem debaixo de água, precisavam de vir à superfície?"
-    ]
-   },
-   {
-    "t": "mc",
-    "q": "Como comunicam os golfinhos?",
-    "o": [
-     "Com assobios e estalidos",
-     "Com cores",
-     "Não comunicam"
-    ],
-    "a": 0,
-    "ajuda": [
-     "Lê o segundo parágrafo.",
-     "Procura a palavra \"comunicam\". O que vem depois de \"através de\"?"
-    ]
-   },
-   {
-    "t": "num",
-    "q": "Um golfinho pode nadar a mais de quantos quilómetros por hora?",
-    "a": 30,
-    "unit": "km/h",
-    "ajuda": [
-     "Procura no texto as palavras \"quilómetros por hora\".",
-     "Que número está antes dessas palavras? Escreve só o número."
-    ]
-   },
-   {
-    "t": "mc",
-    "q": "Perto de que cidade vive um grupo de golfinhos?",
-    "o": [
-     "Porto",
-     "Setúbal",
-     "Faro"
-    ],
-    "a": 1,
-    "ajuda": [
-     "Lê o último parágrafo.",
-     "Que cidade aparece perto do \"estuário do Sado\"?"
-    ]
-   },
-   {
-    "t": "txt",
-    "q": "Explica por palavras tuas o que é o espiráculo.",
-    "model": "É o buraco que os golfinhos têm no alto da cabeça e por onde respiram o ar.",
-    "minimo": 2,
-    "conceitos": [
-     {
-      "nome": "é um buraco",
-      "palavras": [
-       "buraco",
-       "orificio",
-       "furo",
-       "abertura",
-       "nariz",
-       "buraquinho"
-      ],
-      "pista": "O que é que os golfinhos têm no alto da cabeça?"
-     },
-     {
-      "nome": "serve para respirar",
-      "palavras": [
-       "respira",
-       "respirar",
-       "respiram",
-       "respiracao",
-       "ar",
-       "oxigenio"
-      ],
-      "pista": "Para que serve esse buraco?"
-     }
-    ],
-    "exemplos": [
-     "É um buraco na cabeça por onde o golfinho respira",
-     "É por onde eles respiram o ar",
-     "O nariz do golfinho em cima da cabeça para respirar"
-    ],
-    "ajuda": [
-     "Procura a palavra \"espiráculo\" no texto. Lê a frase inteira onde ela aparece.",
-     "O espiráculo é uma coisa que o golfinho tem. Onde fica? Para que serve?",
-     "Escreve uma frase: \"O espiráculo é ... que serve para ...\""
     ]
    }
   ]
@@ -276,7 +160,7 @@
    },
    {
     "t": "mc",
-    "q": "Que conta resolve o problema?",
+    "q": "Que conta fazes para saber quantos cromos comprou a Maria?",
     "o": [
      "4 + 6",
      "6 − 4",
@@ -324,103 +208,1252 @@
   ]
  },
  {
-  "id": "treino",
-  "lv": 3,
-  "title": "O treino de futebol",
-  "kind": "Problema",
-  "img": "treino",
+  "id": "horta",
+  "lv": 1,
+  "title": "A horta da avó Rosa",
+  "kind": "Texto",
+  "img": "horta",
   "text": [
-   "O treino do Rodrigo começa às 17h30 e dura 1 hora e 15 minutos.",
-   "Depois do treino, o Rodrigo demora 20 minutos a chegar a casa. O jantar é às 19h30."
+   "No sábado, a Inês foi a casa da avó Rosa. As duas plantaram alfaces e morangos na horta, ao lado do poço.",
+   "Três dias depois, as alfaces estavam cheias de buracos. \"Foram os caracóis!\", disse a avó. \"Eles adoram alfaces.\"",
+   "Nessa noite, a Inês e a avó foram à horta com uma lanterna. Apanharam os caracóis, puseram-nos num balde e levaram-nos para o campo, longe da horta.",
+   "Na semana seguinte, as alfaces já estavam verdes e bonitas."
   ],
   "qs": [
    {
-    "t": "hora",
-    "q": "A que horas termina o treino?",
-    "a": "18:45",
+    "t": "mc",
+    "q": "Onde foi a Inês no sábado?",
+    "o": [
+     "À escola",
+     "A casa da avó Rosa",
+     "Ao parque"
+    ],
+    "a": 1,
     "ajuda": [
-     "Escreve na folha: começa às 17h30, dura 1 hora e 15 minutos.",
-     "Primeiro soma só a hora: 17h30 mais 1 hora. Que horas são?",
-     "Agora soma os 15 minutos: 30 minutos mais 15 minutos são quantos minutos?",
-     "Junta tudo: a hora que encontraste e os minutos."
-    ]
-   },
-   {
-    "t": "hora",
-    "q": "A que horas chega o Rodrigo a casa?",
-    "a": "19:05",
-    "ajuda": [
-     "Começa na hora em que o treino acaba: 18h45.",
-     "Soma 20 minutos. 45 + 15 = 60, que é uma hora certa. Ainda faltam 5 minutos.",
-     "19h00 mais 5 minutos são?"
+     "Lê a primeira frase da história.",
+     "Procura a palavra \"sábado\". Para onde foi a Inês?"
     ]
    },
    {
     "t": "mc",
-    "q": "O Rodrigo chega a tempo do jantar?",
+    "q": "O que plantaram a Inês e a avó na horta?",
     "o": [
-     "Sim",
-     "Não"
+     "Alfaces e morangos",
+     "Batatas e cenouras",
+     "Tomates e alfaces"
     ],
     "a": 0,
     "ajuda": [
-     "Escreve as duas horas na folha: hora a que chega a casa e hora do jantar.",
-     "Qual é mais cedo? Se chegar antes do jantar, chega a tempo."
+     "Lê o primeiro parágrafo.",
+     "Procura a palavra \"plantaram\". O que vem logo a seguir? São duas coisas."
     ]
    },
    {
     "t": "num",
-    "q": "Quantos minutos sobram até ao jantar?",
-    "a": 25,
-    "unit": "minutos",
+    "q": "Quantos dias depois de plantarem as alfaces é que elas estavam cheias de buracos?",
+    "a": 3,
+    "unit": "dias",
     "ajuda": [
-     "O Rodrigo chega às 19h05 e o jantar é às 19h30.",
-     "Conta de 5 em 5 minutos: 19h05, 19h10, 19h15 ... até 19h30.",
-     "Quantos saltos de 5 minutos deste? Multiplica por 5."
+     "Lê o segundo parágrafo.",
+     "A primeira frase diz quantos dias passaram. Escreve esse número com algarismos."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Quando é que foram apanhar os caracóis?",
+    "o": [
+     "De manhã",
+     "À tarde",
+     "À noite"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o terceiro parágrafo.",
+     "Olha para as primeiras palavras do parágrafo.",
+     "Pensa também: para que precisavam elas de uma lanterna?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Onde puseram os caracóis depois de os apanharem?",
+    "o": [
+     "Numa caixa",
+     "Num balde",
+     "Num saco"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê outra vez o terceiro parágrafo.",
+     "Procura a palavra \"puseram-nos\". Onde é que os puseram?"
     ]
    },
    {
     "t": "txt",
-    "q": "Explica como descobriste a hora a que o treino termina.",
-    "model": "Somei 1 hora a 17h30 e deu 18h30. Depois somei 15 minutos e deu 18h45.",
+    "q": "Quem estava a estragar a horta? E o que fizeram a Inês e a avó para resolver o problema?",
+    "model": "Eram os caracóis, que comiam as alfaces. A Inês e a avó apanharam-nos à noite com uma lanterna e levaram-nos para o campo, longe da horta.",
     "minimo": 2,
     "conceitos": [
      {
-      "nome": "somou 1 hora",
+      "nome": "eram os caracóis",
+      "essencial": true,
       "palavras": [
-       "uma hora",
-       "1 hora",
-       "1h",
-       "18h30",
-       "18h",
-       "mais uma hora",
-       "dezoito e meia",
-       "18 e meia"
+       "caracol",
+       "caracois",
+       "caracoes",
+       "caracolinhos"
       ],
-      "pista": "O que somaste primeiro a 17h30?"
+      "pista": "Quem fez os buracos nas alfaces?"
      },
      {
-      "nome": "somou 15 minutos",
+      "nome": "apanharam-nos e levaram-nos para longe",
       "palavras": [
-       "15",
-       "quinze",
-       "15 minutos",
-       "18h45",
-       "um quarto",
-       "dezoito e quarenta e cinco",
-       "quarto"
+       "apanharam",
+       "apanhar",
+       "apanhou",
+       "apanhamos",
+       "apanhavam",
+       "apanhados",
+       "apanhadas",
+       "lanterna",
+       "levaram",
+       "levar",
+       "levou",
+       "longe",
+       "para o campo",
+       "balde",
+       "tiraram",
+       "tirar",
+       "tirou",
+       "mudaram"
       ],
-      "pista": "E depois, quantos minutos faltava somar?"
+      "pista": "O que fizeram a Inês e a avó aos caracóis nessa noite?"
      }
     ],
     "exemplos": [
-     "Somei uma hora e deu 18h30 depois somei 15 minutos e deu 18h45",
-     "17h30 mais 1 hora são 18h30 mais 15 minutos 18h45"
+     "Eram os caracóis e elas apanharam-nos com uma lanterna e levaram-nos para longe",
+     "Os caracóis comiam as alfaces e a avó e a Inês puseram-nos num balde e levaram-nos para o campo",
+     "Foram os caracóis. Apanharam-nos à noite e levaram-nos para longe"
     ],
     "ajuda": [
-     "Pensa no que fizeste na primeira pergunta.",
-     "Diz o que somaste primeiro (a hora) e que hora deu.",
-     "Depois diz o que somaste a seguir (os minutos) e a hora final."
+     "Lê outra vez o segundo parágrafo. O que apareceu nas alfaces? Quem foi?",
+     "Agora lê o terceiro parágrafo. O que fizeram a Inês e a avó nessa noite?",
+     "Escreve duas frases: uma diz quem estragava a horta, a outra diz o que elas fizeram."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "macas",
+  "lv": 1,
+  "title": "As maçãs do lanche",
+  "kind": "Problema",
+  "img": "macas",
+  "text": [
+   "Na escola do Martim, há um cesto com 48 maçãs para o lanche.",
+   "No intervalo da manhã, os alunos comeram 23 maçãs.",
+   "À tarde, a cozinheira, a dona Graça, trouxe mais 17 maçãs da despensa e pô-las no cesto."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Que conta fazes para saber quantas maçãs ficaram no cesto depois do intervalo?",
+    "o": [
+     "48 + 23",
+     "48 − 23",
+     "48 + 17",
+     "23 − 17"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Pega numa folha e escreve: no cesto havia 48 maçãs.",
+     "No intervalo, os alunos comeram 23 maçãs. Depois de as comerem, ficam mais maçãs ou menos maçãs no cesto?",
+     "Quando ficam menos, a conta é de tirar. Procura a opção que tira as maçãs comidas às maçãs do cesto."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas maçãs ficaram no cesto depois do intervalo? Escreve só o número.",
+    "a": 25,
+    "unit": "maçãs",
+    "ajuda": [
+     "Escreve a conta na folha: 48 − 23.",
+     "Começa pelas unidades: 8 − 3.",
+     "Agora as dezenas: 4 dezenas menos 2 dezenas. Junta as dezenas e as unidades que encontraste."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas maçãs havia no cesto depois de a dona Graça trazer mais?",
+    "a": 42,
+    "unit": "maçãs",
+    "ajuda": [
+     "Começa nas maçãs que ficaram no cesto depois do intervalo.",
+     "A dona Graça trouxe mais 17. Trazer mais é somar.",
+     "Primeiro soma as dezenas: 20 + 10. Depois soma as unidades: 5 + 7. Por fim, junta os dois resultados."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "No fim do dia, há mais ou menos maçãs no cesto do que havia de manhã?",
+    "o": [
+     "Menos",
+     "Mais",
+     "O mesmo número"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Escreve os dois números na folha: quantas maçãs havia de manhã e quantas há no fim do dia.",
+     "Compara primeiro as dezenas. Se forem iguais, compara as unidades.",
+     "Qual dos dois números é maior?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas maçãs faltam para o cesto voltar a ter 48 maçãs?",
+    "a": 6,
+    "unit": "maçãs",
+    "ajuda": [
+     "Agora há 42 maçãs no cesto e queremos chegar às 48.",
+     "Conta pelos dedos a partir de 42: 43, 44, 45... até chegares a 48.",
+     "Quantos dedos levantaste?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste quantas maçãs havia no cesto no fim do dia. Que contas fizeste e com que números?",
+    "model": "Primeiro fiz 48 menos 23, que dá 25. Depois somei as 17 maçãs que a dona Graça trouxe: 25 mais 17 dá 42.",
+    "minimo": 3,
+    "conceitos": [
+     {
+      "nome": "tirou as 23 maçãs que os alunos comeram",
+      "essencial": true,
+      "palavras": [
+       "menos 23",
+       "menos vinte e tres",
+       "48 23",
+       "65 23",
+       "tirei 23",
+       "tirei as 23",
+       "tirar 23",
+       "tirar as 23",
+       "tira 23",
+       "tira as 23",
+       "tirando 23",
+       "tirando as 23",
+       "tirei vinte e tres",
+       "retirei 23",
+       "retirei as 23",
+       "subtrai 23",
+       "subtrai as 23",
+       "subtrair 23",
+       "subtrair as 23",
+       "48 as 23",
+       "48 tirei 23",
+       "comeram 23",
+       "comeram as 23",
+       "23 que comeram",
+       "23 que os alunos comeram",
+       "23 que eles comeram",
+       "23 comidas",
+       "tirei as que",
+       "tirei as macas que",
+       "tirar as que",
+       "tira as que",
+       "menos as que",
+       "menos as macas que",
+       "tirei as comidas",
+       "tirei as do intervalo",
+       "conta de menos",
+       "conta de tirar",
+       "uma de menos",
+       "subtracao",
+       "uma subtracao",
+       "vinte e cinco",
+       "23 17 6",
+       "23 menos 17",
+       "menos 6",
+       "48 6",
+       "25 mais",
+       "25 e depois",
+       "deu 25",
+       "da 25",
+       "ficaram 25",
+       "ficou 25",
+       "ficam 25",
+       "sobraram 25",
+       "sobram 25",
+       "17 a 23",
+       "17 as 23",
+       "17 aos 23",
+       "tirei 6",
+       "tirei as 6",
+       "tirar 6",
+       "6 a 48",
+       "6 as 48",
+       "6 aos 48"
+      ],
+      "pista": "O que aconteceu às 23 maçãs que os alunos comeram? Que conta fizeste com elas?"
+     },
+     {
+      "nome": "juntou as 17 maçãs que a dona Graça trouxe",
+      "essencial": true,
+      "palavras": [
+       "mais 17",
+       "mais dezassete",
+       "somei 17",
+       "somei as 17",
+       "somar 17",
+       "somar as 17",
+       "soma 17",
+       "juntei 17",
+       "juntei as 17",
+       "juntar 17",
+       "juntar as 17",
+       "junta 17",
+       "juntando 17",
+       "juntando as 17",
+       "acrescentei 17",
+       "acrescentei as 17",
+       "adicionei 17",
+       "adicionei as 17",
+       "juntei dezassete",
+       "somei dezassete",
+       "trouxe 17",
+       "trouxe as 17",
+       "trouxe mais 17",
+       "17 que a dona graca trouxe",
+       "17 que trouxe",
+       "17 que ela trouxe",
+       "17 da dona graca",
+       "17 da despensa",
+       "17 que vieram",
+       "juntei as que",
+       "somei as que",
+       "juntar as que",
+       "somar as que",
+       "mais as que",
+       "juntei as macas que",
+       "somei as macas que",
+       "acrescentei as que",
+       "adicionei as que",
+       "juntei as da",
+       "somei as da",
+       "mais as da",
+       "conta de mais",
+       "conta de somar",
+       "conta de juntar",
+       "uma de mais",
+       "uma soma",
+       "adicao",
+       "uma adicao",
+       "42",
+       "quarenta e duas",
+       "quarenta e dois",
+       "65",
+       "sessenta e cinco"
+      ],
+      "pista": "E as 17 maçãs que a dona Graça trouxe? Que conta fizeste com elas?"
+     },
+     {
+      "nome": "começou nas 48 maçãs",
+      "palavras": [
+       "48",
+       "quarenta e oito"
+      ],
+      "pista": "Quantas maçãs havia no cesto de manhã?"
+     }
+    ],
+    "exemplos": [
+     "48 menos 23 dá 25 e 25 mais 17 dá 42",
+     "Tirei as 23 que comeram às 48 e depois juntei as 17 que a dona Graça trouxe",
+     "Fiz 48 - 23 = 25 e depois 25 + 17 = 42"
+    ],
+    "ajuda": [
+     "Volta às perguntas em que contaste as maçãs. Que conta fizeste em cada uma?",
+     "Primeiro os alunos comeram maçãs. Depois a dona Graça trouxe maçãs. Uma conta é de tirar e a outra é de juntar.",
+     "Escreve as duas contas com os números: \"Primeiro fiz ... e depois fiz ...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "convite",
+  "lv": 1,
+  "title": "O convite da Leonor",
+  "kind": "Texto",
+  "img": "convite",
+  "text": [
+   "Olá! Vou fazer 9 anos e quero muito que venhas à minha festa de aniversário!",
+   "Quando? No sábado, dia 14 de março, às 15h30.",
+   "Onde? No Parque da Cidade, ao pé do lago dos patos.",
+   "Vamos fazer um piquenique e jogar à bola. Traz um chapéu, porque vamos estar muito tempo ao sol.",
+   "Até quarta-feira, diz-me se vens. Também podes dizer à minha mãe, a Sofia.",
+   "Um beijinho da Leonor"
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Onde vai ser a festa?",
+    "o": [
+     "Em casa da Leonor",
+     "No Parque da Cidade",
+     "Na escola"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Procura no convite a palavra \"Onde?\".",
+     "Lê a frase que vem logo a seguir."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos anos vai fazer a Leonor?",
+    "a": 9,
+    "unit": "anos",
+    "ajuda": [
+     "Lê a primeira frase do convite.",
+     "Procura as palavras \"Vou fazer\". Que número vem a seguir?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Em que dia é a festa?",
+    "o": [
+     "Sábado, dia 14 de março",
+     "Domingo, dia 14 de março",
+     "Sábado, dia 4 de março"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Procura no convite a palavra \"Quando?\".",
+     "Lê com atenção o dia da semana e o número do dia. As opções são muito parecidas!"
+    ]
+   },
+   {
+    "t": "hora",
+    "q": "A que horas começa a festa?",
+    "a": "15:30",
+    "ajuda": [
+     "Procura no convite a palavra \"Quando?\".",
+     "Depois do dia vem a hora. Escreve as horas e os minutos como estão no convite."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Além da Leonor, a quem podes dizer se vais à festa?",
+    "o": [
+     "À professora",
+     "Ao pai da Leonor",
+     "À Sofia, a mãe da Leonor"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê a parte do convite que fala de dizer se vens.",
+     "Procura a palavra \"Também\". A quem mais podes dizer?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "No convite, a Leonor pede-te que leves uma coisa para a festa. O que é? Explica porque é que é preciso levá-la.",
+    "model": "Tenho de levar um chapéu, porque vamos estar muito tempo ao sol.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "um chapéu",
+      "essencial": true,
+      "palavras": [
+       "chapeu",
+       "chapeus",
+       "xapeu",
+       "chapelinho",
+       "chapeuzinho",
+       "bone",
+       "bones",
+       "bonezinho"
+      ],
+      "pista": "Lê o convite outra vez. O que te pede a Leonor para levares?"
+     },
+     {
+      "nome": "por causa do sol",
+      "palavras": [
+       "sol",
+       "calor",
+       "queimar",
+       "queimado",
+       "escaldao",
+       "insolacao",
+       "proteger",
+       "protege",
+       "sombra",
+       "muito tempo ao sol",
+       "cabeca quente",
+       "dor de cabeca",
+       "dores de cabeca"
+      ],
+      "pista": "Porque é que a Leonor te pede para levar isso? Onde vão estar muito tempo?"
+     }
+    ],
+    "exemplos": [
+     "Um chapéu porque vamos estar muito tempo ao sol",
+     "Tenho de levar um chapéu por causa do sol",
+     "Um chapéu para o sol não fazer mal"
+    ],
+    "ajuda": [
+     "Lê a parte do convite que fala do piquenique.",
+     "Procura a palavra \"Traz\". O que vem a seguir?",
+     "Agora lê o resto dessa frase: a explicação vem depois de \"porque\"."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mealheiro",
+  "lv": 1,
+  "title": "O mealheiro do Rui",
+  "kind": "Problema",
+  "img": "mealheiro",
+  "text": [
+   "O Rui abriu o mealheiro e espalhou o dinheiro em cima da cama.",
+   "Encontrou 3 notas de 5 euros, 4 moedas de 2 euros e 6 moedas de 1 euro.",
+   "O Rui quer comprar uns patins que custam 35 euros."
+  ],
+  "qs": [
+   {
+    "t": "num",
+    "q": "Quanto dinheiro tem o Rui em notas?",
+    "a": 15,
+    "unit": "euros",
+    "ajuda": [
+     "Desenha 3 notas na folha e escreve 5 € em cada uma.",
+     "Conta de 5 em 5, uma nota de cada vez: 5, 10, ..."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quanto dinheiro tem o Rui em moedas de 2 euros?",
+    "a": 8,
+    "unit": "euros",
+    "ajuda": [
+     "Desenha 4 moedas na folha e escreve 2 € em cada uma.",
+     "Conta de 2 em 2, uma moeda de cada vez: 2, 4, ..."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que conta mostra quanto dinheiro o Rui tem ao todo?",
+    "o": [
+     "3 + 4 + 6",
+     "5 + 2 + 1",
+     "15 + 8 + 6",
+     "15 + 8"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Atenção: não queremos saber quantas notas e moedas há, mas quantos euros valem.",
+     "Escreve na folha quantos euros há em notas, quantos há em moedas de 2 euros e quantos há em moedas de 1 euro.",
+     "A conta certa junta os euros dessas três partes."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quanto dinheiro tem o Rui ao todo?",
+    "a": 29,
+    "unit": "euros",
+    "ajuda": [
+     "Escreve na folha: notas, 15 €. Moedas de 2 €, 8 €. Moedas de 1 €, 6 €.",
+     "Primeiro soma 15 + 8.",
+     "Depois junta os 6 euros das moedas de 1 euro."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O Rui já tem dinheiro para comprar os patins?",
+    "o": [
+     "Sim, e ainda lhe sobra dinheiro",
+     "Não, ainda lhe falta dinheiro",
+     "Sim, tem o dinheiro certo"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Escreve na folha quanto dinheiro tem o Rui e quanto custam os patins.",
+     "Qual dos dois números é maior? Se o preço for maior do que o dinheiro, o dinheiro chega?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quanto dinheiro falta ao Rui para comprar os patins?",
+    "a": 6,
+    "unit": "euros",
+    "ajuda": [
+     "Os patins custam 35 € e o Rui tem 29 €.",
+     "Conta a partir de 29 até chegares a 35: 30, 31, 32, ...",
+     "Quantos números contaste?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste quanto dinheiro falta ao Rui. Que conta fizeste e com que números?",
+    "model": "Fiz 35 menos 29, que dá 6. Os patins custam 35 euros e o Rui só tem 29 euros, por isso faltam 6 euros.",
+    "minimo": 4,
+    "conceitos": [
+     {
+      "nome": "a conta certa: tirou o dinheiro do Rui ao preço (ou contou de 29 até 35, ou comparou os dois)",
+      "essencial": true,
+      "palavras": [
+       "35 menos 29",
+       "35 29",
+       "29 35",
+       "menos 29",
+       "menos vinte e nove",
+       "tirei 29",
+       "tirei os 29",
+       "tirar 29",
+       "tirar os 29",
+       "tira 29",
+       "tira os 29",
+       "tirando 29",
+       "tirando os 29",
+       "retirei 29",
+       "retirei os 29",
+       "subtrai 29",
+       "subtrai os 29",
+       "subtrair 29",
+       "subtrair os 29",
+       "tirei vinte e nove",
+       "tirei 35",
+       "tirei os 35",
+       "35 a 29",
+       "35 aos 29",
+       "29 ate 35",
+       "29 ate aos 35",
+       "29 ate ao 35",
+       "29 ate os 35",
+       "29 ate chegar",
+       "29 para 35",
+       "29 para os 35",
+       "29 para o 35",
+       "29 para chegar",
+       "do 29 ao 35",
+       "dos 29 aos 35",
+       "de 29 a 35",
+       "de 29 ate",
+       "desde 29",
+       "desde o 29",
+       "29 mais 6",
+       "6 mais 29",
+       "29 mais quanto",
+       "35 menos 6",
+       "35 6 29",
+       "30 31 32",
+       "contei a partir",
+       "contei desde",
+       "contei do 29",
+       "contei de 29",
+       "contei dos 29",
+       "contei com os dedos",
+       "contei pelos dedos",
+       "tirei o dinheiro",
+       "tirei o que",
+       "tira o que",
+       "tirar o que",
+       "menos o dinheiro",
+       "menos o que",
+       "tirei os euros",
+       "menos os euros",
+       "conta de menos",
+       "conta de tirar",
+       "uma de menos",
+       "subtracao",
+       "uma subtracao",
+       "diferenca",
+       "35 e ele tem 29",
+       "35 e o rui tem 29",
+       "35 e tem 29",
+       "35 e so tem 29",
+       "35 e ele so tem 29",
+       "35 e o rui so tem 29",
+       "35 e ele tinha 29",
+       "35 e o rui tinha 29",
+       "35 euros e ele tem 29",
+       "35 euros e o rui tem 29",
+       "35 euros e tem 29",
+       "35 euros e so tem 29",
+       "35 euros e ele so tem 29",
+       "35 euros e o rui so tem 29",
+       "tem 29 e os patins",
+       "tem 29 euros e os patins",
+       "tem 29 e eles custam",
+       "tinha 29 e os patins",
+       "29 e os patins custam 35",
+       "29 e os patins sao 35",
+       "29 e custam 35",
+       "29 euros e os patins custam 35",
+       "29 e os patins 35",
+       "29 menos 35",
+       "29 menos os 35",
+       "35 15 8 6",
+       "35 menos 15 menos 8 menos 6",
+       "menos 15 menos 8 menos 6"
+      ],
+      "pista": "Que conta fizeste com o preço dos patins e com o dinheiro do Rui?"
+     },
+     {
+      "nome": "o dinheiro do Rui, 29 euros",
+      "palavras": [
+       "29",
+       "vinte e nove",
+       "o que tem",
+       "o que ele tem",
+       "o rui tem",
+       "ele tem",
+       "ele so tem",
+       "dinheiro do rui",
+       "dinheiro dele",
+       "dinheiro que tem",
+       "dinheiro que ele tem",
+       "dinheiro que o rui tem",
+       "mealheiro",
+       "30 31 32",
+       "15 8 6",
+       "15 mais 8 mais 6"
+      ],
+      "pista": "Quanto dinheiro tem o Rui?"
+     },
+     {
+      "nome": "o preço dos patins, 35 euros",
+      "palavras": [
+       "35",
+       "trinta e cinco",
+       "preco",
+       "custam",
+       "custa",
+       "patins"
+      ],
+      "pista": "Quanto custam os patins?"
+     },
+     {
+      "nome": "disse a conta que fez ou quanto falta",
+      "palavras": [
+       "menos",
+       "tirei",
+       "tirar",
+       "tira",
+       "tirando",
+       "retirei",
+       "subtrai",
+       "subtrair",
+       "subtracao",
+       "diferenca",
+       "contei",
+       "conta",
+       "35 29",
+       "29 35",
+       "29 mais 6",
+       "6 mais 29",
+       "faltam",
+       "falta",
+       "faltava",
+       "6",
+       "seis"
+      ],
+      "pista": "Que conta fizeste com esses números?"
+     }
+    ],
+    "exemplos": [
+     "35 menos 29 dá 6",
+     "Os patins custam 35 e o Rui tem 29 por isso fiz 35 - 29 = 6",
+     "Contei do 29 até ao 35 e deu 6"
+    ],
+    "ajuda": [
+     "Volta à pergunta anterior. O que fizeste para saber quanto falta?",
+     "Escreve os dois números: quanto custam os patins e quanto dinheiro tem o Rui.",
+     "Escreve a conta com esses dois números: \"Fiz ... e deu ...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "novelo",
+  "lv": 1,
+  "title": "O Bolinhas e o novelo",
+  "kind": "Texto",
+  "img": "novelo",
+  "text": [
+   "A tia Graça estava a fazer uma camisola de lã azul. Pousou o novelo no sofá e foi à cozinha fazer um chá.",
+   "O gato Bolinhas viu o novelo e saltou logo para cima dele. Empurrou-o com a pata e correu atrás dele à volta da mesa e por baixo das cadeiras.",
+   "Quando a tia voltou, a sala estava cheia de fios azuis. O Bolinhas estava todo enrolado na lã e não se conseguia mexer.",
+   "\"Ai, Bolinhas, que grande confusão!\", disse a tia. Depois riu-se e soltou-o com cuidado."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Quem é o Bolinhas?",
+    "o": [
+     "O cão da tia",
+     "Um gato",
+     "Um coelho"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Procura o nome \"Bolinhas\" no texto.",
+     "Que palavra aparece logo antes do nome?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O que estava a tia Graça a fazer?",
+    "o": [
+     "Uma camisola de lã",
+     "Um cachecol de lã",
+     "Um bolo"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê a primeira frase da história.",
+     "A tia estava a fazer uma peça de roupa. Qual?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Onde é que a tia pousou o novelo?",
+    "o": [
+     "Na mesa",
+     "Na cadeira",
+     "No sofá"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "Procura a palavra \"Pousou\". Onde pousou a tia o novelo?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O que fez o Bolinhas logo que viu o novelo?",
+    "o": [
+     "Foi dormir para o sofá",
+     "Saltou para cima dele",
+     "Fugiu para a cozinha"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o segundo parágrafo.",
+     "Procura a palavra \"logo\". O que fez o Bolinhas?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Como se sentiu a tia no fim da história?",
+    "o": [
+     "Achou graça",
+     "Ficou triste",
+     "Ficou muito zangada"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o último parágrafo.",
+     "O que fez a tia depois de falar com o Bolinhas?",
+     "Pensa: o que sente uma pessoa quando se ri?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Porque é que o Bolinhas não se conseguia mexer? Conta também o que ele tinha andado a fazer com o novelo.",
+    "model": "Porque andou a brincar com o novelo e ficou todo enrolado na lã.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "ficou enrolado na lã",
+      "essencial": true,
+      "palavras": [
+       "enrolado",
+       "enrolada",
+       "enrolados",
+       "enrolou",
+       "enrolar",
+       "enroladinho",
+       "embrulhado",
+       "embrulhou",
+       "emaranhado",
+       "amarrado",
+       "amarrou",
+       "atado",
+       "na la",
+       "em la",
+       "nos fios",
+       "no fio",
+       "preso no novelo",
+       "presa no novelo",
+       "preso ao novelo",
+       "fios o prenderam",
+       "fios prenderam",
+       "fio o prendeu",
+       "fio prendeu",
+       "la o prendeu",
+       "la prendeu",
+       "novelo o prendeu",
+       "novelo prendeu",
+       "prendeu se",
+       "com os fios",
+       "com o fio",
+       "entre os fios",
+       "fios a volta",
+       "la a volta",
+       "a volta dele",
+       "em volta dele",
+       "cheio de fios",
+       "cheio de la",
+       "coberto de la",
+       "coberto de fios"
+      ],
+      "pista": "Lê o terceiro parágrafo. Como estava o Bolinhas quando a tia voltou?"
+     },
+     {
+      "nome": "brincou com o novelo",
+      "palavras": [
+       "brincou",
+       "brincar",
+       "brincava",
+       "brincadeira",
+       "novelo",
+       "correu",
+       "correr",
+       "corria",
+       "saltou",
+       "empurrou",
+       "rebolou",
+       "rebolar",
+       "a volta da mesa"
+      ],
+      "pista": "O que tinha estado o Bolinhas a fazer com o novelo?"
+     }
+    ],
+    "exemplos": [
+     "Porque brincou com o novelo e ficou todo enrolado na lã",
+     "Ficou enrolado na lã quando andava a correr atrás do novelo",
+     "Porque se enrolou todo no fio do novelo"
+    ],
+    "ajuda": [
+     "Lê o segundo parágrafo: o que fez o Bolinhas com o novelo?",
+     "Agora lê o terceiro parágrafo: como estava o Bolinhas quando a tia voltou?",
+     "Escreve: \"O Bolinhas não se mexia porque...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ovos",
+  "lv": 1,
+  "title": "Os ovos da quinta",
+  "kind": "Problema",
+  "img": "ovos",
+  "text": [
+   "A Inês passa as férias na quinta do avô Joaquim. Todas as manhãs, ajuda o avô a apanhar os ovos das galinhas e a arrumá-los em caixas. Cada caixa leva 6 ovos.",
+   "Na segunda-feira, encheram 5 caixas. Na terça-feira, encheram 10 caixas.",
+   "Na quarta-feira, apanharam 24 ovos. Nesse dia, a vizinha Rosa veio buscar 2 caixas cheias para fazer bolos."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Quantos ovos leva cada caixa?",
+    "o": [
+     "5 ovos",
+     "10 ovos",
+     "6 ovos",
+     "24 ovos"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o primeiro parágrafo com atenção.",
+     "Procura a frase que começa por \"Cada caixa\". Que número aparece nessa frase?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que conta usas para saber quantos ovos apanharam na segunda-feira?",
+    "o": [
+     "5 × 6",
+     "5 + 6",
+     "6 − 5",
+     "10 × 6"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Na segunda-feira encheram 5 caixas e cada caixa leva 6 ovos.",
+     "Desenha 5 caixas na folha e põe 6 bolinhas dentro de cada uma.",
+     "Quando juntamos grupos iguais, que conta fazemos? Somar o mesmo número várias vezes é multiplicar."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos ovos apanharam na segunda-feira? Escreve só o número.",
+    "a": 30,
+    "unit": "ovos",
+    "ajuda": [
+     "Olha para o desenho das 5 caixas com 6 ovos cada uma.",
+     "Conta de 6 em 6: 6, 12, 18, ...",
+     "Também podes usar a tabuada do 5: 6 × 5 é o mesmo que 5 × 6."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos ovos apanharam na terça-feira?",
+    "a": 60,
+    "unit": "ovos",
+    "ajuda": [
+     "Na terça-feira encheram 10 caixas e cada caixa leva 6 ovos.",
+     "Lembra-te da tabuada do 10: 10 × 1 = 10, 10 × 2 = 20, 10 × 3 = 30, ...",
+     "Continua a tabuada até chegares a 10 × 6."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos ovos levou a vizinha Rosa?",
+    "a": 12,
+    "unit": "ovos",
+    "ajuda": [
+     "A vizinha levou 2 caixas e cada caixa tem 6 ovos.",
+     "Desenha 2 caixas com 6 bolinhas em cada uma.",
+     "Conta as bolinhas todas, ou usa a tabuada do 2: 2 × 6."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Na quarta-feira, de quantas caixas precisaram para arrumar os 24 ovos?",
+    "a": 4,
+    "unit": "caixas",
+    "ajuda": [
+     "Desenha 24 bolinhas na folha, uma por cada ovo.",
+     "Faz uma roda à volta de cada grupo de 6 bolinhas. Cada roda é uma caixa.",
+     "Conta as rodas que fizeste."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste de quantas caixas precisaram na quarta-feira. Que conta fizeste e com que números?",
+    "model": "Fiz 24 a dividir por 6, que dá 4, porque 4 × 6 = 24. Por isso precisaram de 4 caixas.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "dividiu por 6 (ou viu que 4 vezes 6 dá 24, ou contou de 6 em 6)",
+      "essencial": true,
+      "palavras": [
+       "24 6 4",
+       "24h6",
+       "pelos 6",
+       "de 6 em 6",
+       "6 em 6",
+       "seis em seis",
+       "6 a 6",
+       "6 6 6 6",
+       "menos 6 menos 6",
+       "6 12 18",
+       "12 18 24",
+       "4 vezes 6",
+       "6 vezes 4",
+       "quatro vezes seis",
+       "seis vezes quatro",
+       "4 x 6",
+       "6 x 4",
+       "4x6",
+       "6x4",
+       "4 6 24",
+       "6 4 24",
+       "4 caixas de 6",
+       "quatro caixas de seis",
+       "4 grupos de 6",
+       "4 grupos",
+       "grupos de 6",
+       "grupos de seis",
+       "grupinhos de 6",
+       "rodas de 6",
+       "roda de 6",
+       "montes de 6",
+       "montinhos de 6",
+       "conjuntos de 6",
+       "pelas caixas",
+       "por caixas",
+       "6 ovos cada caixa",
+       "tabuada do 6",
+       "tabuada do seis",
+       "conta de dividir",
+       "uma divisao",
+       "dividi por 6",
+       "dividir por 6",
+       "dividido por 6",
+       "a dividir por 6",
+       "divide por 6",
+       "dividindo por 6",
+       "divido por 6",
+       "dividi por seis",
+       "dividir por seis",
+       "a dividir por seis",
+       "24 por 6",
+       "24 ovos por 6",
+       "ovos por 6",
+       "4 por 6",
+       "6 mais 6 mais 6 mais 6",
+       "seis mais seis mais seis mais seis",
+       "12 mais 12",
+       "18 mais 6",
+       "6 mais 18",
+       "6 cabe",
+       "o 6 cabe",
+       "6 cabem",
+       "seis cabe",
+       "quantas vezes o 6",
+       "vezes cabe o 6",
+       "vezes o 6 cabe",
+       "pondo 6",
+       "metendo 6",
+       "6 de cada vez",
+       "pus 6 ovos em cada caixa ate",
+       "pus 6 em cada caixa ate",
+       "meti 6 ovos em cada caixa ate",
+       "meti 6 em cada caixa ate"
+      ],
+      "pista": "Quantos ovos cabem em cada caixa? Que conta fizeste com esse número?"
+     },
+     {
+      "nome": "os 24 ovos",
+      "palavras": [
+       "24",
+       "vinte e quatro"
+      ],
+      "pista": "Quantos ovos apanharam na quarta-feira?"
+     }
+    ],
+    "exemplos": [
+     "24 a dividir por 6 dá 4",
+     "Fiz 24 : 6 = 4",
+     "Contei de 6 em 6 até 24 e deu 4 caixas"
+    ],
+    "ajuda": [
+     "Volta à pergunta anterior. O que desenhaste ou que conta fizeste?",
+     "Pensa: quantos ovos havia e quantos ovos cabem em cada caixa?",
+     "Escreve a conta com esses números: \"Fiz ... a dividir por ...\" ou \"... vezes ... dá ...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "golfinhos",
+  "lv": 2,
+  "title": "Os golfinhos",
+  "kind": "Texto",
+  "img": "golfinhos",
+  "text": [
+   "Os golfinhos vivem no mar, mas não são peixes. São mamíferos, tal como nós, e por isso precisam de vir à superfície para respirar ar. Respiram por um buraco que têm no alto da cabeça, chamado espiráculo.",
+   "Os golfinhos vivem em grupos e comunicam através de assobios e estalidos. Alimentam-se sobretudo de peixes e lulas. Um golfinho pode nadar a mais de 30 quilómetros por hora.",
+   "Perto de Setúbal, onde o rio Sado se junta ao mar, vive um grupo de golfinhos que muita gente visita de barco."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Os golfinhos são…",
+    "o": [
+     "peixes",
+     "mamíferos",
+     "aves"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê a segunda frase do texto.",
+     "O texto diz que os golfinhos são \"tal como nós\". Nós somos peixes ou mamíferos?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Se um golfinho ficar muito tempo debaixo de água sem vir à superfície, o que lhe acontece?",
+    "o": [
+     "Respira pela boca, como os peixes.",
+     "Fica sem ar.",
+     "Nada mais depressa."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê a segunda frase do texto.",
+     "Os golfinhos precisam de vir à superfície para quê?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Como comunicam os golfinhos?",
+    "o": [
+     "Com assobios e estalidos",
+     "Com cores",
+     "Não comunicam"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o segundo parágrafo.",
+     "Procura a palavra \"comunicam\". O que vem depois de \"através de\"?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Um golfinho pode nadar a mais de quantos quilómetros por hora?",
+    "a": 30,
+    "unit": "km/h",
+    "ajuda": [
+     "Procura no texto as palavras \"quilómetros por hora\".",
+     "Que número está antes dessas palavras? Escreve só o número."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Perto de que cidade vive um grupo de golfinhos?",
+    "o": [
+     "Porto",
+     "Faro",
+     "Setúbal"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o último parágrafo.",
+     "Que cidade aparece perto do rio Sado?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica por palavras tuas o que é o espiráculo e para que serve.",
+    "model": "É o buraco que os golfinhos têm no alto da cabeça e serve para respirarem o ar.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "é um buraco",
+      "palavras": [
+       "buraco",
+       "orificio",
+       "furo",
+       "abertura",
+       "nariz",
+       "buraquinho"
+      ],
+      "pista": "O que é que os golfinhos têm no alto da cabeça?"
+     },
+     {
+      "nome": "serve para respirar",
+      "palavras": [
+       "respira",
+       "respirar",
+       "respiram",
+       "respiracao",
+       "ar",
+       "oxigenio"
+      ],
+      "pista": "Para que serve esse buraco?"
+     }
+    ],
+    "exemplos": [
+     "É um buraco na cabeça por onde o golfinho respira",
+     "É por onde eles respiram o ar",
+     "O nariz do golfinho em cima da cabeça para respirar"
+    ],
+    "ajuda": [
+     "Procura a palavra \"espiráculo\" no texto. Lê a frase inteira onde ela aparece.",
+     "O espiráculo é uma coisa que o golfinho tem. Onde fica? Para que serve?",
+     "Escreve uma frase: \"O espiráculo é ... que serve para ...\""
     ]
    }
   ]
@@ -488,7 +1521,8 @@
       "palavras": [
        "pai"
       ],
-      "pista": "Quem comeu metade da pizza?"
+      "pista": "Quem comeu metade da pizza?",
+      "essencial": true
      },
      {
       "nome": "comeu metade ou 4 fatias",
@@ -497,9 +1531,8 @@
        "4",
        "quatro",
        "mais fatias",
-       "mais pizza",
        "meia pizza",
-       "mais"
+       "meia"
       ],
       "pista": "Quantas fatias comeu essa pessoa? Compara com os outros."
      }
@@ -512,6 +1545,1557 @@
      "Escreve quantas fatias comeu cada um: Pedro, irmã e pai.",
      "Quem tem o número maior?",
      "Escreve: \"Quem comeu mais foi ... porque comeu ... fatias.\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "abelhas",
+  "lv": 2,
+  "title": "As abelhas",
+  "kind": "Texto",
+  "img": "abelhas",
+  "text": [
+   "As abelhas são insetos pequenos, com 6 patas e 4 asas. Vivem em grandes grupos, numa casa chamada colmeia.",
+   "Em cada colmeia há uma rainha, que é a única abelha que põe ovos. As obreiras fazem quase todo o trabalho: limpam a colmeia, cuidam dos ovos e vão buscar comida. Os zangões são os machos e não têm ferrão, por isso não picam.",
+   "As obreiras voam de flor em flor para recolher o néctar, um líquido doce que as flores têm. Na colmeia, transformam o néctar em mel.",
+   "Quando uma abelha pousa numa flor, fica com pólen, um pó amarelo, agarrado ao corpo e leva-o para as outras flores onde pousa. É assim que as flores dão sementes e frutos, como as maçãs e os morangos. Sem abelhas, haveria muito menos fruta."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Como se chama a casa das abelhas?",
+    "o": [
+     "Ninho",
+     "Toca",
+     "Colmeia"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "Procura as palavras \"numa casa chamada\"."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas patas têm 2 abelhas, ao todo?",
+    "a": 12,
+    "unit": "patas",
+    "ajuda": [
+     "Procura no texto quantas patas tem uma abelha.",
+     "Pega numa folha e desenha 2 abelhas. Faz as patas de cada uma.",
+     "Agora conta as patas todas, ou soma as patas de uma abelha com as patas da outra."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Qual é a abelha que põe os ovos?",
+    "o": [
+     "A rainha",
+     "A obreira",
+     "O zangão"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o segundo parágrafo.",
+     "Procura as palavras \"põe ovos\". De que abelha fala essa frase?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que os zangões não picam?",
+    "o": [
+     "Porque são muito pequenos",
+     "Porque não têm ferrão",
+     "Porque estão sempre a dormir"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Procura a palavra \"zangões\" no texto.",
+     "Lê a frase toda. A razão está antes das palavras \"por isso não picam\"."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que abelhas vão às flores buscar o néctar?",
+    "o": [
+     "Os zangões",
+     "A rainha",
+     "As obreiras"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o terceiro parágrafo.",
+     "Procura a palavra \"néctar\". Quem voa de flor em flor?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica porque é que as abelhas são importantes para as plantas.",
+    "model": "Porque levam o pólen de uma flor para as outras flores, e é assim que as plantas dão sementes e frutos.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "levam o pólen de flor para flor",
+      "palavras": [
+       "polen",
+       "polinizam",
+       "polinizar",
+       "polinizacao",
+       "outras flores",
+       "outra flor",
+       "flor para outra",
+       "espalham",
+       "espalhar",
+       "po amarelo",
+       "pozinho amarelo",
+       "po das flores",
+       "para as outras",
+       "para outras",
+       "nas outras flores",
+       "noutras flores"
+      ],
+      "pista": "O que fica agarrado ao corpo da abelha quando pousa numa flor? Para onde o leva?"
+     },
+     {
+      "nome": "as plantas dão sementes e frutos",
+      "palavras": [
+       "frutos",
+       "fruto",
+       "fruta",
+       "frutas",
+       "sementes",
+       "semente",
+       "macas",
+       "morangos",
+       "dar fruta"
+      ],
+      "pista": "O que é que as flores conseguem dar graças às abelhas?"
+     }
+    ],
+    "exemplos": [
+     "Porque levam o pólen para outras flores e assim as plantas dão frutos",
+     "Porque espalham o pólen e as flores dão sementes e fruta",
+     "Sem abelhas não havia fruta porque são elas que levam o pólen de uma flor para outra"
+    ],
+    "ajuda": [
+     "Lê o último parágrafo com atenção.",
+     "Quando a abelha pousa numa flor, o que fica agarrado ao corpo dela? Para onde o leva?",
+     "E depois, o que conseguem as flores dar? Escreve: \"As abelhas são importantes para as plantas porque...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "festa",
+  "lv": 2,
+  "title": "A festa de anos",
+  "kind": "Problema",
+  "img": "festa",
+  "text": [
+   "A Beatriz fez 9 anos e convidou 6 amigos para a festa.",
+   "A mãe comprou um saco com 40 rebuçados. A Beatriz quer repartir os rebuçados pelos 6 amigos em partes iguais. Os que sobrarem ficam para ela.",
+   "Para enfeitar a sala, cada amigo vai encher 3 balões. A mãe comprou um pacote com 25 balões."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Que conta ajuda a repartir os rebuçados pelos amigos em partes iguais?",
+    "o": [
+     "40 + 6",
+     "40 − 6",
+     "40 × 6",
+     "40 : 6"
+    ],
+    "a": 3,
+    "ajuda": [
+     "Repartir em partes iguais é dar a mesma quantidade a cada amigo.",
+     "Pensa nas quatro contas: somar, tirar, multiplicar e dividir. Qual delas serve para repartir?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos rebuçados recebe cada amigo? Escreve só o número.",
+    "a": 6,
+    "unit": "rebuçados",
+    "ajuda": [
+     "Desenha 6 círculos na folha, um por cada amigo.",
+     "Vai pondo 1 rebuçado em cada círculo, à vez, até já não conseguires dar mais um a todos.",
+     "Também podes usar a tabuada do 6: 6 × 5 = 30, 6 × 6 = 36, 6 × 7 = 42. Qual é o maior resultado que não passa de 40?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos rebuçados sobram para a Beatriz?",
+    "a": 4,
+    "unit": "rebuçados",
+    "ajuda": [
+     "Primeiro vê quantos rebuçados deste aos amigos: 6 amigos com 6 rebuçados cada um.",
+     "6 × 6 = 36. Agora tira esse número aos 40 rebuçados do saco."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos balões vão encher os amigos ao todo?",
+    "a": 18,
+    "unit": "balões",
+    "ajuda": [
+     "São 6 amigos e cada um enche 3 balões.",
+     "Desenha 6 grupos de 3 balões, ou conta de 3 em 3: 3, 6, 9, ...",
+     "Também podes usar a tabuada do 3: 6 × 3."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos balões do pacote ficam por encher?",
+    "a": 7,
+    "unit": "balões",
+    "ajuda": [
+     "O pacote tem 25 balões e os amigos vão encher 18.",
+     "Conta a partir de 18 até chegares a 25: 19, 20, 21, ...",
+     "Quantos números contaste?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que número da história NÃO é preciso para nenhuma conta?",
+    "o": [
+     "40",
+     "9",
+     "6",
+     "25"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Pega numa folha e escreve todos os números da história: 9, 6, 40, 3 e 25.",
+     "Para cada número, pensa: usei este número numa conta dos rebuçados ou dos balões?",
+     "O número que não usaste em nenhuma conta é o que não é preciso."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste quantos rebuçados sobram para a Beatriz. Que contas fizeste e com que números?",
+    "model": "Dividi os 40 rebuçados pelos 6 amigos e cada um ficou com 6, porque 6 × 6 = 36. Depois fiz 40 menos 36 e sobram 4 rebuçados.",
+    "minimo": 3,
+    "conceitos": [
+     {
+      "nome": "repartiu os rebuçados pelos 6 amigos (6 × 6 = 36)",
+      "essencial": true,
+      "palavras": [
+       "40 6",
+       "40 por 6",
+       "por 6",
+       "pelos 6",
+       "pelos amigos",
+       "dividi",
+       "dividir",
+       "dividido",
+       "dividindo",
+       "divisao",
+       "reparti",
+       "repartir",
+       "repartido",
+       "repartindo",
+       "6 a cada",
+       "6 para cada",
+       "6 rebucados a cada",
+       "6 rebucados para cada",
+       "6 rebucados cada",
+       "cada um 6",
+       "cada um ficou com 6",
+       "cada amigo ficou com 6",
+       "ficou com 6",
+       "ficam com 6",
+       "fica com 6",
+       "recebe 6",
+       "recebeu 6",
+       "recebem 6",
+       "6 x 6",
+       "6x6",
+       "6 vezes 6",
+       "seis vezes seis",
+       "6 6 36",
+       "36",
+       "trinta e seis",
+       "tabuada do 6",
+       "tabuada do seis",
+       "a cada amigo",
+       "a cada um",
+       "por cada amigo",
+       "um a cada",
+       "1 a cada",
+       "6 de cada vez",
+       "de 6 em 6",
+       "6 em 6",
+       "6 a 6",
+       "6 12 18",
+       "menos 6 menos 6",
+       "6 6 6 6",
+       "conta de dividir",
+       "uma divisao",
+       "tirando 6",
+       "tirei 6",
+       "tirar 6",
+       "fui tirando",
+       "6 de 40",
+       "34 28 22"
+      ],
+      "pista": "Como repartiste os rebuçados pelos 6 amigos? Quantos recebeu cada um?"
+     },
+     {
+      "nome": "viu quantos sobram (40 − 36 = 4)",
+      "essencial": true,
+      "palavras": [
+       "40 menos 36",
+       "40 36",
+       "menos 36",
+       "tirei 36",
+       "tirei os 36",
+       "tirar 36",
+       "tirar os 36",
+       "tira 36",
+       "tirando 36",
+       "tirando os 36",
+       "subtrai 36",
+       "subtrai os 36",
+       "36 para 40",
+       "36 para os 40",
+       "36 ate 40",
+       "36 ate aos 40",
+       "36 ate ao 40",
+       "36 mais 4",
+       "sobram 4",
+       "sobra 4",
+       "sobraram 4",
+       "sobrou 4",
+       "sobrar 4",
+       "sobram quatro",
+       "sobra quatro",
+       "sobraram quatro",
+       "sobrou quatro",
+       "ficam 4",
+       "ficaram 4",
+       "ficou 4",
+       "restam 4",
+       "restaram 4",
+       "resto 4",
+       "resto e 4",
+       "resto de 4",
+       "resto foi 4",
+       "resto da 4",
+       "resto deu 4",
+       "resto sao 4",
+       "4 de resto",
+       "4 que sobram",
+       "4 que sobraram",
+       "4 para a beatriz",
+       "4 para ela",
+       "faltam 4",
+       "falta 4",
+       "faltam quatro",
+       "4 para 40",
+       "4 para os 40",
+       "4 para chegar",
+       "beatriz com 4",
+       "beatriz fica com 4",
+       "beatriz ficou com 4",
+       "ela fica com 4",
+       "ela ficou com 4",
+       "ela com 4",
+       "sobrao 4",
+       "sobravam 4",
+       "resto 4",
+       "resto quatro",
+       "e 4 de resto",
+       "6 6 6 6 6 6 4",
+       "menos 6 da 4",
+       "menos 6 igual a 4",
+       "menos 6 deu 4",
+       "4 rebucados para a beatriz",
+       "4 rebucados para ela",
+       "4 rebucados sobram",
+       "4 rebucados que sobram",
+       "4 rebucados de resto",
+       "sobram quatro rebucados",
+       "16 10 4",
+       "10 menos 6",
+       "10 6 4"
+      ],
+      "pista": "Depois de dares os rebuçados aos amigos, quantos sobraram? Que conta fizeste para saber?"
+     },
+     {
+      "nome": "começou nos 40 rebuçados",
+      "palavras": [
+       "40",
+       "quarenta"
+      ],
+      "pista": "Quantos rebuçados havia no saco?"
+     }
+    ],
+    "exemplos": [
+     "40 a dividir por 6 dá 6 e sobram 4",
+     "Dei 6 rebuçados a cada amigo que são 36 e 40 menos 36 dá 4",
+     "6 x 6 = 36 e 40 - 36 = 4"
+    ],
+    "ajuda": [
+     "Volta às perguntas dos rebuçados. Que contas fizeste?",
+     "Primeiro repartiste os rebuçados pelos amigos. Depois viste quantos sobravam.",
+     "Escreve as duas contas com os números: \"Primeiro fiz ... e depois fiz ...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "panquecas",
+  "lv": 2,
+  "title": "A receita das panquecas",
+  "kind": "Texto",
+  "img": "panquecas",
+  "text": [
+   "Ingredientes (para 8 panquecas): 2 ovos, 250 mililitros de leite, 200 gramas de farinha, 1 colher de sopa de açúcar e um pouco de manteiga.",
+   "1. Parte os ovos para uma taça e bate-os com um garfo.",
+   "2. Junta o leite e o açúcar e mexe bem.",
+   "3. Junta a farinha aos poucos, sempre a mexer, até a massa ficar lisa.",
+   "4. Pede a um adulto que aqueça a frigideira com um pouco de manteiga. Atenção: o fogão e a frigideira ficam muito quentes!",
+   "5. Com a ajuda do adulto, deita um pouco de massa na frigideira. Quando aparecerem bolhinhas, vira a panqueca. Espera mais um minuto e já está!"
+  ],
+  "qs": [
+   {
+    "t": "num",
+    "q": "Quantos ovos leva a receita?",
+    "a": 2,
+    "unit": "ovos",
+    "ajuda": [
+     "Lê a lista dos ingredientes, no início da receita.",
+     "Procura a palavra \"ovos\". Que número está antes?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos gramas de farinha são precisos?",
+    "a": 200,
+    "unit": "gramas",
+    "ajuda": [
+     "Lê a lista dos ingredientes.",
+     "Procura a palavra \"farinha\". O número está antes da palavra \"gramas\"."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Qual é o primeiro passo da receita?",
+    "o": [
+     "Juntar a farinha aos poucos",
+     "Partir os ovos e batê-los",
+     "Aquecer a frigideira"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Os passos da receita têm números.",
+     "Procura o passo com o número 1."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Quando é que se vira a panqueca?",
+    "o": [
+     "Logo que a massa cai na frigideira",
+     "Depois de esperar uma hora",
+     "Quando aparecem bolhinhas"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o último passo da receita.",
+     "Procura a palavra \"vira\". O que tem de aparecer na massa primeiro?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "A receita dá 8 panquecas. Se quiseres fazer 16 panquecas, quantos ovos vais usar?",
+    "a": 4,
+    "unit": "ovos",
+    "ajuda": [
+     "Pega numa folha e escreve: 8 panquecas, 2 ovos.",
+     "16 panquecas são quantas vezes 8? Desenha duas taças, cada uma com massa para 8 panquecas.",
+     "Cada taça precisa de 2 ovos. Junta os ovos das duas taças."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "No passo 4, a receita diz que deves pedir ajuda a um adulto. Explica porque é que é preciso um adulto.",
+    "model": "Porque o fogão e a frigideira ficam muito quentes e uma criança pode queimar-se.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "fica muito quente",
+      "palavras": [
+       "quente",
+       "quentes",
+       "quentissima",
+       "quentissimo",
+       "calor",
+       "fogo",
+       "lume",
+       "fogao",
+       "escaldar",
+       "escaldante",
+       "a ferver"
+      ],
+      "pista": "Lê o passo 4 até ao fim. Como ficam o fogão e a frigideira?"
+     },
+     {
+      "nome": "pode queimar-se, é perigoso",
+      "palavras": [
+       "queimar",
+       "queima",
+       "queimas",
+       "queimo",
+       "queimado",
+       "queimadura",
+       "perigoso",
+       "perigosa",
+       "perigo",
+       "magoar",
+       "aleijar",
+       "fazer mal",
+       "acidente"
+      ],
+      "pista": "O que te pode acontecer se tocares numa coisa muito quente?"
+     }
+    ],
+    "exemplos": [
+     "Porque o fogão e a frigideira ficam muito quentes e podemos queimar-nos",
+     "Porque a frigideira fica quente e é perigoso",
+     "Porque me posso queimar no fogão"
+    ],
+    "ajuda": [
+     "Lê outra vez o passo 4 até ao fim.",
+     "Depois da palavra \"Atenção\", o que diz a receita sobre o fogão e a frigideira?",
+     "Pensa no que te pode acontecer se tocares numa coisa assim. Escreve: \"É preciso um adulto porque...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "calendario",
+  "lv": 2,
+  "title": "As férias da Páscoa",
+  "kind": "Problema",
+  "img": "calendario",
+  "text": [
+   "A Inês anda no 3.º ano. As férias da Páscoa começam na segunda-feira, dia 30 de março, e duram 2 semanas. O mês de março tem 31 dias.",
+   "Na sexta-feira, dia 3 de abril, a avó Graça vem passar uns dias a casa da Inês. No dia 9 de abril, a Inês vai ao cinema com o pai.",
+   "As aulas recomeçam na segunda-feira, dia 13 de abril."
+  ],
+  "qs": [
+   {
+    "t": "num",
+    "q": "Quantos dias duram as férias da Páscoa, contando com os sábados e os domingos? Escreve só o número.",
+    "a": 14,
+    "unit": "dias",
+    "ajuda": [
+     "Lê outra vez a primeira frase: as férias duram quantas semanas?",
+     "Quantos dias tem uma semana? Conta pelos dedos: segunda, terça, quarta…",
+     "Pega numa folha e escreve os dias de uma semana. Depois junta os dias da outra semana."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Em que dia da semana calha o dia 1 de abril?",
+    "o": [
+     "Terça-feira",
+     "Quarta-feira",
+     "Quinta-feira",
+     "Sexta-feira"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Pega numa folha e escreve: dia 30 de março, segunda-feira.",
+     "Março tem 31 dias. Que dia vem a seguir ao dia 30? Em que dia da semana calha?",
+     "Depois do dia 31 de março vem o dia 1 de abril. Avança mais um dia na semana."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "No primeiro dia de férias, quantos dias faltam para a avó Graça chegar?",
+    "a": 4,
+    "unit": "dias",
+    "ajuda": [
+     "O primeiro dia de férias é segunda-feira, dia 30 de março. A avó chega na sexta-feira, dia 3 de abril.",
+     "Escreve os dias numa fila: 30, 31, 1, 2, 3.",
+     "Conta os saltos de um dia para o seguinte, desde o dia 30 até ao dia 3."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Em que dia da semana vai a Inês ao cinema?",
+    "o": [
+     "Segunda-feira",
+     "Terça-feira",
+     "Quarta-feira",
+     "Quinta-feira"
+    ],
+    "a": 3,
+    "ajuda": [
+     "Procura no texto o dia do cinema: é o dia 9 de abril.",
+     "Começa num dia que já conheces: a sexta-feira é o dia 3 de abril.",
+     "Escreve os dias seguintes: sábado dia 4, domingo dia 5… Continua até chegares ao dia 9."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Nas 2 semanas de férias, quantos dias há de segunda-feira a sexta-feira?",
+    "a": 10,
+    "unit": "dias",
+    "ajuda": [
+     "Numa semana, quantos dias há de segunda a sexta-feira? Conta-os pelos dedos.",
+     "As férias têm 2 semanas, e cada semana tem esse número de dias de segunda a sexta.",
+     "Soma os dias da primeira semana com os dias da segunda semana."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste em que dia da semana calha o dia 1 de abril. Que dias contaste, a partir do dia 30 de março?",
+    "model": "O dia 30 de março é segunda-feira. Como março tem 31 dias, o dia 31 é terça-feira e o dia 1 de abril é quarta-feira.",
+    "minimo": 4,
+    "conceitos": [
+     {
+      "nome": "não saltou o dia 31 (terça-feira)",
+      "essencial": true,
+      "palavras": [
+       "31",
+       "trinta e um",
+       "dia 31",
+       "terca",
+       "terca feira",
+       "3 feira",
+       "3a feira",
+       "mais dois dias",
+       "mais 2 dias",
+       "dois dias depois",
+       "2 dias depois",
+       "dois dias a partir",
+       "2 dias a partir",
+       "3 e sexta",
+       "3 sexta",
+       "dia 3 sexta",
+       "sexta dia 3",
+       "2 e quinta",
+       "2 quinta",
+       "quinta dia 2"
+      ],
+      "pista": "Março tem 31 dias. Que dia vem a seguir ao dia 30?"
+     },
+     {
+      "nome": "chegou ao dia 1 de abril (quarta-feira), passando pelo 31",
+      "essencial": true,
+      "palavras": [
+       "quarta",
+       "quarta feira",
+       "4 feira",
+       "4a feira",
+       "31 e terca",
+       "31 terca",
+       "31 e a terca",
+       "31 calha a terca",
+       "31 calha na terca",
+       "31 era terca",
+       "31 e uma terca",
+       "31 foi terca",
+       "31 ser terca",
+       "31 e depois",
+       "31 e so depois",
+       "31 e a seguir",
+       "31 depois",
+       "31 e o 1",
+       "31 e o dia 1",
+       "30 31 e 1",
+       "30 31 1",
+       "mais dois dias",
+       "mais 2 dias",
+       "dois dias depois",
+       "2 dias depois",
+       "dois dias a partir",
+       "2 dias a partir"
+      ],
+      "pista": "Não te esqueças de que março tem 31 dias. Em que dia da semana calha o dia 1 de abril?"
+     },
+     {
+      "nome": "o dia 30 é segunda-feira",
+      "palavras": [
+       "30",
+       "dia 30",
+       "segunda",
+       "segunda feira",
+       "2 feira",
+       "2a feira",
+       "primeiro dia de ferias"
+      ],
+      "pista": "Em que dia da semana calha o dia 30 de março?"
+     },
+     {
+      "nome": "disse que o dia 1 de abril é quarta-feira",
+      "palavras": [
+       "quarta",
+       "quarta feira",
+       "4 feira",
+       "4a feira"
+      ],
+      "pista": "E em que dia da semana calha o dia 1 de abril?"
+     }
+    ],
+    "exemplos": [
+     "Contei a partir do dia 30, que é segunda: o 31 é terça e o dia 1 de abril é quarta",
+     "Março tem 31 dias por isso depois da segunda dia 30 vem a terça dia 31 e a quarta dia 1",
+     "Março tem 31 dias por isso o dia 1 de abril é quarta"
+    ],
+    "ajuda": [
+     "Pega numa folha e escreve: 30 de março, segunda-feira.",
+     "Março tem 31 dias. Escreve o dia seguinte e o dia da semana em que calha.",
+     "Escreve a resposta assim: \"O dia 30 é …, o dia 31 é … e o dia 1 de abril é …\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "apagao",
+  "lv": 2,
+  "title": "A noite em que faltou a luz",
+  "kind": "Texto",
+  "img": "apagao",
+  "text": [
+   "Numa noite de trovoada, o Duarte estava a fazer um puzzle na sala. De repente, ouviu-se um trovão enorme e a luz apagou-se em toda a casa.",
+   "O Duarte agarrou-se com força ao braço da mãe e escondeu a cara. Estava a tremer.",
+   "O pai foi buscar uma lanterna à gaveta da cozinha. A mãe acendeu duas velas com cuidado e pô-las em cima da mesa, longe das cortinas.",
+   "Depois, o pai apontou a lanterna para a parede e fez com as mãos a sombra de um coelho. O Duarte espreitou e riu-se. A seguir, foi a vez dele: fez a sombra de um cão a ladrar. A mãe fez um pássaro a voar.",
+   "Quando a luz voltou, o Duarte disse: \"Que pena! Agora que eu já não tinha medo!\""
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Porque é que a luz se apagou?",
+    "o": [
+     "O Duarte carregou no interruptor.",
+     "Por causa da trovoada.",
+     "O pai desligou a luz para poupar."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o primeiro parágrafo com atenção.",
+     "O que se ouviu mesmo antes de a luz se apagar?",
+     "Um trovão faz parte de uma tempestade. Como se chama essa tempestade no texto?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Como se sentia o Duarte quando a luz se apagou?",
+    "o": [
+     "Muito contente",
+     "Com sono",
+     "Cheio de medo",
+     "Zangado com o pai"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o segundo parágrafo. O que fez o Duarte quando ficou tudo escuro?",
+     "Quando alguém se agarra com força a outra pessoa, esconde a cara e treme, como se está a sentir?",
+     "Lê também a última frase da história. O que diz o Duarte que já não tinha?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que a mãe pôs as velas longe das cortinas?",
+    "o": [
+     "Para as cortinas não pegarem fogo.",
+     "Para as velas darem mais luz.",
+     "Porque o Duarte não gostava de velas."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê a frase das velas. A mãe acendeu-as com cuidado.",
+     "As velas têm uma chama. O que pode acontecer se uma chama tocar num pano?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas sombras de animais apareceram na parede?",
+    "a": 3,
+    "unit": "sombras",
+    "ajuda": [
+     "Lê o quarto parágrafo devagar.",
+     "Pega numa folha e escreve o nome de cada animal que apareceu na parede.",
+     "Agora conta os nomes que escreveste."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Qual é a ordem certa do que aconteceu?",
+    "o": [
+     "A mãe acendeu as velas, ouviu-se um trovão, fizeram sombras na parede.",
+     "Fizeram sombras na parede, a luz apagou-se, a mãe acendeu as velas.",
+     "Ouviu-se um trovão, a mãe acendeu as velas, fizeram sombras na parede."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Pega numa folha e escreve 1, 2 e 3, uns por baixo dos outros.",
+     "O que aconteceu logo no início da história? Escreve ao lado do 1.",
+     "Agora procura no texto o que veio a seguir e o que aconteceu depois disso. Qual das opções tem essa ordem?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "No fim, o Duarte já não tinha medo. O que fizeram os pais para o ajudar? Diz o que acenderam e que brincadeira fizeram com ele.",
+    "model": "Acenderam uma lanterna e duas velas e depois brincaram com ele a fazer sombras de animais na parede, com as mãos.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "brincaram às sombras",
+      "palavras": [
+       "sombrinhas",
+       "sombras chinesas",
+       "brincar",
+       "brincaram",
+       "brincou",
+       "brincadeira",
+       "brincadeiras",
+       "coelho",
+       "coelhinho",
+       "passaro",
+       "passarinho",
+       "animais",
+       "animal",
+       "bonecos",
+       "figuras",
+       "na parede",
+       "com as maos",
+       "divertir",
+       "divertiram",
+       "divertido",
+       "fizeram sombras",
+       "fizeram sombra",
+       "fizeram uma sombra",
+       "fizeram umas sombras",
+       "fizeram as sombras",
+       "fez sombras",
+       "fez uma sombra",
+       "fez a sombra",
+       "fez umas sombras",
+       "fazer sombras",
+       "fazer sombra",
+       "fazer uma sombra",
+       "fazer umas sombras",
+       "sombras de",
+       "sombra de",
+       "sombras com",
+       "sombra com",
+       "sombras na",
+       "sombra na",
+       "teatro de sombras",
+       "jogo das sombras",
+       "jogo",
+       "jogos",
+       "jogar",
+       "jogaram",
+       "as sombras",
+       "e sombras",
+       "sombras e",
+       "umas sombras"
+      ],
+      "pista": "O que fizeram na parede com a lanterna e as mãos?"
+     },
+     {
+      "nome": "acenderam a lanterna e as velas",
+      "palavras": [
+       "lanterna",
+       "lanternas",
+       "vela",
+       "velas",
+       "velinhas"
+      ],
+      "pista": "Antes da brincadeira, o que acenderam os pais para não ficarem às escuras?"
+     }
+    ],
+    "exemplos": [
+     "Acenderam a lanterna e as velas e fizeram sombras de animais na parede",
+     "O pai trouxe uma lanterna e brincaram às sombras com as mãos",
+     "Acenderam velas e fizeram um coelho e um pássaro com sombras"
+    ],
+    "ajuda": [
+     "Lê o terceiro e o quarto parágrafos.",
+     "Primeiro: o que foram buscar e acender o pai e a mãe?",
+     "Depois: que brincadeira fizeram com a lanterna e as mãos?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "corrida",
+  "lv": 2,
+  "title": "A corrida da escola",
+  "kind": "Problema",
+  "img": "corrida",
+  "text": [
+   "Na escola da Beatriz há uma corrida no recreio. Uma volta à pista tem 200 metros. Quem correr 1 quilómetro ganha uma medalha. 1 quilómetro (1 km) são 1000 metros.",
+   "O Duarte deu 3 voltas à pista e parou para beber água. A Beatriz já correu 800 metros e continua a correr."
+  ],
+  "qs": [
+   {
+    "t": "num",
+    "q": "Quantos metros correu o Duarte?",
+    "a": 600,
+    "unit": "metros",
+    "ajuda": [
+     "Pega numa folha e desenha 3 voltas à pista, umas ao lado das outras.",
+     "Escreve 200 metros dentro de cada volta.",
+     "Soma os metros das 3 voltas, ou faz a conta de vezes: 3 × 200."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas voltas à pista já deu a Beatriz?",
+    "a": 4,
+    "unit": "voltas",
+    "ajuda": [
+     "A Beatriz correu 800 metros e cada volta tem 200 metros.",
+     "Conta de 200 em 200 até chegares a 800: 200, 400…",
+     "Quantos saltos de 200 deste? Cada salto é uma volta."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que pergunta te ajuda a saber quantas voltas são precisas para correr 1 quilómetro?",
+    "o": [
+     "Quanto é 1000 menos 200?",
+     "Quantas vezes cabe o 200 no 1000?",
+     "Quanto é 1000 mais 200?"
+    ],
+    "a": 1,
+    "ajuda": [
+     "1 quilómetro são 1000 metros e cada volta tem 200 metros.",
+     "Queremos saber quantas voltas de 200 metros cabem nos 1000 metros.",
+     "Para cada pergunta, pensa: a resposta vai ser um número de metros ou um número de voltas?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas voltas tem de dar quem quer correr 1 quilómetro? Escreve só o número.",
+    "a": 5,
+    "unit": "voltas",
+    "ajuda": [
+     "Conta de 200 em 200 metros: 200, 400, 600…",
+     "Continua até chegares a 1000 metros.",
+     "Agora conta quantos números disseste. Cada número é uma volta."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos metros faltam ao Duarte para chegar a 1 quilómetro?",
+    "a": 400,
+    "unit": "metros",
+    "ajuda": [
+     "Escreve na folha quantos metros já correu o Duarte. Descobriste isso na primeira pergunta.",
+     "1 quilómetro são 1000 metros.",
+     "Quanto falta desde os metros do Duarte até 1000? Podes contar de 100 em 100."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste quantos metros faltam ao Duarte para chegar a 1 quilómetro. Que conta fizeste e com que números?",
+    "model": "O Duarte deu 3 voltas de 200 metros, que são 600 metros. 1 quilómetro são 1000 metros. Fiz 1000 − 600 e deu 400 metros.",
+    "minimo": 3,
+    "conceitos": [
+     {
+      "nome": "1 quilómetro são 1000 metros",
+      "palavras": [
+       "1000",
+       "1000m",
+       "1 000",
+       "mil",
+       "1 km",
+       "1km",
+       "um km",
+       "quilometro",
+       "quilometros",
+       "5 voltas",
+       "cinco voltas"
+      ],
+      "pista": "Quantos metros tem 1 quilómetro?"
+     },
+     {
+      "nome": "o Duarte já correu 600 metros",
+      "essencial": true,
+      "palavras": [
+       "600",
+       "600m",
+       "seiscentos",
+       "3 voltas",
+       "tres voltas",
+       "deu 3",
+       "deu tres",
+       "3 x 200",
+       "200 x 3",
+       "3 vezes 200",
+       "200 vezes 3",
+       "200 mais 200 mais 200",
+       "700 800 900",
+       "faltam 2 voltas",
+       "faltam duas voltas",
+       "mais 2 voltas",
+       "mais duas voltas",
+       "5 menos 3",
+       "5 3 2",
+       "800 1000",
+       "o que ele correu",
+       "o que correu",
+       "que ele correu",
+       "o que o duarte correu",
+       "que o duarte correu",
+       "200 mais 200 400",
+       "2 x 200",
+       "200 x 2",
+       "2 vezes 200",
+       "200 vezes 2",
+       "duas vezes 200"
+      ],
+      "pista": "Quantos metros já tinha corrido o Duarte?"
+     },
+     {
+      "nome": "tirou 600 a 1000 (ou contou de 600 até 1000)",
+      "essencial": true,
+      "palavras": [
+       "menos",
+       "tirei",
+       "tirar",
+       "tira",
+       "tirando",
+       "retirei",
+       "subtrai",
+       "subtrair",
+       "subtracao",
+       "diferenca",
+       "400",
+       "400m",
+       "quatrocentos",
+       "2 voltas",
+       "duas voltas",
+       "1000 600",
+       "mil menos",
+       "ate 1000",
+       "ate aos 1000",
+       "ate ao 1000",
+       "ate mil",
+       "para 1000",
+       "para os 1000",
+       "para o 1000",
+       "para mil",
+       "de 600 a 1000",
+       "do 600 ao 1000",
+       "dos 600 aos 1000",
+       "desde 600",
+       "desde os 600",
+       "contei a partir",
+       "contei de 600",
+       "contei dos 600",
+       "700 800 900",
+       "600 800 1000",
+       "2 x 200",
+       "200 x 2",
+       "2 vezes 200",
+       "200 vezes 2",
+       "duas vezes 200",
+       "5 voltas menos 3",
+       "conta de menos",
+       "conta de tirar",
+       "uma subtracao",
+       "600 1000"
+      ],
+      "pista": "Para saber quanto falta, que conta fizeste com esses números? Juntaste ou tiraste?"
+     }
+    ],
+    "exemplos": [
+     "Fiz 1000 menos 600 e deu 400",
+     "O Duarte correu 600 metros e tirei a 1000 metros faltam 400",
+     "1 km são 5 voltas ele deu 3 voltas faltam 2 voltas que são 400 metros"
+    ],
+    "ajuda": [
+     "Quantos metros já correu o Duarte? E quantos metros tem 1 quilómetro?",
+     "Para saber quanto falta, juntaste ou tiraste?",
+     "Escreve a conta: \"Fiz … menos … e deu …\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "carta",
+  "lv": 2,
+  "title": "Uma carta para o avô",
+  "kind": "Texto",
+  "img": "carta",
+  "text": [
+   "Lisboa, 14 de março",
+   "Querido avô Joaquim,",
+   "Como estás? Ainda está muito frio aí em Bragança? Aqui em Lisboa já há sol. Na escola, estamos a aprender as frações e eu já sei o que é metade e um quarto.",
+   "Tenho uma novidade: ontem caiu-me um dente da frente! Agora assobio um bocadinho quando falo, e o meu irmão Rui não para de se rir.",
+   "No verão, quero muito ir passar duas semanas contigo. Podemos ir pescar ao rio e dar milho às galinhas?",
+   "Dá muitos beijinhos à avó Fernanda. Tenho saudades vossas!",
+   "Um abraço apertado da tua neta,",
+   "Matilde"
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Quem escreveu esta carta?",
+    "o": [
+     "O avô Joaquim",
+     "A avó Rosa",
+     "O Rui",
+     "A Matilde"
+    ],
+    "a": 3,
+    "ajuda": [
+     "Numa carta, quem escreve põe o seu nome no fim.",
+     "Lê a última linha da carta."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Onde vive cada um?",
+    "o": [
+     "A Matilde vive em Bragança e o avô vive em Lisboa.",
+     "Os dois vivem em Lisboa.",
+     "A Matilde vive em Lisboa e o avô vive em Bragança."
+    ],
+    "a": 2,
+    "ajuda": [
+     "A carta fala de duas cidades. Procura-as.",
+     "\"Aqui\" é o sítio onde está quem escreve. \"Aí\" é o sítio onde está quem lê a carta.",
+     "Quem escreve é a Matilde e quem lê é o avô. Onde está cada um?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Para que serve a frase \"Querido avô Joaquim,\" no início da carta?",
+    "o": [
+     "É a saudação, para cumprimentar o avô.",
+     "É a data, para dizer o dia.",
+     "É a despedida, para dizer adeus.",
+     "É a assinatura, para dizer quem escreveu."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Uma carta tem várias partes: a data, a saudação, as notícias, a despedida e a assinatura.",
+     "Esta frase aparece logo no início e fala com o avô. Para que serve dizer \"Querido avô\" antes de começar a contar as novidades?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que a Matilde assobia quando fala?",
+    "o": [
+     "Porque está constipada.",
+     "Porque lhe caiu um dente da frente.",
+     "Porque o irmão lhe ensinou a assobiar."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Procura a parte da carta onde a Matilde conta uma novidade.",
+     "O que aconteceu à Matilde ontem? Tenta dizer \"assobio\" sem os dentes da frente."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos dias quer a Matilde passar com o avô no verão?",
+    "a": 14,
+    "unit": "dias",
+    "ajuda": [
+     "Procura na carta o que a Matilde quer fazer no verão. Quanto tempo quer ficar?",
+     "A carta fala em semanas. Uma semana tem 7 dias.",
+     "Pega numa folha: escreve os dias da primeira semana, depois os da segunda, e soma."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "O que quer a Matilde fazer no verão? Diz com quem quer estar e uma coisa que quer fazer.",
+    "model": "Quer ir passar duas semanas a Bragança com o avô, para irem pescar ao rio e darem milho às galinhas.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "estar com o avô, em Bragança",
+      "palavras": [
+       "com o avo",
+       "com os avos",
+       "com a avo",
+       "com o seu avo",
+       "contigo",
+       "casa do avo",
+       "casa dos avos",
+       "casa da avo",
+       "ver o avo",
+       "ver os avos",
+       "visitar o avo",
+       "visitar os avos",
+       "ir ter com",
+       "ir para o avo",
+       "braganca"
+      ],
+      "pista": "Com quem quer a Matilde passar o verão? Em que cidade?"
+     },
+     {
+      "nome": "pescar ou dar milho às galinhas",
+      "palavras": [
+       "pescar",
+       "pesca",
+       "pescaria",
+       "peixe",
+       "peixes",
+       "rio",
+       "galinhas",
+       "galinha",
+       "milho",
+       "dar de comer"
+      ],
+      "pista": "O que quer a Matilde fazer quando lá estiver?"
+     }
+    ],
+    "exemplos": [
+     "Quer ir passar o verão com o avô e ir pescar ao rio",
+     "Quer ir para casa do avô em Bragança e dar milho às galinhas",
+     "Ir ter com o avô duas semanas para pescar"
+    ],
+    "ajuda": [
+     "Lê a parte da carta que fala do verão.",
+     "Com quem quer a Matilde estar? Onde vive essa pessoa?",
+     "Que coisas quer a Matilde fazer lá? Escolhe uma e escreve a tua frase."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sumos",
+  "lv": 2,
+  "title": "O sabor preferido",
+  "kind": "Problema",
+  "img": "sumos",
+  "text": [
+   "A turma do 3.º C vai fazer uma festa no último dia de aulas. A professora Sónia perguntou a cada aluno qual era o seu sabor de sumo preferido. Todos os alunos votaram e cada um votou só uma vez.",
+   "No quadro, a professora escreveu os votos: laranja, 10 votos; maçã, 7 votos; morango, 5 votos; ananás, 4 votos.",
+   "Para a festa, a professora vai comprar sumos só dos dois sabores mais votados."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Qual foi o sabor mais votado?",
+    "o": [
+     "Maçã",
+     "Laranja",
+     "Morango",
+     "Ananás"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Procura no texto a frase com os votos.",
+     "Compara os números: qual é o maior?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos votos teve a laranja a mais do que o ananás?",
+    "a": 6,
+    "unit": "votos",
+    "ajuda": [
+     "Escreve na folha: laranja … votos, ananás … votos.",
+     "Para saber quantos tem a mais, tira o número mais pequeno ao maior.",
+     "Também podes contar pelos dedos, desde o 4 até ao 10."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que sabor teve metade dos votos da laranja?",
+    "o": [
+     "Maçã",
+     "Ananás",
+     "Morango"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Quantos votos teve a laranja?",
+     "Metade é dividir em 2 partes iguais. Qual é a metade desse número?",
+     "Procura o sabor que tem esse número de votos."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos alunos tem a turma?",
+    "a": 26,
+    "unit": "alunos",
+    "ajuda": [
+     "Lê outra vez o primeiro parágrafo: todos os alunos votaram e cada um votou uma vez.",
+     "Então há um voto por cada aluno. Para saber quantos alunos há, junta os votos de todos os sabores.",
+     "Soma aos poucos: primeiro 10 + 7, depois junta o 5 e no fim junta o 4."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "De que sabores vai a professora comprar sumos?",
+    "o": [
+     "Laranja e maçã",
+     "Laranja e morango",
+     "Maçã e ananás",
+     "Morango e ananás"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê a última frase: a professora vai comprar sumos de quantos sabores?",
+     "Ordena os sabores, do que teve mais votos para o que teve menos.",
+     "Quais ficaram nos dois primeiros lugares?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos alunos não vão ter o seu sabor preferido na festa?",
+    "a": 9,
+    "unit": "alunos",
+    "ajuda": [
+     "Que sabores não vão estar na festa?",
+     "Escreve quantos votos teve cada um desses sabores.",
+     "Esses alunos ficam sem o seu sabor preferido. Junta os votos desses sabores."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste quantos alunos tem a turma. Que conta fizeste e com que números?",
+    "model": "Somei os votos de todos os sabores: 10 + 7 + 5 + 4 = 26. Como cada aluno votou uma vez, a turma tem 26 alunos.",
+    "minimo": 3,
+    "conceitos": [
+     {
+      "nome": "os votos de todos os sabores (ou o total, 26)",
+      "essencial": true,
+      "palavras": [
+       "26",
+       "vinte e seis",
+       "10 7 5 e 4",
+       "10 7 5 4",
+       "10 mais 7 mais 5 mais 4",
+       "7 mais 5 mais 4",
+       "mais 5 mais 4",
+       "4 mais 5 mais 7",
+       "10 mais 7 mais 4 mais 5",
+       "17 mais 9",
+       "9 mais 17",
+       "17 e 9",
+       "9 e 17",
+       "22 mais 4",
+       "17 mais 5 mais 4",
+       "10 e 7 e 5 e 4",
+       "dez sete cinco e quatro",
+       "todos os votos",
+       "os votos todos",
+       "votos todos",
+       "votos de todos",
+       "todos os sabores",
+       "os sabores todos",
+       "sabores todos",
+       "4 sabores",
+       "quatro sabores",
+       "cada sabor",
+       "tudo",
+       "maca o morango e o ananas",
+       "maca morango e ananas",
+       "maca do morango e do ananas",
+       "maca morango ananas",
+       "maca o morango o ananas",
+       "laranja maca morango",
+       "laranja a maca o morango",
+       "laranja da maca do morango",
+       "laranja com a maca com o morango",
+       "dez mais sete mais cinco mais quatro",
+       "dez mais sete mais cinco e quatro",
+       "dez sete cinco quatro"
+      ],
+      "pista": "Somaste os votos de todos os sabores, ou só de alguns?"
+     },
+     {
+      "nome": "disse a conta que fez (ou os votos que juntou)",
+      "essencial": true,
+      "palavras": [
+       "somei",
+       "somar",
+       "soma",
+       "somando",
+       "somado",
+       "juntei",
+       "juntar",
+       "junta",
+       "juntando",
+       "adicionei",
+       "acrescentei",
+       "mais",
+       "conta de mais",
+       "adicao",
+       "votos",
+       "voto",
+       "votaram",
+       "votou",
+       "10 7",
+       "10",
+       "dez",
+       "contei"
+      ],
+      "pista": "Que conta fizeste com os votos?"
+     },
+     {
+      "nome": "o resultado, 26",
+      "palavras": [
+       "26",
+       "vinte e seis"
+      ],
+      "pista": "Quanto deu a conta?"
+     }
+    ],
+    "exemplos": [
+     "Somei 10 + 7 + 5 + 4 e deu 26",
+     "Juntei os votos todos 10 mais 7 mais 5 mais 4 que dá 26 alunos",
+     "Fiz 10 + 7 = 17 e 5 + 4 = 9 e 17 + 9 = 26"
+    ],
+    "ajuda": [
+     "Pensa no que fizeste na pergunta sobre quantos alunos tem a turma.",
+     "Que números usaste? Foram os votos de que sabores?",
+     "Escreve: \"Somei … e deu …\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "treino",
+  "lv": 3,
+  "title": "O treino de futebol",
+  "kind": "Problema",
+  "img": "treino",
+  "text": [
+   "O treino do Rodrigo começa às 17h30 e dura 1 hora e 15 minutos.",
+   "Depois do treino, o Rodrigo demora 20 minutos a chegar a casa. O jantar é às 19h30."
+  ],
+  "qs": [
+   {
+    "t": "hora",
+    "q": "A que horas termina o treino?",
+    "a": "18:45",
+    "ajuda": [
+     "Escreve na folha: começa às 17h30, dura 1 hora e 15 minutos.",
+     "Primeiro soma só a hora: 17h30 mais 1 hora. Que horas são?",
+     "Agora soma os 15 minutos: 30 minutos mais 15 minutos são quantos minutos?",
+     "Junta tudo: a hora que encontraste e os minutos."
+    ]
+   },
+   {
+    "t": "hora",
+    "q": "A que horas chega o Rodrigo a casa?",
+    "a": "19:05",
+    "ajuda": [
+     "Começa na hora em que o treino acaba: 18h45.",
+     "Soma 20 minutos. 45 + 15 = 60, que é uma hora certa. Ainda faltam 5 minutos.",
+     "19h00 mais 5 minutos são?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O Rodrigo chega a tempo do jantar?",
+    "o": [
+     "Sim",
+     "Não"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Escreve as duas horas na folha: hora a que chega a casa e hora do jantar.",
+     "Qual é mais cedo? Se chegar antes do jantar, chega a tempo."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos minutos sobram até ao jantar?",
+    "a": 25,
+    "unit": "minutos",
+    "ajuda": [
+     "O Rodrigo chega às 19h05 e o jantar é às 19h30.",
+     "Conta de 5 em 5 minutos: 19h05, 19h10, 19h15 ... até 19h30.",
+     "Quantos saltos de 5 minutos deste? Multiplica por 5."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste a hora a que o treino termina. Que conta fizeste e com que números?",
+    "model": "Somei a duração do treino à hora a que começa: 17h30 mais 1 hora dá 18h30, e mais 15 minutos dá 18h45.",
+    "minimo": 3,
+    "conceitos": [
+     {
+      "nome": "somou",
+      "essencial": true,
+      "palavras": [
+       "somei",
+       "somar",
+       "soma",
+       "somando",
+       "somado",
+       "juntei",
+       "juntar",
+       "junta",
+       "juntando",
+       "acrescentei",
+       "acrescentar",
+       "adicionei",
+       "mais",
+       "conta de mais",
+       "avancei",
+       "avancar",
+       "andei",
+       "contei",
+       "conta de mais",
+       "17h30 18h30",
+       "18h30 18h45",
+       "ate as 18h30",
+       "ate 18h30",
+       "depois mais"
+      ],
+      "pista": "Que conta fizeste? Juntaste tempo ou tiraste tempo?"
+     },
+     {
+      "nome": "a duração do treino",
+      "essencial": true,
+      "palavras": [
+       "1h15",
+       "1 hora",
+       "uma hora",
+       "15 minutos",
+       "quinze minutos",
+       "15",
+       "quinze",
+       "um quarto",
+       "duracao",
+       "dura",
+       "tempo do treino",
+       "18h30"
+      ],
+      "pista": "Quanto tempo dura o treino? Diz o que lhe somaste."
+     },
+     {
+      "nome": "a hora de início",
+      "palavras": [
+       "17h30",
+       "comeca",
+       "comecou",
+       "inicio",
+       "cinco e meia"
+      ],
+      "pista": "A que horas começa o treino?"
+     }
+    ],
+    "exemplos": [
+     "Somei 1 hora e 15 minutos a 17h30 e deu 18h45",
+     "Somei uma hora e deu 18h30 depois somei 15 minutos e deu 18h45",
+     "17h30 mais 1h15 são 18h45"
+    ],
+    "ajuda": [
+     "Pensa no que fizeste na primeira pergunta.",
+     "A que horas começa o treino? Quanto tempo dura?",
+     "Escreve a conta: que hora tinhas, o que lhe juntaste e que hora deu."
     ]
    }
   ]
@@ -557,7 +3141,7 @@
     "ajuda": [
      "O autocarro custa 90 euros e o valor é dividido pelos 30 alunos em partes iguais.",
      "Pergunta: 30 vezes quanto dá 90?",
-     "Ajuda: 30 + 30 + 30 = 90."
+     "Quantas vezes tens de juntar 30 para chegar a 90? Experimenta: 30, 60, …"
     ]
    },
    {
@@ -597,31 +3181,51 @@
     "minimo": 2,
     "conceitos": [
      {
-      "nome": "só os alunos",
+      "nome": "só os alunos pagam o autocarro",
+      "essencial": true,
       "palavras": [
-       "alunos",
-       "aluno",
-       "so",
-       "apenas",
-       "criancas",
-       "meninos"
+       "so os alunos",
+       "so pelos alunos",
+       "so para os alunos",
+       "so aos alunos",
+       "pelos alunos",
+       "pelos 30 alunos",
+       "pelos 30",
+       "entre os alunos",
+       "alunos e que pagam",
+       "alunos e que dividem",
+       "os alunos pagam",
+       "alunos pagam",
+       "nao pagam",
+       "nao paga",
+       "nao pagar",
+       "de graca",
+       "gratis",
+       "so as criancas",
+       "pelas criancas",
+       "so os meninos",
+       "pelos meninos",
+       "so a turma",
+       "pela turma",
+       "so alunos",
+       "sao os alunos",
+       "os alunos e que",
+       "sao as criancas"
       ],
-      "pista": "Por quem é dividido o preço do autocarro?"
+      "pista": "Lê outra vez a frase sobre o autocarro. Por quem é dividido o preço?"
      },
      {
-      "nome": "professoras não pagam",
+      "nome": "as professoras não pagam",
       "palavras": [
-       "dividido",
-       "dividir",
-       "divide",
-       "pagam",
-       "paga",
-       "pagar",
        "nao pagam",
+       "nao paga",
+       "nao pagar",
        "de graca",
-       "gratis"
+       "gratis",
+       "professoras nao",
+       "elas nao"
       ],
-      "pista": "Lê outra vez a frase sobre o autocarro. As professoras pagam?"
+      "pista": "E as professoras, pagam?"
      }
     ],
     "exemplos": [
@@ -632,6 +3236,1473 @@
      "Lê a frase sobre o autocarro: por quem é dividido o valor?",
      "As professoras estão nessa frase?",
      "Escreve: \"Porque o preço do autocarro é dividido só ...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amendoeiras",
+  "lv": 3,
+  "title": "A lenda das amendoeiras",
+  "kind": "Texto",
+  "img": "amendoeiras",
+  "text": [
+   "Há muitos anos, vivia no Algarve um rei que se casou com uma princesa de um país do norte. Na terra dela, no inverno, os campos ficavam todos brancos de neve.",
+   "Nos primeiros tempos, a princesa andava feliz. Mas, com o passar dos meses, foi ficando cada vez mais triste. Passava os dias à janela, a olhar para longe. O rei chamou os melhores médicos, mas nenhum a conseguiu curar.",
+   "Um dia, a princesa contou-lhe baixinho: \"Tenho tantas saudades de ver a neve da minha terra.\" Mas no Algarve nunca neva.",
+   "O rei pensou muito e mandou plantar milhares de amendoeiras à volta do castelo.",
+   "No inverno seguinte, quando o frio estava a acabar, o rei levou a princesa à janela. As amendoeiras estavam cobertas de flores brancas e os campos pareciam cobertos de neve. A princesa sorriu e, a partir desse dia, voltou a ser feliz.",
+   "Diz a lenda que é por isso que, no fim de cada inverno, o Algarve se enche de flores de amendoeira."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "De onde vinha a princesa?",
+    "o": [
+     "De uma terra quente, perto do mar",
+     "De um país do norte, onde nevava",
+     "Do Algarve, como o rei"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "O que acontecia aos campos da terra dela no inverno?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que a princesa ficou triste?",
+    "o": [
+     "Porque o rei era mau para ela.",
+     "Porque estava com febre.",
+     "Porque não gostava do castelo.",
+     "Porque tinha saudades da neve da sua terra."
+    ],
+    "a": 3,
+    "ajuda": [
+     "Lê o que a princesa contou ao rei, no terceiro parágrafo.",
+     "Ter saudades é sentir falta de uma coisa de que gostamos e que está longe. De que sentia falta a princesa?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O texto diz que a princesa \"passava os dias à janela, a olhar para longe\". O que mostra isto?",
+    "o": [
+     "Que estava à espera de visitas.",
+     "Que pensava na sua terra, que ficava muito longe.",
+     "Que gostava muito da paisagem do Algarve."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Nessa altura, a princesa estava feliz ou triste?",
+     "Onde ficava a terra da princesa: perto ou longe do Algarve?",
+     "Quando temos saudades de um sítio, em que é que pensamos?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O que quer dizer \"os campos pareciam cobertos de neve\"?",
+    "o": [
+     "Que tinha nevado no Algarve.",
+     "Que os campos estavam gelados.",
+     "Que as flores brancas faziam lembrar a neve."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lembra-te: no Algarve nunca neva.",
+     "De que cor eram as flores das amendoeiras? E a neve?",
+     "\"Parecer\" não é o mesmo que \"ser\". O que estava mesmo nos campos?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Uma lenda é uma história muito antiga, com partes inventadas, que explica uma coisa que existe mesmo. O que explica esta lenda?",
+    "o": [
+     "Porque é que no Algarve há tantas amendoeiras em flor no fim do inverno.",
+     "Porque é que neva nos países do norte.",
+     "Como se constrói um castelo."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o último parágrafo, que começa com \"Diz a lenda\".",
+     "O que acontece no Algarve no fim de cada inverno?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "No fim, a princesa voltou a ser feliz. Explica porque é que a ideia do rei resultou.",
+    "model": "Porque as amendoeiras ficaram cobertas de flores brancas que pareciam neve, e assim a princesa matou as saudades da neve da sua terra.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "as flores brancas pareciam neve (a neve de que tinha saudades)",
+      "essencial": true,
+      "palavras": [
+       "brancas",
+       "branco",
+       "brancos",
+       "branca",
+       "branquinhas",
+       "branquinho",
+       "branquinhos",
+       "parecia neve",
+       "parecia a neve",
+       "pareciam neve",
+       "pareciam a neve",
+       "parece neve",
+       "parece a neve",
+       "parecem neve",
+       "parecem a neve",
+       "como neve",
+       "como a neve",
+       "igual neve",
+       "igual a neve",
+       "iguais neve",
+       "iguais a neve",
+       "parecida com neve",
+       "parecida com a neve",
+       "parecidas com neve",
+       "parecidas com a neve",
+       "parecido com neve",
+       "parecido com a neve",
+       "parecidos com neve",
+       "parecidos com a neve",
+       "lembrava neve",
+       "lembrava a neve",
+       "lembravam neve",
+       "lembravam a neve",
+       "fazia lembrar neve",
+       "fazia lembrar a neve",
+       "faziam lembrar neve",
+       "faziam lembrar a neve",
+       "cor da neve",
+       "brancas como neve",
+       "brancas como a neve",
+       "brancos como neve",
+       "brancos como a neve",
+       "parecia que tinha nevado",
+       "pareciam que tinha nevado",
+       "parecia que nevou",
+       "parecia que estava a nevar",
+       "parecia nevar",
+       "parecia ter neve",
+       "pareciam ter neve",
+       "pareciam cobertos",
+       "pareciam cobertas",
+       "parecia coberto",
+       "parecia coberta",
+       "pareciam cheios",
+       "pareciam cheias",
+       "parecia cheio",
+       "parecia cheia",
+       "pareciam estar cobertos",
+       "que era neve",
+       "que eram neve",
+       "lembravam lhe a neve",
+       "lembrava lhe a neve",
+       "lembravam lhe neve",
+       "lembrava lhe neve",
+       "lhe lembravam a neve",
+       "lhe lembrava a neve",
+       "faziam lhe lembrar",
+       "fazia lhe lembrar",
+       "fizeram lembrar a neve",
+       "fez lembrar a neve",
+       "lembrou se da neve",
+       "lembrou lhe a neve",
+       "recordava a neve",
+       "recordavam a neve",
+       "saudades da neve",
+       "saudade da neve",
+       "saudades de ver a neve",
+       "falta da neve"
+      ],
+      "pista": "O que viu a princesa à janela no fim do inverno? Com que se parecia?"
+     },
+     {
+      "nome": "matou as saudades da sua terra",
+      "palavras": [
+       "terra dela",
+       "sua terra",
+       "terra natal",
+       "pais dela",
+       "lembrou",
+       "lembrava",
+       "lembravam",
+       "lembrar",
+       "recordou",
+       "recordar",
+       "como em casa",
+       "em casa",
+       "matou",
+       "matou as saudades",
+       "matar as saudades",
+       "matou a saudade",
+       "matou saudades",
+       "saudades da terra",
+       "saudades da sua terra",
+       "saudades do pais",
+       "saudades de casa"
+      ],
+      "pista": "De que tinha saudades a princesa? O que lhe fizeram lembrar as flores?"
+     }
+    ],
+    "exemplos": [
+     "Porque as flores brancas pareciam neve e ela lembrou-se da terra dela",
+     "As amendoeiras tinham flores brancas como a neve e ela matou as saudades",
+     "As flores pareciam a neve da terra dela e ela ficou contente"
+    ],
+    "ajuda": [
+     "Lembra-te: porque é que a princesa estava triste?",
+     "O que viu a princesa à janela no fim do inverno? De que cor era?",
+     "Escreve: \"A ideia resultou porque as flores ... e a princesa ...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mercado",
+  "lv": 3,
+  "title": "As compras no mercado",
+  "kind": "Problema",
+  "img": "mercado",
+  "text": [
+   "No sábado de manhã, a Carolina foi ao mercado com o avô Henrique.",
+   "Compraram um saco de laranjas por 1,20 €, uma alface por 0,75 € e um molho de cenouras por 1,50 €.",
+   "O avô pagou tudo com uma nota de 5 €."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Qual foi a compra mais cara?",
+    "o": [
+     "As laranjas",
+     "A alface",
+     "As cenouras"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Escreve na folha os três preços: laranjas, alface e cenouras.",
+     "Compara primeiro os euros, o número antes da vírgula. Se forem iguais, compara os cêntimos.",
+     "Qual é o preço maior?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quanto custaram as laranjas e a alface juntas? Escreve com vírgula, como 2,10.",
+    "a": 1.95,
+    "unit": "euros",
+    "ajuda": [
+     "Escreve os dois preços um por baixo do outro, com as vírgulas alinhadas: 1,20 e 0,75.",
+     "Primeiro soma os cêntimos: 20 + 75.",
+     "Depois soma os euros: 1 + 0. Escreve os euros, a vírgula e os cêntimos."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quanto pagaram ao todo pelas três compras? Escreve com vírgula, como 2,10.",
+    "a": 3.45,
+    "unit": "euros",
+    "ajuda": [
+     "As laranjas e a alface custaram 1,95 €. Falta juntar as cenouras: 1,95 + 1,50.",
+     "Soma os euros: 1 + 1. Soma os cêntimos: 95 + 50.",
+     "95 + 50 = 145 cêntimos, que é 1 euro e 45 cêntimos. Junta esse euro aos euros que já tinhas."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que conta fazes para saber quanto recebeu o avô de troco?",
+    "o": [
+     "5 − 3,45",
+     "5 + 3,45",
+     "3,45 − 1,50",
+     "5 − 1,50"
+    ],
+    "a": 0,
+    "ajuda": [
+     "O troco é o dinheiro que o vendedor devolve ao avô.",
+     "O avô deu 5 € e as compras custaram 3,45 €. O troco é o que sobra dos 5 €.",
+     "Quando queremos saber o que sobra, a conta é de juntar ou de tirar? E com que números?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quanto recebeu o avô de troco? Escreve com vírgula, como 2,10.",
+    "a": 1.55,
+    "unit": "euros",
+    "ajuda": [
+     "O avô deu 5 € e as compras custaram 3,45 €. Conta a partir de 3,45 € até chegares a 5 €.",
+     "De 3,45 € até 3,50 € faltam 5 cêntimos. De 3,50 € até 4 € faltam 50 cêntimos.",
+     "De 4 € até 5 € falta 1 euro. Agora junta tudo o que foste contando: 5 cêntimos, 50 cêntimos e 1 euro."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como calculaste o troco. Que conta fizeste e com que números?",
+    "model": "Fiz 5 menos 3,45, que dá 1,55. O avô deu uma nota de 5 € e as compras custaram 3,45 €, por isso o troco foi 1,55 €.",
+    "minimo": 4,
+    "conceitos": [
+     {
+      "nome": "tirou o preço das compras aos 5 euros (ou contou de 3,45 até 5)",
+      "essencial": true,
+      "palavras": [
+       "5 menos 3 45",
+       "5 3 45",
+       "5 00 3 45",
+       "5 euros 3 45",
+       "menos 3 45",
+       "menos 3 euros e 45",
+       "tirei 3 45",
+       "tirei os 3 45",
+       "tirar 3 45",
+       "tira 3 45",
+       "tirando 3 45",
+       "retirei 3 45",
+       "subtrai 3 45",
+       "subtrair 3 45",
+       "3 45 ate 5",
+       "3 45 ate aos 5",
+       "3 45 ate ao 5",
+       "3 45 ate os 5",
+       "3 45 para 5",
+       "3 45 para os 5",
+       "3 45 para chegar",
+       "de 3 45 a 5",
+       "do 3 45 ao 5",
+       "3 45 mais 1 55",
+       "1 55 mais 3 45",
+       "tirei o total",
+       "tirei o preco",
+       "menos o total",
+       "menos o preco",
+       "menos o que custou",
+       "menos o que custaram",
+       "tirei o que custou",
+       "tirei o que custaram",
+       "tirei o que gastou",
+       "tirei o que gastaram",
+       "menos o que gastou",
+       "menos o que gastaram",
+       "menos as compras",
+       "tirei as compras",
+       "contei a partir",
+       "5 a 3 45",
+       "tirei 5",
+       "tirei os 5",
+       "500 345",
+       "500 menos 345",
+       "menos 345",
+       "tirei 3 euros e 45",
+       "3 45 para",
+       "3 45 ate",
+       "do 3 45",
+       "dos 3 45",
+       "desde 3 45",
+       "ate 3 50",
+       "para 3 50",
+       "3 50 4",
+       "5 centimos",
+       "5 e as compras custaram",
+       "5 euros e as compras custaram",
+       "5 e as compras foram",
+       "5 euros e as compras foram",
+       "5 e custaram 3 45",
+       "5 euros e custaram",
+       "3 45 e o avo deu 5",
+       "3 45 e ele deu 5",
+       "3 45 e deu 5",
+       "3 45 e pagou com 5",
+       "3 45 e o avo pagou",
+       "custaram 3 45 e o avo",
+       "nota de 5 e as compras",
+       "conta de menos",
+       "conta de tirar",
+       "uma de menos",
+       "subtracao",
+       "uma subtracao",
+       "diferenca",
+       "tirei a 5",
+       "tirei aos 5",
+       "tirei ao 5",
+       "tirei dos 5",
+       "tirei isso a 5",
+       "tirei isso aos 5",
+       "tirei a nota",
+       "tirei da nota",
+       "2 0 45",
+       "3 45 5",
+       "3 45 menos 5",
+       "menos tres e quarenta e cinco",
+       "menos tres euros e quarenta e cinco",
+       "menos 3 e 45",
+       "2 menos 0 45",
+       "2 euros menos 45",
+       "2 menos 45"
+      ],
+      "pista": "Que conta fizeste com o dinheiro que o avô deu e com o preço das compras?"
+     },
+     {
+      "nome": "a nota de 5 euros",
+      "palavras": [
+       "5",
+       "cinco",
+       "nota",
+       "5 euros",
+       "5 00",
+       "500"
+      ],
+      "pista": "Com quanto dinheiro pagou o avô?"
+     },
+     {
+      "nome": "o preço das compras, 3,45 euros",
+      "palavras": [
+       "3 45",
+       "3 euros e 45",
+       "tres euros e quarenta e cinco",
+       "total",
+       "compras",
+       "custaram",
+       "custou",
+       "gastou",
+       "gastaram",
+       "preco",
+       "345",
+       "tres e quarenta e cinco",
+       "3 e 45"
+      ],
+      "pista": "Quanto custaram as compras todas juntas?"
+     },
+     {
+      "nome": "disse a conta que fez ou o troco",
+      "palavras": [
+       "menos",
+       "tirei",
+       "tirar",
+       "tira",
+       "tirando",
+       "retirei",
+       "subtrai",
+       "subtrair",
+       "subtracao",
+       "diferenca",
+       "contei",
+       "conta",
+       "5 3 45",
+       "5 00 3 45",
+       "500 345",
+       "3 45 mais 1 55",
+       "1 55 mais 3 45",
+       "1 55",
+       "155",
+       "troco",
+       "3 50",
+       "5 centimos",
+       "50 centimos"
+      ],
+      "pista": "Que conta fizeste com esses números?"
+     }
+    ],
+    "exemplos": [
+     "5 menos 3,45 dá 1,55",
+     "Fiz 5 € - 3,45 € = 1,55 €",
+     "O avô deu 5 euros e as compras custaram 3,45 então tirei 3,45 a 5"
+    ],
+    "ajuda": [
+     "Volta à pergunta anterior. O que fizeste para encontrar o troco?",
+     "Escreve os dois números: quanto dinheiro o avô deu e quanto custaram as compras.",
+     "Escreve a conta com esses dois números: \"Fiz ... e deu ...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tartaruga",
+  "lv": 3,
+  "title": "A tartaruga que voltou ao mar",
+  "kind": "Texto",
+  "img": "tartaruga",
+  "text": [
+   "Tartaruga salva por uma menina volta ao mar",
+   "Praia de Mira, 12 de julho. Uma tartaruga que esteve presa num saco de plástico voltou ontem ao mar, depois de ter sido tratada.",
+   "Tudo começou no fim de maio, quando a Carolina, de 9 anos, passeava na praia com o avô. \"Vi uma coisa a mexer-se na areia. Era uma tartaruga toda enrolada num saco!\", contou a menina. O avô telefonou logo a pedir ajuda.",
+   "A tartaruga foi levada para um centro de recuperação de animais marinhos, onde ficou 6 semanas. Os veterinários tiraram-lhe o plástico e trataram-lhe as feridas das barbatanas.",
+   "Ontem, a Carolina ajudou a devolvê-la ao mar. Os biólogos explicam que as tartarugas confundem os sacos de plástico com alforrecas, que são o seu alimento. Por isso, deixam um conselho: quando fores à praia, leva o teu lixo para casa ou deita-o no caixote."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Este texto é uma notícia. Para que serve uma notícia?",
+    "o": [
+     "Para contar uma história inventada com animais que falam.",
+     "Para ensinar a fazer um bolo.",
+     "Para pedir uma coisa a um amigo.",
+     "Para dar informação sobre uma coisa que aconteceu."
+    ],
+    "a": 3,
+    "ajuda": [
+     "Pensa nas notícias da televisão ou do jornal.",
+     "As notícias falam de coisas inventadas ou de coisas que aconteceram?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Na notícia, a frase \"Praia de Mira, 12 de julho\" diz-nos…",
+    "o": [
+     "onde e quando a notícia foi escrita.",
+     "quem encontrou a tartaruga.",
+     "o nome da tartaruga."
+    ],
+    "a": 0,
+    "ajuda": [
+     "\"Praia de Mira\" é o nome de quê? De uma pessoa ou de um lugar?",
+     "E \"12 de julho\"? É um nome ou uma data?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Quem encontrou a tartaruga?",
+    "o": [
+     "Um veterinário",
+     "Um pescador",
+     "A Carolina"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o terceiro parágrafo, que começa com \"Tudo começou\".",
+     "Quem é que diz \"Vi uma coisa a mexer-se na areia\"?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que a tartaruga precisou de ser tratada?",
+    "o": [
+     "Tinha comido peixe estragado.",
+     "Tinha estado presa num saco de plástico.",
+     "Estava muito cansada de nadar."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o que a Carolina viu na areia.",
+     "Lê também o que fizeram os veterinários. O que lhe tiraram? O que lhe trataram?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos dias esteve a tartaruga no centro de recuperação?",
+    "a": 42,
+    "unit": "dias",
+    "ajuda": [
+     "Procura no texto quanto tempo a tartaruga ficou no centro.",
+     "O texto fala em semanas, mas a pergunta quer dias. Uma semana tem 7 dias.",
+     "Pega numa folha e escreve o 7 tantas vezes quantas as semanas. Depois soma tudo, ou usa a tabuada do 7."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "O que podemos fazer na praia para proteger as tartarugas? Explica porquê.",
+    "model": "Devemos levar o lixo para casa ou pô-lo no caixote, porque as tartarugas confundem os sacos de plástico com alforrecas e podem comê-los ou ficar presas neles.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "não deixar lixo na praia",
+      "essencial": true,
+      "palavras": [
+       "lixo",
+       "lixos",
+       "caixote",
+       "caixotes",
+       "contentor",
+       "ecoponto",
+       "ecopontos",
+       "apanhar os sacos",
+       "apanhar sacos",
+       "apanhar o plastico",
+       "apanhar os plasticos",
+       "apanhar plasticos",
+       "apanhar plastico",
+       "levar para casa",
+       "nao deixar sacos",
+       "nao deixar os sacos",
+       "nao deixar plastico",
+       "nao deixar plasticos",
+       "nao deixar os plasticos",
+       "nao deitar sacos",
+       "nao deitar plastico",
+       "nao deitar plasticos",
+       "nao atirar sacos",
+       "nao atirar plastico",
+       "nao atirar plasticos",
+       "nao usar sacos",
+       "nao usar plastico",
+       "usar menos plastico",
+       "usar menos sacos",
+       "deitar fora",
+       "reciclar",
+       "reciclagem",
+       "limpar a praia",
+       "limpar as praias",
+       "limpar o mar",
+       "praia limpa",
+       "praias limpas",
+       "mar limpo"
+      ],
+      "pista": "O que devemos fazer ao nosso lixo quando vamos à praia?"
+     },
+     {
+      "nome": "confundem o plástico com comida e magoam-se",
+      "palavras": [
+       "medusa",
+       "medusas",
+       "alforreca",
+       "alforrecas",
+       "confundem",
+       "confundir",
+       "confunde",
+       "pensam que",
+       "acham que",
+       "comem",
+       "comer",
+       "comerem",
+       "engolir",
+       "engolem",
+       "presas",
+       "presa",
+       "ficam presas",
+       "enrolam",
+       "enroladas",
+       "enrolada",
+       "morrer",
+       "morrem",
+       "magoar",
+       "magoam",
+       "feridas",
+       "sufocar",
+       "faz mal",
+       "fazem mal",
+       "doentes",
+       "doente",
+       "adoecem",
+       "comida",
+       "alimento"
+      ],
+      "pista": "Porque é que os sacos de plástico fazem mal às tartarugas?"
+     }
+    ],
+    "exemplos": [
+     "Levar o lixo para casa porque as tartarugas pensam que os sacos são alforrecas",
+     "Pôr o lixo no caixote porque as tartarugas comem os plásticos e ficam doentes",
+     "Não deixar sacos na praia porque as tartarugas ficam presas neles"
+    ],
+    "ajuda": [
+     "Lê o último parágrafo da notícia. Que conselho dão os biólogos?",
+     "O que devemos fazer ao nosso lixo quando vamos à praia?",
+     "Agora explica: o que pensam as tartarugas quando veem um saco de plástico no mar?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "canteiro",
+  "lv": 3,
+  "title": "O canteiro da escola",
+  "kind": "Problema",
+  "img": "canteiro",
+  "text": [
+   "Os alunos do 3.º A vão fazer uma horta na escola. O canteiro tem a forma de um retângulo: mede 6 metros de comprimento e 4 metros de largura.",
+   "Para a bola não estragar as plantas, a professora Helena quer pôr uma rede à volta do canteiro todo. Cada metro de rede custa 3 euros e a escola tem 50 euros para gastar.",
+   "Depois, os alunos vão dividir o canteiro em quadrados com 1 metro de lado. Em metade dos quadrados vão plantar alfaces e na outra metade vão plantar morangos."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Para saber quantos metros de rede é preciso comprar, o que tens de descobrir?",
+    "o": [
+     "Quantos quadrados cabem dentro do canteiro",
+     "Quanto mede a volta toda ao canteiro",
+     "Quantas alfaces vão plantar"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Onde vai ficar a rede: dentro do canteiro ou à volta dele?",
+     "Imagina que andas por cima da rede, à volta do canteiro. O que estás a medir?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos metros de rede são precisos para dar a volta ao canteiro?",
+    "a": 20,
+    "unit": "metros",
+    "ajuda": [
+     "Pega numa folha e desenha um retângulo. Escreve 6 m nos dois lados compridos e 4 m nos dois lados curtos.",
+     "Um retângulo tem 4 lados. Os lados que estão em frente um do outro medem o mesmo.",
+     "Soma os 4 lados, um de cada vez: 6 + 4 + 6 + 4."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quanto custa a rede toda?",
+    "a": 60,
+    "unit": "euros",
+    "ajuda": [
+     "Cada metro de rede custa 3 euros.",
+     "Quantos metros de rede são precisos? Usa a resposta da pergunta anterior.",
+     "Faz a conta de vezes: os metros de rede vezes 3 euros. Se ajudar, faz primeiro 2 × 3 e depois junta um zero."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Os 50 euros da escola chegam para comprar a rede?",
+    "o": [
+     "Sim, e ainda sobram 10 euros.",
+     "Sim, chegam certinhos.",
+     "Não, faltam 10 euros."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Escreve na folha quanto custa a rede e quanto dinheiro tem a escola.",
+     "Qual dos dois números é maior?",
+     "Se a rede custa mais do que o dinheiro que há, quanto falta? Faz a conta de menos."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos quadrados de 1 metro de lado cabem no canteiro?",
+    "a": 24,
+    "unit": "quadrados",
+    "ajuda": [
+     "Desenha o retângulo na folha. Divide o lado comprido em 6 partes iguais e o lado curto em 4 partes iguais.",
+     "Liga as marcas com linhas. Ficas com filas de quadrados.",
+     "Há 4 filas com 6 quadrados cada uma. Conta-os todos ou usa a tabuada do 6."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Em quantos quadrados vão plantar morangos?",
+    "a": 12,
+    "unit": "quadrados",
+    "ajuda": [
+     "Lê outra vez o último parágrafo: os morangos ficam em metade dos quadrados.",
+     "Metade é dividir em 2 partes iguais.",
+     "Que número somado com ele próprio dá o número de quadrados que encontraste?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste quantos metros de rede são precisos. Que conta fizeste e com que números?",
+    "model": "Somei os 4 lados do canteiro: 6 + 4 + 6 + 4 = 20 metros.",
+    "minimo": 3,
+    "conceitos": [
+     {
+      "nome": "a volta toda: os 4 lados (ou o resultado, 20 metros)",
+      "essencial": true,
+      "palavras": [
+       "20",
+       "20m",
+       "vinte",
+       "4 lados",
+       "quatro lados",
+       "lados todos",
+       "todos os lados",
+       "os lados do",
+       "lados do canteiro",
+       "lados do retangulo",
+       "volta toda",
+       "toda a volta",
+       "dar a volta",
+       "perimetro",
+       "contorno",
+       "6 mais 4 mais 6 mais 4",
+       "4 mais 6 mais 4 mais 6",
+       "6 mais 6 mais 4 mais 4",
+       "4 mais 4 mais 6 mais 6",
+       "6 4 6 4",
+       "4 6 4 6",
+       "6 6 4 4",
+       "4 4 6 6",
+       "6 4 6 e 4",
+       "6 6 4 e 4",
+       "6 e 4 e 6 e 4",
+       "6 e 6 e 4 e 4",
+       "10 mais 10",
+       "12 mais 8",
+       "8 mais 12",
+       "12 e 8",
+       "8 e 12",
+       "dobro de 10",
+       "dobro do 10",
+       "10 x 2",
+       "2 x 10",
+       "10x2",
+       "2x10",
+       "10 vezes 2",
+       "2 vezes 10",
+       "duas vezes 10",
+       "somei os lados",
+       "juntei os lados",
+       "somar os lados",
+       "somei todos",
+       "somei as medidas",
+       "juntei as medidas",
+       "a volta toda",
+       "volta ao canteiro",
+       "volta do canteiro",
+       "volta inteira",
+       "fiz vezes 2",
+       "depois vezes 2",
+       "e vezes 2",
+       "largura vezes 2",
+       "largura duas vezes",
+       "comprimento e a largura e depois",
+       "comprimento e largura e depois",
+       "comprimento e a largura duas vezes",
+       "comprimento e largura duas vezes",
+       "comprimento mais a largura e depois",
+       "depois o dobro",
+       "e depois o dobro"
+      ],
+      "pista": "O canteiro tem 4 lados. Somaste todos os lados?"
+     },
+     {
+      "nome": "disse a conta que fez (ou as medidas dos lados)",
+      "essencial": true,
+      "palavras": [
+       "somei",
+       "somar",
+       "soma",
+       "somando",
+       "somado",
+       "juntei",
+       "juntar",
+       "junta",
+       "juntando",
+       "adicionei",
+       "acrescentei",
+       "mais",
+       "conta de mais",
+       "adicao",
+       "dobro",
+       "x 2",
+       "vezes 2",
+       "2 vezes",
+       "duas vezes",
+       "medi",
+       "contei",
+       "6",
+       "seis",
+       "6m",
+       "4 lados",
+       "quatro lados",
+       "lados"
+      ],
+      "pista": "Que conta fizeste com as medidas dos lados?"
+     },
+     {
+      "nome": "as medidas dos lados (6 m e 4 m)",
+      "palavras": [
+       "6",
+       "6m",
+       "seis"
+      ],
+      "pista": "Quanto mede cada lado do canteiro?"
+     }
+    ],
+    "exemplos": [
+     "Somei 6 + 4 + 6 + 4 e deu 20 metros",
+     "Fiz 6 + 6 = 12 e 4 + 4 = 8 e depois 12 + 8 = 20",
+     "Somei os lados todos 6 mais 4 mais 6 mais 4 deu 20"
+    ],
+    "ajuda": [
+     "Olha para o retângulo que desenhaste. A rede passa por quantos lados?",
+     "Que conta fizeste com as medidas dos lados?",
+     "Escreve: \"Somei … e deu … metros.\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cigarra",
+  "lv": 3,
+  "title": "A cigarra e a formiga",
+  "kind": "Texto",
+  "img": "cigarra",
+  "text": [
+   "Durante todo o verão, a cigarra passava os dias à sombra de uma árvore, a cantar. Ao lado, a formiga trabalhava sem parar: carregava grãos de trigo e migalhas para o formigueiro.",
+   "\"Anda cantar comigo!\", dizia a cigarra. \"Agora não posso. Tenho de guardar comida para o inverno\", respondia a formiga.",
+   "Chegou o outono e depois o inverno. Começou a chover e a fazer frio, e já não havia comida nos campos. A cigarra, cheia de fome e de frio, foi bater à porta do formigueiro a pedir ajuda.",
+   "A formiga olhou para ela e pensou um bocadinho. Depois abriu a porta e disse: \"Entra. Tenho comida que chega para as duas. Mas no próximo verão vais ajudar-me a guardá-la.\"",
+   "Nessa noite, a cigarra cantou a canção mais bonita que sabia, para agradecer. E, no verão seguinte, trabalharam as duas de manhã e cantaram juntas à tarde."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Quais são as personagens desta fábula?",
+    "o": [
+     "A formiga e o grilo",
+     "A cigarra e a formiga",
+     "A cigarra e a abelha"
+    ],
+    "a": 1,
+    "ajuda": [
+     "O título já te dá uma pista.",
+     "Que animais falam na história?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O que fazia a formiga durante o verão?",
+    "o": [
+     "Guardava comida para o inverno.",
+     "Cantava à sombra de uma árvore.",
+     "Dormia dentro do formigueiro."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o primeiro parágrafo. Quem cantava e quem trabalhava?",
+     "O que respondia a formiga quando a cigarra a chamava para cantar?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Em que estação do ano é que a cigarra foi pedir ajuda?",
+    "o": [
+     "Primavera",
+     "Verão",
+     "Outono",
+     "Inverno"
+    ],
+    "a": 3,
+    "ajuda": [
+     "Lê o terceiro parágrafo.",
+     "Depois do outono chegou outra estação, com chuva e frio. Qual é?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que a cigarra não tinha comida no inverno?",
+    "o": [
+     "Porque a formiga lhe roubou a comida.",
+     "Porque não gostava de trigo.",
+     "Porque passou o verão a cantar e não guardou nada."
+    ],
+    "a": 2,
+    "ajuda": [
+     "O que fazia a cigarra durante o verão?",
+     "E a formiga, o que fazia enquanto a cigarra cantava?",
+     "Quem é que se preparou para o inverno?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O que pediu a formiga à cigarra em troca da ajuda?",
+    "o": [
+     "Que nunca mais cantasse.",
+     "Que a ajudasse a guardar comida no verão seguinte.",
+     "Que lhe desse a sua árvore."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o que a formiga disse quando abriu a porta.",
+     "A formiga diz \"Mas no próximo verão vais…\". O que vem a seguir?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Qual é a lição desta fábula? Escreve o que devemos fazer e explica porquê.",
+    "model": "Devemos trabalhar e guardar para o futuro, porque a cigarra só cantou e no inverno passou fome e frio. E também é bom ajudar quem precisa, como fez a formiga.",
+    "minimo": 3,
+    "conceitos": [
+     {
+      "nome": "está escrito como uma lição (o que devemos fazer)",
+      "essencial": true,
+      "pista": "Escreve a lição como um conselho para todos nós. Começa assim: «Devemos…»",
+      "palavras": [
+       "devemos",
+       "devem",
+       "devia",
+       "deviamos",
+       "deveria",
+       "deve",
+       "temos de",
+       "temos que",
+       "tem de",
+       "tem que",
+       "tens de",
+       "tens que",
+       "precisamos",
+       "e preciso",
+       "e importante",
+       "e bom",
+       "e mau",
+       "e melhor",
+       "e feio",
+       "faz bem",
+       "nao podemos",
+       "nao se deve",
+       "nao pode",
+       "a licao",
+       "licao e",
+       "aprendemos",
+       "aprender",
+       "ensina",
+       "quem trabalha",
+       "quem nao trabalha",
+       "quem guarda",
+       "quem poupa",
+       "quem ajuda",
+       "quem so",
+       "como a formiga",
+       "ser como",
+       "ser trabalhador",
+       "ser trabalhadores",
+       "ser preguicoso",
+       "ser preguicosos",
+       "nao ser",
+       "primeiro o trabalho",
+       "primeiro trabalhar",
+       "primeiro trabalhamos",
+       "trabalhar e",
+       "trabalhar para",
+       "trabalhar muito",
+       "trabalhar mais",
+       "trabalhar no",
+       "trabalhar primeiro",
+       "trabalhar sempre",
+       "trabalhar bastante",
+       "trabalhar antes",
+       "trabalhar todos",
+       "trabalhar bem",
+       "guardar comida",
+       "guardar a comida",
+       "guardar para",
+       "guardar coisas",
+       "guardar as",
+       "guardar os",
+       "guardar o",
+       "guardar a",
+       "guardar no",
+       "poupar",
+       "ajudar",
+       "partilhar a",
+       "partilhar o",
+       "partilhar com",
+       "partilhar as",
+       "partilhar os",
+       "partilhar comida",
+       "pensar no futuro",
+       "pensar no inverno",
+       "pensar no amanha",
+       "preparar nos",
+       "nos preparar",
+       "estar preparado",
+       "estar preparados"
+      ]
+     },
+     {
+      "nome": "a lição: trabalhar e preparar o futuro, ou ajudar os outros",
+      "essencial": true,
+      "palavras": [
+       "trabalhar",
+       "trabalho",
+       "trabalha",
+       "trabalhamos",
+       "guardar",
+       "guardamos",
+       "poupar",
+       "preparar",
+       "prevenir",
+       "pensar no futuro",
+       "pensar no inverno",
+       "ajudar",
+       "ajudamos",
+       "partilhar",
+       "partilhamos",
+       "dividir",
+       "repartir",
+       "amizade",
+       "generosa",
+       "generoso",
+       "bondade",
+       "preguicoso",
+       "preguicosos",
+       "preguicosa",
+       "preguica",
+       "mandriao",
+       "mandriar",
+       "esforcar",
+       "so cantar",
+       "so brincar",
+       "pensar no amanha",
+       "como a formiga",
+       "imitar a formiga",
+       "ser amigos",
+       "ser amigo",
+       "bons amigos",
+       "amigos ajudam",
+       "trabalhador",
+       "trabalhadores",
+       "trabalhadora"
+      ],
+      "pista": "O que devemos aprender com a formiga?"
+     },
+     {
+      "nome": "porquê: o que aconteceu na história",
+      "palavras": [
+       "fome",
+       "frio",
+       "sem comida",
+       "nao tinha comida",
+       "nao guardou",
+       "inverno",
+       "a porta",
+       "deixou entrar",
+       "ajudou a cigarra",
+       "com a cigarra",
+       "deu comida",
+       "deu lhe comida",
+       "so cantou",
+       "so cantava",
+       "so cantar",
+       "so quis cantar",
+       "a cigarra precisava",
+       "ela precisava",
+       "precisava de ajuda",
+       "precisava de comida",
+       "pensou no futuro",
+       "pensa no futuro",
+       "quando precisarmos",
+       "se precisarmos",
+       "quando for preciso",
+       "mais tarde",
+       "nao temos comida",
+       "nao ter comida",
+       "ter comida",
+       "termos comida",
+       "nao ha comida",
+       "nao havia comida",
+       "sem nada",
+       "ficamos sem",
+       "ficar sem"
+      ],
+      "pista": "Porquê? Lembra-te do que aconteceu à cigarra no inverno."
+     }
+    ],
+    "exemplos": [
+     "Devemos trabalhar e guardar comida porque a cigarra só cantou e depois passou fome",
+     "É bom ajudar os amigos porque a formiga ajudou a cigarra quando ela tinha fome",
+     "Temos de trabalhar para o inverno senão ficamos sem comida como a cigarra"
+    ],
+    "ajuda": [
+     "Uma fábula ensina-nos uma coisa. Pensa no que fez a formiga e no que fez a cigarra.",
+     "O que aconteceu à cigarra no inverno? E porquê?",
+     "Escreve: \"A lição é que devemos ... porque ...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mochilas",
+  "lv": 3,
+  "title": "O peso das mochilas",
+  "kind": "Problema",
+  "img": "mochilas",
+  "text": [
+   "Na escola do Gonçalo, a enfermeira Rita explicou que a mochila de um aluno do 3.º ano não deve pesar mais de 3 quilogramas (3 kg). Lembrou também que 1 kg tem 1000 gramas (1000 g).",
+   "Em casa, o Gonçalo pesou tudo o que leva na mochila: os livros e os cadernos pesam 1 kg e 500 g, o estojo pesa 200 g, a garrafa de água pesa 300 g e a lancheira pesa 500 g. A mochila vazia pesa 900 g.",
+   "A mochila da irmã, a Leonor, pesa 2 kg e 700 g com tudo lá dentro."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Quanto pesam juntos o estojo, a garrafa de água e a lancheira?",
+    "o": [
+     "900 g",
+     "1 kg",
+     "1 kg e 200 g",
+     "800 g"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Escreve na folha o peso de cada um: estojo 200 g, garrafa 300 g, lancheira 500 g.",
+     "Soma os gramas: primeiro 200 + 300, depois junta o 500.",
+     "Lembra-te: 1000 g é o mesmo que 1 kg."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Quanto pesa a mochila do Gonçalo com tudo lá dentro?",
+    "o": [
+     "2 kg e 500 g",
+     "2 kg e 900 g",
+     "3 kg e 400 g",
+     "4 kg e 400 g"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Pega numa folha e faz uma lista com o peso de tudo: livros e cadernos, estojo, garrafa, lancheira e mochila vazia.",
+     "O estojo, a garrafa e a lancheira juntos pesam 1 kg. Junta-lhes 1 kg e 500 g dos livros e dos cadernos.",
+     "Agora junta os 900 g da mochila vazia. Soma primeiro os gramas: 500 + 900.",
+     "Se os gramas passarem de 1000, troca 1000 g por mais 1 kg."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos gramas pesa a mochila do Gonçalo a mais do que os 3 kg que a enfermeira disse?",
+    "a": 400,
+    "unit": "gramas",
+    "ajuda": [
+     "A enfermeira disse que a mochila não deve pesar mais de 3 kg.",
+     "Escreve os dois pesos lado a lado: o da mochila do Gonçalo e 3 kg.",
+     "Os quilos são iguais nos dois. Quantos gramas tem a mochila a mais?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos gramas pesa a mochila do Gonçalo a mais do que a da Leonor?",
+    "a": 700,
+    "unit": "gramas",
+    "ajuda": [
+     "Escreve os dois pesos: Gonçalo 3 kg e 400 g, Leonor 2 kg e 700 g.",
+     "Passa os dois pesos para gramas. Lembra-te: 1 kg são 1000 g.",
+     "Agora tira o peso mais pequeno ao maior. Podes contar de 100 em 100 a partir do peso da Leonor."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O Gonçalo pode levar uma destas coisas na mão, fora da mochila. Qual deve escolher para a mochila não passar de 3 kg?",
+    "o": [
+     "A lancheira",
+     "O estojo",
+     "A garrafa de água"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Quantos gramas tem a mochila a mais? Descobriste isso numa pergunta anterior.",
+     "A coisa que o Gonçalo levar na mão tem de pesar esses gramas, ou mais.",
+     "Escreve o peso do estojo, da garrafa e da lancheira. Qual chega?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Com essa coisa na mão, a mochila fica com menos de 3 kg. Quantos gramas a menos?",
+    "a": 100,
+    "unit": "gramas",
+    "ajuda": [
+     "A mochila pesa 3 kg e 400 g. Tira-lhe o peso da coisa que o Gonçalo leva na mão.",
+     "Escreve quanto fica a mochila a pesar.",
+     "Agora vê quanto falta desse peso até chegar a 3 kg."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste quanto pesa a mochila do Gonçalo com tudo lá dentro. Que contas fizeste e com que números?",
+    "model": "Somei o peso de tudo: 1500 g dos livros e cadernos, 200 g do estojo, 300 g da garrafa, 500 g da lancheira e 900 g da mochila vazia. Deu 3400 g, que são 3 kg e 400 g.",
+    "minimo": 5,
+    "conceitos": [
+     {
+      "nome": "contou os livros e os cadernos (1 kg e 500 g)",
+      "essencial": true,
+      "palavras": [
+       "1500",
+       "1500g",
+       "1 500",
+       "1 kg e 500",
+       "1kg e 500",
+       "1 kg 500",
+       "1kg 500",
+       "1 quilo e 500",
+       "1 quilo e meio",
+       "quilo e meio",
+       "1 kg e meio",
+       "mil e quinhentos",
+       "livros",
+       "cadernos",
+       "2500",
+       "2 500",
+       "2 kg e 500",
+       "2kg e 500",
+       "2 kg 500",
+       "tudo",
+       "pesos todos",
+       "todos os pesos",
+       "coisas todas",
+       "todas as coisas",
+       "3400",
+       "3400g",
+       "3 400",
+       "3 kg e 400",
+       "3kg e 400",
+       "3 kg 400",
+       "3kg 400",
+       "3 quilos e 400",
+       "3 quilogramas e 400",
+       "tres quilos e 400",
+       "3 mil e 400",
+       "tres mil e quatrocentos",
+       "3 quilos e quatrocentos",
+       "tres quilos e quatrocentos",
+       "3 kg e quatrocentos",
+       "1 5 kg",
+       "1 5 quilos",
+       "1kg500g",
+       "1kg500",
+       "3kg400g",
+       "3kg400"
+      ],
+      "pista": "Quanto pesam os livros e os cadernos? Lembra-te: 1 kg são 1000 g."
+     },
+     {
+      "nome": "não se esqueceu da mochila vazia (900 g)",
+      "essencial": true,
+      "palavras": [
+       "mochila vazia",
+       "vazia",
+       "a mochila vazia",
+       "e a mochila",
+       "com a mochila",
+       "mais a mochila",
+       "tambem a mochila",
+       "incluindo a mochila",
+       "a propria mochila",
+       "3400",
+       "3400g",
+       "3 400",
+       "3 kg e 400",
+       "3kg e 400",
+       "3 kg 400",
+       "3kg 400",
+       "3 quilos e 400",
+       "3 quilogramas e 400",
+       "tres quilos e 400",
+       "3 mil e 400",
+       "tres mil e quatrocentos",
+       "3 quilos e quatrocentos",
+       "tres quilos e quatrocentos",
+       "3 kg e quatrocentos",
+       "mais 900",
+       "900 mais",
+       "e 900",
+       "com 900",
+       "com os 900",
+       "mais os 900",
+       "e os 900",
+       "900g da mochila",
+       "900 g da mochila",
+       "900 da mochila",
+       "mais novecentos",
+       "e novecentos",
+       "somei 900",
+       "juntei 900",
+       "somei os 900",
+       "juntei os 900",
+       "mais 900g",
+       "e 900g",
+       "e da mochila",
+       "e o da mochila",
+       "e o peso da mochila",
+       "mais o da mochila",
+       "da mochila tambem",
+       "mais 0 9",
+       "3 4 kg",
+       "3kg400g",
+       "3kg400"
+      ],
+      "pista": "Somaste tudo? Não te esqueças de somar também a mochila vazia."
+     },
+     {
+      "nome": "disse a conta que fez (somou os pesos)",
+      "essencial": true,
+      "palavras": [
+       "somei",
+       "somar",
+       "soma",
+       "somando",
+       "somado",
+       "juntei",
+       "juntar",
+       "junta",
+       "juntando",
+       "adicionei",
+       "acrescentei",
+       "mais",
+       "conta de mais",
+       "adicao",
+       "os pesos",
+       "pesos de",
+       "pesos das",
+       "pesos todos",
+       "todos os pesos",
+       "contei",
+       "200",
+       "300",
+       "500",
+       "1500",
+       "estojo",
+       "garrafa",
+       "lancheira",
+       "livros"
+      ],
+      "pista": "Que conta fizeste com os pesos?"
+     },
+     {
+      "nome": "o total: 3 kg e 400 g",
+      "palavras": [
+       "3400",
+       "3400g",
+       "3 400",
+       "3 kg e 400",
+       "3kg e 400",
+       "3 kg 400",
+       "3kg 400",
+       "3 quilos e 400",
+       "3 quilogramas e 400",
+       "tres quilos e 400",
+       "3 mil e 400",
+       "tres mil e quatrocentos",
+       "3 quilos e quatrocentos",
+       "tres quilos e quatrocentos",
+       "3 kg e quatrocentos",
+       "3 4 kg",
+       "3kg400g",
+       "3kg400"
+      ],
+      "pista": "Quanto deu a tua conta?"
+     },
+     {
+      "nome": "disse que pesos somou",
+      "palavras": [
+       "1500",
+       "1500g",
+       "1 500",
+       "1 kg e 500",
+       "1kg e 500",
+       "1 kg 500",
+       "1kg 500",
+       "900",
+       "900g",
+       "200",
+       "300",
+       "estojo",
+       "garrafa",
+       "lancheira",
+       "livros",
+       "cadernos",
+       "mochila vazia",
+       "0 9",
+       "0 2",
+       "0 3"
+      ],
+      "pista": "Que pesos somaste? Diz os números."
+     }
+    ],
+    "exemplos": [
+     "Somei 1500 + 200 + 300 + 500 + 900 e deu 3400 gramas",
+     "Somei 1 kg e 500 g dos livros mais 1 kg do estojo da garrafa e da lancheira mais 900 g da mochila vazia e deu 3 kg e 400 g",
+     "Juntei os pesos todos 1500 200 300 500 e 900 e deu 3 kg e 400 g"
+    ],
+    "ajuda": [
+     "Olha para a lista de pesos que fizeste na folha.",
+     "Que coisas somaste? Lembraste-te da mochila vazia?",
+     "Escreve: \"Somei … e deu …\""
     ]
    }
   ]

@@ -8,7 +8,7 @@ Todo o texto da aplicação é em português de Portugal (pequeno-almoço, autoc
 
 ## Estado atual
 
-O site está publicado no GitHub Pages desde 2026-12-20 e foi confirmado num browser (6 histórias, todas as imagens, sem erros).
+O site está publicado no GitHub Pages desde 2026-12-20. Tem 26 histórias (12 textos e 14 problemas). As 20 histórias acrescentadas a 2026-12-20 foram escritas por agentes e revistas por uma professora de Português, um professor de Matemática, um revisor de ilustrações e dois validadores do corretor, que testaram mais de 400 respostas inventadas às cegas.
 
 - Repositório público: `https://github.com/Eguerraa/lerepensar`, branch `main`.
 - Site: `https://eguerraa.github.io/lerepensar/` (GitHub Pages, branch `main`, pasta `/`). Cada push para `main` publica de novo em cerca de um minuto.
@@ -17,13 +17,15 @@ O site está publicado no GitHub Pages desde 2026-12-20 e foi confirmado num bro
 
 Falta fazer:
 
-1. Limpeza: a pasta antiga `~/Dev/ler-e-pensar` (versão Docker abandonada) tem uma chave SSH em `.deploy/` que já não é precisa. Perguntar ao Emanuel antes de apagar. Se a chave `claude-ler-e-pensar` chegou a ser autorizada na máquina Spaceship, deve ser retirada de lá.
+1. Em curso: menu inicial para escolher a disciplina (Português, Matemática e Estudo do Meio, que é nova). Ainda por desenhar com o Emanuel.
+2. Limpeza: a pasta antiga `~/Dev/ler-e-pensar` (versão Docker abandonada) tem uma chave SSH em `.deploy/` que já não é precisa. Perguntar ao Emanuel antes de apagar. Se a chave `claude-ler-e-pensar` chegou a ser autorizada na máquina Spaceship, deve ser retirada de lá.
 
 ## Ficheiros
 
 - `index.html`: a aplicação inteira, num ficheiro só (HTML, CSS e JavaScript simples, sem build nem dependências). Fontes Baloo 2 e Nunito do Google Fonts.
 - `stories.json`: histórias, perguntas, soluções, passos de ajuda e dados do corretor.
 - `img/*.svg`: ilustrações estilo livro infantil, 640×400, uma por história, mais `capa.svg` para a página inicial.
+- `tests/`: testes. `node tests/corretor.js` corre os casos de `tests/casos.json` contra o corretor das respostas escritas. `node tests/leitores.js` testa a leitura de números e horas. `python3 tests/estrutura.py` valida o `stories.json` e as imagens. `python3 tests/browser.py` (com o servidor local ligado e Playwright instalado) joga todas as histórias no browser com as respostas certas.
 - `README.md`: resumo para quem visitar o repositório.
 - `.nojekyll`: para o GitHub Pages servir os ficheiros tal como estão.
 
@@ -59,8 +61,8 @@ Tipos de pergunta (todas têm `t`, `q` e `ajuda`, uma lista de passos):
 | `t` | Campos próprios | Correção |
 |---|---|---|
 | `mc` | `o` (opções), `a` (índice da certa) | escolha |
-| `num` | `a` (número), `unit` | extrai o número: "24", "24 cromos", "0,75" |
-| `hora` | `a` ("18:45") | aceita "18h45", "18:45", "18 e 45" |
+| `num` | `a` (número), `unit` | lê o número: "24", "24 cromos", "0,75", "3 500". Se a criança escrever a conta ("6 x 7 = 42", "24 = 4 x 6", "6 semanas são 42 dias"), lê o lado do "=" (ou "dá", "deu", "são", "fica") que não tem conta. Com `unit` em euros, aceita "1 euro e 55 cêntimos", "1€55", "1 e 55" e "155 cêntimos". Por extenso ("três") não lê e pede algarismos sem contar tentativa |
+| `hora` | `a` ("18:45") | aceita "18h45", "18:45", "18 e 45", "18 horas e 45", "18 e meia", "meio-dia", e a conta "17h30 + 1h15 = 18h45". Se não perceber a hora, pede o formato sem contar tentativa |
 | `txt` | `model`, `conceitos`, `minimo`, `exemplos` | corretor local, ver abaixo |
 
 Pergunta escrita:
@@ -68,14 +70,14 @@ Pergunta escrita:
 ```json
 {
   "t": "txt",
-  "q": "Explica por palavras tuas o que é o espiráculo.",
-  "model": "É o buraco que os golfinhos têm no alto da cabeça e por onde respiram o ar.",
+  "q": "Quem comeu mais pizza? Explica porquê.",
+  "model": "Foi o pai, porque comeu metade da pizza, que são 4 fatias, e o Pedro só comeu 2 e a irmã 1.",
   "minimo": 2,
   "conceitos": [
-    { "nome": "é um buraco", "palavras": ["buraco", "orificio", "furo", "nariz"], "pista": "O que é que os golfinhos têm no alto da cabeça?" },
-    { "nome": "serve para respirar", "palavras": ["respira", "respirar", "ar"], "pista": "Para que serve esse buraco?" }
+    { "nome": "foi o pai", "essencial": true, "palavras": ["pai"], "pista": "Quem comeu metade da pizza?" },
+    { "nome": "comeu metade ou 4 fatias", "palavras": ["metade", "4", "quatro", "mais fatias", "meia pizza", "meia"], "pista": "Quantas fatias comeu essa pessoa? Compara com os outros." }
   ],
-  "exemplos": ["É um buraco na cabeça por onde o golfinho respira"],
+  "exemplos": ["O pai porque comeu metade que são 4 fatias"],
   "ajuda": ["passo 1", "passo 2"]
 }
 ```
@@ -84,13 +86,17 @@ Pergunta escrita:
 
 A decisão é sempre imediata, certo ou errado. O Emanuel recusou explicitamente as respostas "por corrigir mais tarde".
 
-1. Normaliza o texto: minúsculas, sem acentos, horas para o formato "18h30".
+1. Normaliza o texto: minúsculas, sem acentos, "+" passa a "mais". As palavras são procuradas em duas versões da resposta: uma com as horas juntas ("1 hora e 15", "17h e 30", "17 e 30" passam a "1h15", "17h30") e outra sem essa junção e com as unidades coladas separadas ("1h" passa a "1 hora", "15min" a "15 minutos"), para não perder "1 hora" nem "15 minutos".
 2. Se a resposta for quase igual à pergunta: errado ("Copiaste a pergunta…").
-3. Para cada conceito, procura qualquer uma das `palavras`. Aceita erros de ortografia (distância de Levenshtein 1 em palavras com 5 a 7 letras, 2 em palavras com 8 ou mais), variações no fim da palavra (molhado, molhada, molhados) e expressões de várias palavras.
-4. Certo se encontrar pelo menos `minimo` conceitos, ou se a semelhança com o `model` ou os `exemplos` (Dice de trigramas) for de 0,62 ou mais, ou de 0,45 ou mais com pelo menos um conceito.
-5. Caso contrário, errado, com a `pista` do primeiro conceito em falta.
+3. Para cada conceito, procura qualquer uma das `palavras`. Aceita erros de ortografia (distância de Levenshtein 1 em palavras com 5 a 7 letras, 2 em palavras com 8 ou mais), variações no fim da palavra (molhado, molhada, molhados) e expressões de várias palavras. Palavras com 3 letras ou menos só contam se forem exatamente iguais. Números só contam se forem iguais ou tiverem a unidade colada ("15min", "18h45min", "200m" batem com "15", "18h45", "200"). Este último ponto foi um erro real: uma resposta certa do treino com "15min" deu errado.
+4. Se faltar um conceito com `"essencial": true`: errado, com a pista desse conceito.
+5. Certo e completo se encontrar pelo menos `minimo` conceitos, ou se a semelhança com o `model` ou os `exemplos` (Dice de trigramas) for de 0,62 ou mais.
+6. Parcial se tiver os essenciais e pelo menos um conceito, sem chegar ao `minimo`. Conta como certa, com os pontos todos (decisão do Emanuel), e mostra "Está certo! Uma resposta completa seria assim: " seguido do `model`.
+7. Caso contrário, errado, com a `pista` do primeiro conceito em falta ("Quase!" se encontrou algum conceito, "Ainda não." se não encontrou nenhum).
 
-Casos testados: "o tomas tambem ficou todo molhdo" dá certo. "que eles foram ao parque" dá errado, com a pista "Quem mais precisa de banho, além da Pipoca?".
+Regra para as perguntas escritas: se o corretor espera uma justificação, a pergunta tem de a pedir de forma explícita ("Explica porquê.", "Que conta fizeste e com que números?", "O que é e para que serve?"). Foi o erro corrigido em dezembro de 2026: a pergunta da Pipoca só perguntava o que a avó quis dizer e o corretor exigia que a criança dissesse que o Tomás ficou molhado. Marcar como `essencial` o conceito sem o qual a resposta está errada (quem, o quê). A justificação não é essencial. Se a pergunta tem duas partes igualmente válidas, nenhuma é essencial.
+
+Casos testados: "o tomas tambem ficou todo molhdo" dá certo. "Que o Tomás também precisa de tomar banho" dá parcial. "que eles foram ao parque" dá errado, com a pista "Quem mais precisa de banho, além da Pipoca?". "a irmã porque comeu metade da pizza" dá errado (falta o pai, que é essencial).
 
 ## Histórias atuais
 
@@ -98,18 +104,40 @@ Casos testados: "o tomas tambem ficou todo molhdo" dá certo. "que eles foram ao
 |---|---|---|---|
 | 1 | pipoca | O Tomás e a Pipoca | Texto |
 | 1 | cromos | Os cromos da Maria | Problema |
+| 1 | horta | A horta da avó Rosa | Texto |
+| 1 | macas | As maçãs do lanche | Problema |
+| 1 | convite | O convite da Leonor | Texto |
+| 1 | mealheiro | O mealheiro do Rui | Problema |
+| 1 | novelo | O Bolinhas e o novelo | Texto |
+| 1 | ovos | Os ovos da quinta | Problema |
 | 2 | golfinhos | Os golfinhos | Texto |
-| 2 | pizza | A pizza do jantar | Problema (frações) |
-| 3 | treino | O treino de futebol | Problema (horas) |
-| 3 | visita | A visita de estudo | Problema (vários passos) |
+| 2 | pizza | A pizza do jantar | Problema |
+| 2 | abelhas | As abelhas | Texto |
+| 2 | festa | A festa de anos | Problema |
+| 2 | panquecas | A receita das panquecas | Texto |
+| 2 | calendario | As férias da Páscoa | Problema |
+| 2 | apagao | A noite em que faltou a luz | Texto |
+| 2 | corrida | A corrida da escola | Problema |
+| 2 | carta | Uma carta para o avô | Texto |
+| 2 | sumos | O sabor preferido | Problema |
+| 3 | treino | O treino de futebol | Problema |
+| 3 | visita | A visita de estudo | Problema |
+| 3 | amendoeiras | A lenda das amendoeiras | Texto |
+| 3 | mercado | As compras no mercado | Problema |
+| 3 | tartaruga | A tartaruga que voltou ao mar | Texto |
+| 3 | canteiro | O canteiro da escola | Problema |
+| 3 | cigarra | A cigarra e a formiga | Texto |
+| 3 | mochilas | O peso das mochilas | Problema |
+
+Os níveis ficaram com 8, 10 e 8 histórias. O professor de Matemática trocou de nível `sumos` (para o 2) e `mercado` (para o 3).
 
 ## Como acrescentar uma história
 
 1. Juntar um objeto ao `stories.json` com `id` único, `lv` e `kind`.
 2. Cada pergunta tem de ter solução e `ajuda` com 2 a 4 passos. Nos problemas, a ajuda decompõe o problema como um adulto faria ao lado da criança: "Pega numa folha e escreve…", "Desenha…", "Primeiro soma a hora, depois os minutos…". Nunca dá a resposta final no último passo.
-3. Nas perguntas `txt`, definir `conceitos` com muitos sinónimos (palavras de uma criança de 8 anos), `minimo`, 2 ou 3 `exemplos` e uma `pista` por conceito. Testar o corretor com respostas certas mal escritas e com respostas erradas.
+3. Nas perguntas `txt`, definir `conceitos` com muitos sinónimos (palavras de uma criança de 8 anos), `essencial` onde fizer falta, `minimo`, 2 ou 3 `exemplos` e uma `pista` por conceito. A pergunta pede de forma explícita tudo o que o corretor exige. Testar o corretor com respostas certas mal escritas, parciais e erradas.
 4. Fazer uma ilustração SVG nova em `img/<id>.svg`, 640×400, no mesmo estilo das outras: formas planas, céu com gradiente, personagens com cara simples, cores vivas. Nas linhas abertas (`path` com `q`/`l`) usar sempre `fill="none"`.
-5. Testar localmente com `python3 -m http.server 8000`.
+5. Juntar casos de teste a `tests/casos.json` (certas, mal escritas, parciais e erradas) e correr os quatro testes de `tests/`. Testar localmente com `python3 -m http.server 8000`.
 
 ## Decisões já tomadas
 

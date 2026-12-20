@@ -20,9 +20,9 @@ Cada história tem um `lv` (1 Fácil, 2 Médio, 3 Difícil). Um nível abre quan
 | `t` | Campos | Correção |
 |---|---|---|
 | `mc` | `o` (opções), `a` (índice da certa) | escolha |
-| `num` | `a` (número), `unit` | aceita "24", "24 cromos", "0,75" |
+| `num` | `a` (número), `unit` | aceita "24", "24 cromos", "0,75", e a conta "6 x 7 = 42" |
 | `hora` | `a` ("18:45") | aceita "18h45", "18:45", "18 e 45" |
-| `txt` | `model`, `conceitos`, `minimo`, `exemplos` | ideias-chave com sinónimos e tolerância a erros |
+| `txt` | `model`, `conceitos`, `minimo`, `exemplos` | ideias-chave com sinónimos e tolerância a erros; uma resposta parcial conta como certa |
 
 Todas as perguntas têm `q` (pergunta) e `ajuda` (lista de passos).
 
@@ -39,3 +39,5 @@ python3 -m http.server 8000
 ```
 
 e abrir http://localhost:8000.
+
+Testes: `node tests/corretor.js`, `node tests/leitores.js`, `python3 tests/estrutura.py` e `python3 tests/browser.py`.

@@ -1,0 +1,47 @@
+# Valida o stories.json e as ilustrações. Uso: python3 tests/estrutura.py
+import json, os, re, subprocess, sys
+raiz = os.path.join(os.path.dirname(__file__), "..")
+st = json.load(open(os.path.join(raiz, "stories.json")))
+erros = []
+def e(m): erros.append(m)
+ids = [s["id"] for s in st]
+if len(ids) != len(set(ids)): e("ids repetidos")
+for s in st:
+    i = s["id"]
+    for k in ("id", "lv", "title", "kind", "img", "text", "qs"):
+        if k not in s: e(f"{i}: falta {k}")
+    if s.get("kind") not in ("Texto", "Problema"): e(f"{i}: kind inválido")
+    if s.get("lv") not in (1, 2, 3): e(f"{i}: lv inválido")
+    if not os.path.exists(os.path.join(raiz, "img", s.get("img", "") + ".svg")): e(f"{i}: falta img/{s.get('img')}.svg")
+    tudo = " ".join(s["text"]) + " " + json.dumps(s["qs"], ensure_ascii=False)
+    if "—" in tudo: e(f"{i}: tem travessão")
+    for n, q in enumerate(s["qs"], 1):
+        w = f"{i} q{n}"
+        if not q.get("q"): e(f"{w}: sem pergunta")
+        aj = q.get("ajuda", [])
+        if not 2 <= len(aj) <= 4: e(f"{w}: ajuda com {len(aj)} passos")
+        t = q.get("t")
+        if t == "mc":
+            if not (isinstance(q.get("a"), int) and 0 <= q["a"] < len(q.get("o", []))): e(f"{w}: índice da certa inválido")
+            if len(set(q.get("o", []))) != len(q.get("o", [])): e(f"{w}: opções repetidas")
+        elif t == "num":
+            if not isinstance(q.get("a"), (int, float)): e(f"{w}: resposta num inválida")
+        elif t == "hora":
+            if not re.fullmatch(r"\d{1,2}:\d{2}", str(q.get("a"))): e(f"{w}: hora inválida")
+        elif t == "txt":
+            for k in ("model", "conceitos", "minimo", "exemplos"):
+                if k not in q: e(f"{w}: falta {k}")
+            if q.get("minimo", 0) > len(q.get("conceitos", [])): e(f"{w}: minimo maior do que os conceitos")
+            for c in q.get("conceitos", []):
+                if not c.get("palavras") or not c.get("pista"): e(f"{w}: conceito sem palavras ou pista")
+                if "essencial" in c and not isinstance(c["essencial"], bool): e(f"{w}: essencial não é true/false")
+        else: e(f"{w}: tipo {t} desconhecido")
+    if s["qs"] and s["qs"][-1]["t"] != "txt" and s["id"] not in ("cromos",): e(f"{i}: não acaba numa pergunta escrita")
+for f in sorted(os.listdir(os.path.join(raiz, "img"))):
+    p = os.path.join(raiz, "img", f)
+    if subprocess.run(["xmllint", "--noout", p], capture_output=True).returncode: e(f"{f}: SVG inválido")
+    svg = open(p).read()
+    if 'viewBox="0 0 640 400"' not in svg: e(f"{f}: viewBox diferente de 0 0 640 400")
+    if re.search(r"<script|href=\"http", svg): e(f"{f}: script ou referência externa")
+print("\n".join(erros) or f"OK: {len(st)} histórias e {len(os.listdir(os.path.join(raiz, 'img')))} imagens")
+sys.exit(1 if erros else 0)
