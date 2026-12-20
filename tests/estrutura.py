@@ -8,9 +8,10 @@ ids = [s["id"] for s in st]
 if len(ids) != len(set(ids)): e("ids repetidos")
 for s in st:
     i = s["id"]
-    for k in ("id", "lv", "title", "kind", "img", "text", "qs"):
+    for k in ("id", "lv", "title", "kind", "area", "img", "text", "qs"):
         if k not in s: e(f"{i}: falta {k}")
-    if s.get("kind") not in ("Texto", "Problema"): e(f"{i}: kind inválido")
+    if s.get("kind") not in ("Texto", "Problema", "Estudo do Meio"): e(f"{i}: kind inválido")
+    if s.get("area") not in ("portugues", "matematica", "estudo"): e(f"{i}: area inválida (portugues, matematica ou estudo)")
     if s.get("lv") not in (1, 2, 3): e(f"{i}: lv inválido")
     if not os.path.exists(os.path.join(raiz, "img", s.get("img", "") + ".svg")): e(f"{i}: falta img/{s.get('img')}.svg")
     tudo = " ".join(s["text"]) + " " + json.dumps(s["qs"], ensure_ascii=False)

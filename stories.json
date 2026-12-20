@@ -4,6 +4,7 @@
   "lv": 1,
   "title": "O Tomás e a Pipoca",
   "kind": "Texto",
+  "area": "portugues",
   "img": "pipoca",
   "text": [
    "No sábado de manhã, o Tomás acordou cedo porque ia ao parque com a sua cadela, a Pipoca. Antes de sair, tomou o pequeno-almoço com a avó Lurdes: leite com chocolate e uma torrada.",
@@ -137,6 +138,7 @@
   "lv": 1,
   "title": "Os cromos da Maria",
   "kind": "Problema",
+  "area": "matematica",
   "img": "cromos",
   "text": [
    "A Maria tem 8 anos e anda no 3.º ano. Foi à papelaria com o pai e comprou 4 pacotes de cromos de futebol.",
@@ -212,6 +214,7 @@
   "lv": 1,
   "title": "A horta da avó Rosa",
   "kind": "Texto",
+  "area": "portugues",
   "img": "horta",
   "text": [
    "No sábado, a Inês foi a casa da avó Rosa. As duas plantaram alfaces e morangos na horta, ao lado do poço.",
@@ -347,6 +350,7 @@
   "lv": 1,
   "title": "As maçãs do lanche",
   "kind": "Problema",
+  "area": "matematica",
   "img": "macas",
   "text": [
    "Na escola do Martim, há um cesto com 48 maçãs para o lanche.",
@@ -581,6 +585,7 @@
   "lv": 1,
   "title": "O convite da Leonor",
   "kind": "Texto",
+  "area": "portugues",
   "img": "convite",
   "text": [
    "Olá! Vou fazer 9 anos e quero muito que venhas à minha festa de aniversário!",
@@ -711,6 +716,7 @@
   "lv": 1,
   "title": "O mealheiro do Rui",
   "kind": "Problema",
+  "area": "matematica",
   "img": "mealheiro",
   "text": [
    "O Rui abriu o mealheiro e espalhou o dinheiro em cima da cama.",
@@ -977,6 +983,7 @@
   "lv": 1,
   "title": "O Bolinhas e o novelo",
   "kind": "Texto",
+  "area": "portugues",
   "img": "novelo",
   "text": [
    "A tia Graça estava a fazer uma camisola de lã azul. Pousou o novelo no sofá e foi à cozinha fazer um chá.",
@@ -1146,6 +1153,7 @@
   "lv": 1,
   "title": "Os ovos da quinta",
   "kind": "Problema",
+  "area": "matematica",
   "img": "ovos",
   "text": [
    "A Inês passa as férias na quinta do avô Joaquim. Todas as manhãs, ajuda o avô a apanhar os ovos das galinhas e a arrumá-los em caixas. Cada caixa leva 6 ovos.",
@@ -1341,6 +1349,7 @@
   "lv": 2,
   "title": "Os golfinhos",
   "kind": "Texto",
+  "area": "portugues",
   "img": "golfinhos",
   "text": [
    "Os golfinhos vivem no mar, mas não são peixes. São mamíferos, tal como nós, e por isso precisam de vir à superfície para respirar ar. Respiram por um buraco que têm no alto da cabeça, chamado espiráculo.",
@@ -1463,6 +1472,7 @@
   "lv": 2,
   "title": "A pizza do jantar",
   "kind": "Problema",
+  "area": "matematica",
   "img": "pizza",
   "text": [
    "A mãe cortou uma pizza em 8 fatias iguais.",
@@ -1554,6 +1564,7 @@
   "lv": 2,
   "title": "As abelhas",
   "kind": "Texto",
+  "area": "portugues",
   "img": "abelhas",
   "text": [
    "As abelhas são insetos pequenos, com 6 patas e 4 asas. Vivem em grandes grupos, numa casa chamada colmeia.",
@@ -1691,6 +1702,7 @@
   "lv": 2,
   "title": "A festa de anos",
   "kind": "Problema",
+  "area": "matematica",
   "img": "festa",
   "text": [
    "A Beatriz fez 9 anos e convidou 6 amigos para a festa.",
@@ -1950,6 +1962,7 @@
   "lv": 2,
   "title": "A receita das panquecas",
   "kind": "Texto",
+  "area": "portugues",
   "img": "panquecas",
   "text": [
    "Ingredientes (para 8 panquecas): 2 ovos, 250 mililitros de leite, 200 gramas de farinha, 1 colher de sopa de açúcar e um pouco de manteiga.",
@@ -2080,6 +2093,7 @@
   "lv": 2,
   "title": "As férias da Páscoa",
   "kind": "Problema",
+  "area": "matematica",
   "img": "calendario",
   "text": [
    "A Inês anda no 3.º ano. As férias da Páscoa começam na segunda-feira, dia 30 de março, e duram 2 semanas. O mês de março tem 31 dias.",
@@ -2261,6 +2275,7 @@
   "lv": 2,
   "title": "A noite em que faltou a luz",
   "kind": "Texto",
+  "area": "portugues",
   "img": "apagao",
   "text": [
    "Numa noite de trovoada, o Duarte estava a fazer um puzzle na sala. De repente, ouviu-se um trovão enorme e a luz apagou-se em toda a casa.",
@@ -2432,6 +2447,7 @@
   "lv": 2,
   "title": "A corrida da escola",
   "kind": "Problema",
+  "area": "matematica",
   "img": "corrida",
   "text": [
    "Na escola da Beatriz há uma corrida no recreio. Uma volta à pista tem 200 metros. Quem correr 1 quilómetro ganha uma medalha. 1 quilómetro (1 km) são 1000 metros.",
@@ -2629,6 +2645,7 @@
   "lv": 2,
   "title": "Uma carta para o avô",
   "kind": "Texto",
+  "area": "portugues",
   "img": "carta",
   "text": [
    "Lisboa, 14 de março",
@@ -2773,6 +2790,7 @@
   "lv": 2,
   "title": "O sabor preferido",
   "kind": "Problema",
+  "area": "matematica",
   "img": "sumos",
   "text": [
    "A turma do 3.º C vai fazer uma festa no último dia de aulas. A professora Sónia perguntou a cada aluno qual era o seu sabor de sumo preferido. Todos os alunos votaram e cada um votou só uma vez.",
@@ -2968,6 +2986,7 @@
   "lv": 3,
   "title": "O treino de futebol",
   "kind": "Problema",
+  "area": "matematica",
   "img": "treino",
   "text": [
    "O treino do Rodrigo começa às 17h30 e dura 1 hora e 15 minutos.",
@@ -3105,6 +3124,7 @@
   "lv": 3,
   "title": "A visita de estudo",
   "kind": "Problema",
+  "area": "matematica",
   "img": "autocarro",
   "text": [
    "A turma do 3.º B vai visitar o Oceanário. Vão 30 alunos e 2 professoras. O bilhete de cada aluno custa 6 euros e as professoras não pagam.",
@@ -3245,6 +3265,7 @@
   "lv": 3,
   "title": "A lenda das amendoeiras",
   "kind": "Texto",
+  "area": "portugues",
   "img": "amendoeiras",
   "text": [
    "Há muitos anos, vivia no Algarve um rei que se casou com uma princesa de um país do norte. Na terra dela, no inverno, os campos ficavam todos brancos de neve.",
@@ -3465,6 +3486,7 @@
   "lv": 3,
   "title": "As compras no mercado",
   "kind": "Problema",
+  "area": "matematica",
   "img": "mercado",
   "text": [
    "No sábado de manhã, a Carolina foi ao mercado com o avô Henrique.",
@@ -3720,6 +3742,7 @@
   "lv": 3,
   "title": "A tartaruga que voltou ao mar",
   "kind": "Texto",
+  "area": "portugues",
   "img": "tartaruga",
   "text": [
    "Tartaruga salva por uma menina volta ao mar",
@@ -3906,6 +3929,7 @@
   "lv": 3,
   "title": "O canteiro da escola",
   "kind": "Problema",
+  "area": "matematica",
   "img": "canteiro",
   "text": [
    "Os alunos do 3.º A vão fazer uma horta na escola. O canteiro tem a forma de um retângulo: mede 6 metros de comprimento e 4 metros de largura.",
@@ -4124,6 +4148,7 @@
   "lv": 3,
   "title": "A cigarra e a formiga",
   "kind": "Texto",
+  "area": "portugues",
   "img": "cigarra",
   "text": [
    "Durante todo o verão, a cigarra passava os dias à sombra de uma árvore, a cantar. Ao lado, a formiga trabalhava sem parar: carregava grãos de trigo e migalhas para o formigueiro.",
@@ -4404,6 +4429,7 @@
   "lv": 3,
   "title": "O peso das mochilas",
   "kind": "Problema",
+  "area": "matematica",
   "img": "mochilas",
   "text": [
    "Na escola do Gonçalo, a enfermeira Rita explicou que a mochila de um aluno do 3.º ano não deve pesar mais de 3 quilogramas (3 kg). Lembrou também que 1 kg tem 1000 gramas (1000 g).",

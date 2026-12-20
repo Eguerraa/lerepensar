@@ -17,7 +17,7 @@ O site está publicado no GitHub Pages desde 2026-12-20. Tem 26 histórias (12 t
 
 Falta fazer:
 
-1. Em curso: menu inicial para escolher a disciplina (Português, Matemática e Estudo do Meio, que é nova). Ainda por desenhar com o Emanuel.
+1. Em curso (plano aprovado a 2026-12-20): 15 histórias de Estudo do Meio (corpo humano, animais e plantas, 5 por nível), mais 10 de Português (poema, texto dramático, banda desenhada, notícia, carta, texto descritivo, conto tradicional, vocabulário pelo contexto) e mais 10 de Matemática (temas das Aprendizagens Essenciais de 2026 que ainda faltam; ajuda pelas fases do livro PLIM! Aprendo a Resolver Problemas: o que sabes, o que te perguntam, escolhe uma estratégia, confirma). Mesmo processo de autores, professores revisores, revisor de ilustrações e validadores do corretor.
 2. Limpeza: a pasta antiga `~/Dev/ler-e-pensar` (versão Docker abandonada) tem uma chave SSH em `.deploy/` que já não é precisa. Perguntar ao Emanuel antes de apagar. Se a chave `claude-ler-e-pensar` chegou a ser autorizada na máquina Spaceship, deve ser retirada de lá.
 
 ## Ficheiros
@@ -31,8 +31,9 @@ Falta fazer:
 
 ## Como funciona a aplicação
 
-- Página inicial: nome da criança, histórias agrupadas por nível, estrelas por história, total de estrelas, últimas histórias feitas.
-- Níveis: 1 Fácil, 2 Médio, 3 Difícil (campo `lv`). Um nível abre quando todas as histórias do nível anterior têm pelo menos 2 estrelas. Ao desbloquear aparece: "Passaste o nível Fácil! Agora vamos melhorar um bocadinho: o nível Médio está desbloqueado."
+- Menu inicial: nome da criança, três cartões de disciplina (Português, Matemática, Estudo do Meio) com as estrelas e o nível de cada uma, e as últimas histórias feitas. Uma disciplina sem histórias aparece como "Em breve". As disciplinas estão em `AREAS` no `index.html`.
+- Página da disciplina: histórias agrupadas por nível, estrelas por história, botão "Mudar de disciplina".
+- Níveis: 1 Fácil, 2 Médio, 3 Difícil (campo `lv`), contados dentro de cada disciplina. Um nível abre quando todas as histórias do nível anterior, da mesma disciplina, têm pelo menos 2 estrelas. Ao desbloquear aparece, por exemplo: "Passaste o nível Fácil de Português! Agora vamos melhorar um bocadinho: o nível Médio está desbloqueado."
 - Pontos por pergunta: 2 à primeira tentativa, 1 à segunda, 0 depois. Com ajuda, no máximo 1 ponto. À terceira tentativa errada mostra a resposta certa (nas escritas, "Uma boa resposta seria: …"). As estrelas da história são `round(pontos / máximo × 3)`.
 - "Preciso de ajuda": cada clique mostra mais um passo do campo `ajuda`.
 - "Ouvir a história": `speechSynthesis` do browser, com voz pt-PT se existir.
@@ -48,13 +49,14 @@ Lista de histórias:
   "lv": 1,
   "title": "Os cromos da Maria",
   "kind": "Problema",
+  "area": "matematica",
   "img": "cromos",
   "text": ["parágrafo 1", "parágrafo 2"],
   "qs": [ ...perguntas ]
 }
 ```
 
-`kind` é "Texto" ou "Problema". `img` é o nome do ficheiro em `img/` sem `.svg`.
+`kind` é a etiqueta do cartão: "Texto", "Problema" ou "Estudo do Meio". `area` é a disciplina: "portugues", "matematica" ou "estudo". `img` é o nome do ficheiro em `img/` sem `.svg`.
 
 Tipos de pergunta (todas têm `t`, `q` e `ajuda`, uma lista de passos):
 
@@ -133,7 +135,7 @@ Os níveis ficaram com 8, 10 e 8 histórias. O professor de Matemática trocou d
 
 ## Como acrescentar uma história
 
-1. Juntar um objeto ao `stories.json` com `id` único, `lv` e `kind`.
+1. Juntar um objeto ao `stories.json` com `id` único, `lv`, `kind` e `area`.
 2. Cada pergunta tem de ter solução e `ajuda` com 2 a 4 passos. Nos problemas, a ajuda decompõe o problema como um adulto faria ao lado da criança: "Pega numa folha e escreve…", "Desenha…", "Primeiro soma a hora, depois os minutos…". Nunca dá a resposta final no último passo.
 3. Nas perguntas `txt`, definir `conceitos` com muitos sinónimos (palavras de uma criança de 8 anos), `essencial` onde fizer falta, `minimo`, 2 ou 3 `exemplos` e uma `pista` por conceito. A pergunta pede de forma explícita tudo o que o corretor exige. Testar o corretor com respostas certas mal escritas, parciais e erradas.
 4. Fazer uma ilustração SVG nova em `img/<id>.svg`, 640×400, no mesmo estilo das outras: formas planas, céu com gradiente, personagens com cara simples, cores vivas. Nas linhas abertas (`path` com `q`/`l`) usar sempre `fill="none"`.

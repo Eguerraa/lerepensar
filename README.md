@@ -1,6 +1,6 @@
 # Ler e pensar
 
-Jogo de leitura e problemas de matemática para o 3.º ano. A criança lê uma história ilustrada, responde a perguntas de escolha múltipla, números, horas e respostas escritas, e recebe a correção na hora. Se não souber, o botão "Preciso de ajuda" mostra a resolução passo a passo.
+Jogo de leitura, problemas de matemática e estudo do meio para o 3.º ano. A criança escolhe a disciplina, lê uma história ilustrada, responde a perguntas de escolha múltipla, números, horas e respostas escritas, e recebe a correção na hora. Se não souber, o botão "Preciso de ajuda" mostra a resolução passo a passo.
 
 É um site estático: funciona no GitHub Pages sem servidor.
 
@@ -13,7 +13,7 @@ Jogo de leitura e problemas de matemática para o 3.º ano. A criança lê uma h
 
 ## Níveis
 
-Cada história tem um `lv` (1 Fácil, 2 Médio, 3 Difícil). Um nível abre quando todas as histórias do nível anterior têm pelo menos 2 estrelas.
+Cada história tem uma disciplina (`area`: portugues, matematica ou estudo) e um `lv` (1 Fácil, 2 Médio, 3 Difícil). Dentro de cada disciplina, um nível abre quando todas as histórias do nível anterior têm pelo menos 2 estrelas.
 
 ## Tipos de pergunta em `stories.json`
 
