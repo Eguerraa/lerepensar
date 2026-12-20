@@ -8,15 +8,16 @@ Todo o texto da aplicação é em português de Portugal (pequeno-almoço, autoc
 
 ## Estado atual
 
-O site está completo e testado localmente. É um site estático, sem servidor, para publicar no GitHub Pages.
+O site está publicado no GitHub Pages desde 2026-12-20 e foi confirmado num browser (6 histórias, todas as imagens, sem erros).
+
+- Repositório público: `https://github.com/Eguerraa/lerepensar`, branch `main`.
+- Site: `https://eguerraa.github.io/lerepensar/` (GitHub Pages, branch `main`, pasta `/`). Cada push para `main` publica de novo em cerca de um minuto.
+- Os commits deste repositório usam o email noreply do GitHub (`git config user.email` local), para não expor o email de trabalho.
+- Versão local para a rede de casa: `python3 -m http.server 8000 --bind 0.0.0.0` na pasta do projeto, depois `http://<IP do Mac>:8000/` noutro aparelho.
 
 Falta fazer:
 
-1. Criar o repositório público `lerepensar` na conta GitHub do Emanuel.
-2. `git init -b main`, commit de tudo, push.
-3. Ativar o GitHub Pages: branch `main`, pasta `/` (raiz).
-4. Abrir `https://<utilizador>.github.io/lerepensar/` e confirmar que as histórias e as imagens carregam.
-5. Limpeza: a pasta antiga `~/Dev/ler-e-pensar` (versão Docker abandonada) tem uma chave SSH em `.deploy/` que já não é precisa. Perguntar ao Emanuel antes de apagar. Se a chave `claude-ler-e-pensar` chegou a ser autorizada na máquina Spaceship, deve ser retirada de lá.
+1. Limpeza: a pasta antiga `~/Dev/ler-e-pensar` (versão Docker abandonada) tem uma chave SSH em `.deploy/` que já não é precisa. Perguntar ao Emanuel antes de apagar. Se a chave `claude-ler-e-pensar` chegou a ser autorizada na máquina Spaceship, deve ser retirada de lá.
 
 ## Ficheiros
 
