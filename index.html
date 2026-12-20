@@ -26,7 +26,7 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:800}
 button:not(:disabled):active{transform:translateY(1px)}
 /* anel de foco na cor do texto: vê-se nos dois temas (12:1) */
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [tabindex="-1"]:focus{outline:none}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
@@ -62,6 +62,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @media(hover:hover){.st:not(:disabled):hover{transform:translateY(-3px);border-color:var(--c)}}
 .st .pic{aspect-ratio:16/10;background:#e9f6ff}
 .st .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.st .pic{position:relative}.ameio{position:absolute;left:10px;top:10px;background:var(--c-btn);color:#fff;border-radius:999px;padding:3px 12px;font-weight:800;font-size:15px;box-shadow:0 2px 8px rgba(19,35,58,.25)}
 .st .b{padding:12px 16px 16px}
 .st h3{font-size:22px}
 .tag{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;margin-bottom:6px;background:#ffe9d6;color:#9a4300}
@@ -101,6 +102,22 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .hist small{color:var(--soft)}
 /* a capa fica limitada pela imagem (e não pela caixa), para não tapar o título; no telemóvel sai, os cartões já têm ilustração */
+/* "Como funciona?": com display:flex o Chrome tira o triângulo do <summary>; a seta desenhada mostra que abre e roda quando está aberto */
+.como{margin-top:8px;color:var(--soft)}.como summary{cursor:pointer;font-weight:800;color:var(--c-txt,var(--ink));min-height:44px;display:flex;align-items:center;gap:8px;width:fit-content;list-style:none;border-radius:8px}.como p{margin:4px 0 0;font-size:16px}
+.como summary::-webkit-details-marker{display:none}.como summary::before{content:"";border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;transition:transform .15s}.como[open] summary::before{transform:rotate(90deg)}
+.cont{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:var(--card);border:4px solid var(--c);border-radius:24px;padding:12px;margin:0 0 22px}
+.cont img{width:150px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:16px;flex:0 0 auto;display:block} /* height:auto: o atributo height="400" ganhava ao aspect-ratio e esticava a imagem */
+.cont .b{flex:1}.cont small{display:block;font-weight:800;color:var(--c-txt)}.cont h3{font-size:24px;margin:2px 0 4px}.cont .q2{color:var(--soft);font-weight:700}
+.cont .go{flex:0 0 auto;background:var(--c-btn);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800}
+@media(max-width:560px){.cont{flex-wrap:wrap;gap:10px 12px;padding:10px}.cont img{width:96px}.cont .b{flex:1 1 calc(100% - 112px)}.cont h3{font-size:20px}.cont .go{width:100%;text-align:center}}
+.paislink{text-align:center;margin:18px 0 4px}.paislink button{background:none;color:var(--soft);text-decoration:underline;font-weight:700}
+.pais section{background:var(--card);border-radius:22px;padding:16px 20px;margin-bottom:18px}.pais h3{font-size:24px;margin-bottom:8px}
+.pais table{width:100%;border-collapse:collapse;font-size:16px}.pais th,.pais td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}.pais th{color:var(--soft);font-size:14px}
+.pais .nota{color:var(--soft);font-size:15px}
+.pais td:not(:first-child){white-space:nowrap}
+.pais .dif,.pais .dif ul,.pais .tent{list-style:none;margin:0;padding:0}.pais .dif>li{border-top:1px solid var(--line);padding:12px 0}.pais .dif>li>small,.pais .meta{color:var(--soft);font-size:14px}
+.pais .qq>li{margin:10px 0 0;padding-left:12px;border-left:4px solid var(--line)}.pais .pq{font-weight:700}
+.pais .tent{margin:2px 0}.pais .tent li{margin:2px 0}.pais .e{color:light-dark(#8f1e1e,#ffb0b0);font-weight:800}.pais .c{color:light-dark(#0f5c30,#9fe3b8);font-weight:800}
 @media(max-width:720px){.hero{grid-template-columns:1fr;gap:14px}.hero .art{order:-1}.hero .art img{width:auto;max-width:100%;max-height:min(200px,24vh);margin:0 auto}}
 @media(max-width:560px){.hero .art{display:none}.hero{margin-bottom:16px}.areah{gap:10px 14px}.areah h2{flex-basis:100%}}
 </style>
@@ -126,11 +143,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .qs{display:flex;flex-direction:column;gap:16px}
 .ptsq{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:999px;padding:6px 16px 6px 12px;font-weight:800;margin:0}
 .ptsq .barra{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.ptsq .barra i{display:block;height:100%;background:var(--sun);transition:width .3s}
-.q{background:var(--card);border-radius:22px;padding:16px 18px;border:3px solid transparent}
+.q{background:var(--card);border-radius:22px;padding:16px 18px;border:3px solid transparent;scroll-margin-top:12px} /* ao continuar uma história a meio, a pergunta não fica colada ao topo */
 .q.ok{border-color:var(--ok)}
 /* a resposta certa foi mostrada depois de 3 tentativas: moldura neutra, nem o verde de "certo" nem vermelho, e o valor errado riscado */
 .q.miss{border-color:var(--line)}
 .q.lock{opacity:.55;pointer-events:none}
+.qhead{display:flex;gap:8px;align-items:flex-start}.qhead h3{flex:1}
+.ouvirq{flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--card);border:2px solid var(--line);display:inline-grid;place-items:center;color:var(--c-txt,var(--ink))}
+.ouvirq svg{width:22px;height:22px}.ouvirq.on{background:var(--c-btn);color:#fff;border-color:var(--c-btn)}
+.todas{background:light-dark(#e2f6ea,#1d4a33);color:light-dark(#0f5c30,#bff0d2);border-radius:18px;padding:14px 18px;font-weight:800;font-size:19px;text-align:center}
 .q h3{font-size:21px;margin-bottom:10px;font-family:Nunito,sans-serif;font-weight:800;line-height:1.35;display:flex;gap:10px;align-items:flex-start}
 .q h3 .qn{flex:0 0 32px;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c-btn);color:#fff;font-size:16px;margin-top:-1px}
 .opts{display:grid;gap:10px}
@@ -207,7 +228,9 @@ dialog.ver .row{justify-content:flex-end;margin-top:10px}
 .conf{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s linear forwards;z-index:0}
 @keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
 .foot{color:var(--soft);font-size:14px;text-align:center;padding:18px}
-@media(max-width:560px){.done{padding:28px 16px 22px}.done .bigstars{font-size:52px}.done .up{font-size:17px}}
+@media(max-width:560px){.done{padding:28px 16px 22px}.done .bigstars{font-size:52px}.done .up{font-size:17px}
+  /* telemóvel: os botões do resultado com a mesma largura, uns por baixo dos outros */
+  .done .row button{width:100%}}
 </style>
 <div id="sr" class="sr" role="status" aria-live="polite"></div>
 
@@ -233,8 +256,10 @@ const PRAISE=['Muito bem','Excelente','Boa','Fantástico','Isso mesmo','És um c
 const RETRY=['Quase! Tenta outra vez.','Ainda não. Lê outra vez o texto.','Não é bem isso. Tu consegues!'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
-let S={view:'menu',area:null,sid:null,name:'',ans:{},best:{},mini:false};
+let S={view:'menu',area:null,sid:null,name:'',ans:{},best:{},mini:false,last:null};
 let hist=[],ptVoice=null;
+/* histórias cujo resultado já ficou guardado (ao responder à última pergunta) e nível que abriu em cada uma; o que está a ser lido em voz alta */
+const guardadas=new Set(),subiu={};let lendo=null,fala=null;
 const RKEY='lep-resultados';
 function loadResults(){try{return JSON.parse(localStorage.getItem(RKEY)||'[]')}catch(e){return []}}
 function saveResult(row){const all=loadResults();all.push(row);try{localStorage.setItem(RKEY,JSON.stringify(all.slice(-200)))}catch(e){}return row}
@@ -275,27 +300,51 @@ function gradeText(q,resposta){
   return nao();
 }
 
-function snap(){try{localStorage.setItem('lep-v1',JSON.stringify({name:S.name,best:S.best}))}catch(e){}}
+const isDone=(st,a)=>!!st&&st.qs.every((q,i)=>(a||{})[i]?.done);
+/* guarda o nome, as estrelas, as respostas das histórias que ficaram a meio e a última história aberta */
+function snap(){const meio={};for(const[id,a]of Object.entries(S.ans)){const st=storyById(id);if(st&&a&&Object.keys(a).length&&!isDone(st,a))meio[id]=a}
+  try{localStorage.setItem('lep-v1',JSON.stringify({name:S.name,best:S.best,ans:meio,last:S.last}))}catch(e){}}
+/* abre uma história: se ficou a meio, continua; se já estava acabada (ou fresh), começa de novo */
+function openStory(id,fresh){const st=storyById(id);if(!st)return;S.sid=id;S.area=areaOf(st);const a=S.ans[id];
+  if(fresh||!a||isDone(st,a)){S.ans[id]={};guardadas.delete(id)}S.last={sid:id,t:Date.now()};S.view='story';snap();render();scrollTo(0,0);
+  /* continua a meio: a página desce até à primeira pergunta por responder (o texto fica à vista no painel) e o leitor de ecrã diz qual é */
+  const k=st.qs.findIndex((q,i)=>!(S.ans[id][i]||{}).done),q=k>0&&$('#q-'+k);
+  if(q){q.scrollIntoView({block:'start'});say('Continuas na pergunta '+(k+1)+' de '+st.qs.length+'.')}}
+/* próxima história sugerida na disciplina: a seguir à atual, num nível aberto, primeiro as nunca feitas, depois as com menos de 2 e de 3 estrelas */
+function nextIn(ar,cur){const l=inArea(ar).slice().sort((a,b)=>(a.lv||4)-(b.lv||4)),k=cur?l.findIndex(s=>s.id===cur.id):-1;
+  const rot=l.slice(k+1).concat(l.slice(0,k+1)).filter(s=>(!cur||s.id!==cur.id)&&unlocked(s.lv||4,ar));
+  for(const lim of[1,2,3]){const x=rot.find(s=>(S.best[s.id]||0)<lim);if(x)return x}return null}
+/* história a meio: tem pelo menos uma pergunta acabada e ainda há perguntas por responder */
+const meio=id=>{const st=storyById(id),a=S.ans[id];return !!(st&&a&&Object.values(a).some(x=>x&&x.done)&&!isDone(st,a))};
+const nFeitas=st=>st.qs.filter((q,i)=>(S.ans[st.id]||{})[i]?.done).length;
+/* cartão do menu: a última história aberta, se ficou a meio; senão outra que tenha ficado a meio (não se perde quando a criança abre outra);
+   senão a próxima sugerida na última disciplina */
+function contCard(){const l=S.last&&storyById(S.last.sid),ids=Object.keys(S.ans).filter(meio);
+  const m=l&&meio(l.id)?l:storyById(ids[ids.length-1]);if(m)return{st:m,meio:true,feitas:nFeitas(m)};
+  if(!l)return null;const a=S.ans[l.id];
+  if(!isDone(l,a)&&!(S.best[l.id]>0))return{st:l,meio:false}; /* abriu e saiu sem responder: sugere a mesma */
+  const n=nextIn(areaOf(l),l);return n?{st:n,meio:false}:null}
 function total(){return Object.values(S.best).reduce((a,b)=>a+b,0)}
 function storyById(id){return STORIES.find(s=>s.id===id)}
 function nm(){return S.name?', '+S.name:''}
-function starsFor(st){const a=S.ans[st.id]||{};const max=st.qs.length*2;const pts=Object.values(a).reduce((s,x)=>s+(x.pts||0),0);return {pts,max,stars:Math.round(pts/max*3)}}
+/* conta só as perguntas que a história tem hoje: respostas guardadas de perguntas que saíram do stories.json não contam (davam "12 de 10 pontos" e partiam o resultado) */
+function starsFor(st){const a=S.ans[st.id]||{};const max=st.qs.length*2;const pts=st.qs.reduce((s,q,i)=>s+(a[i]?.pts||0),0);return {pts,max,stars:Math.min(3,Math.round(pts/max*3))}}
 const reduz=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 let lastView=null,popping=false;
 function render(){
   $('#tot').textContent=total();
   /* a voz pára quando se sai da história */
-  if(S.view!=='story'&&'speechSynthesis' in window&&speechSynthesis.speaking)speechSynthesis.cancel();
-  if(S.view==='story')renderStory();else if(S.view==='done')renderDone();else if(S.view==='area'&&S.area)renderArea();else{S.view='menu';renderMenu()}
+  if(S.view!=='story'&&'speechSynthesis' in window){if(speechSynthesis.speaking)speechSynthesis.cancel();lendo=fala=null}
+  if(S.view==='story')renderStory();else if(S.view==='done')renderDone();else if(S.view==='area'&&S.area)renderArea();else if(S.view==='pais')renderPais();else{S.view='menu';renderMenu()}
   const st=storyById(S.sid),de=document.documentElement;
   de.dataset.view=S.view;if(S.view!=='story')de.style.scrollPaddingTop='';
   /* a cor da disciplina acompanha a criança: o menu fica com o laranja da marca */
-  document.body.dataset.cor=S.view==='menu'?'':S.view==='area'?S.area:areaOf(st||{});
+  document.body.dataset.cor=S.view==='menu'||S.view==='pais'?'':S.view==='area'?S.area:areaOf(st||{});
   /* título do separador, foco no título do ecrã novo (leitor de ecrã) e histórico do browser:
      o botão voltar do browser e o gesto de voltar do tablet mudam de ecrã em vez de fechar a aplicação */
   const key=S.view+'|'+(S.area||'')+'|'+(S.view==='story'||S.view==='done'?S.sid:'');
-  document.title=(S.view==='story'&&st?st.title:S.view==='done'?'Resultado':S.view==='area'?areaById(S.area).name:'Início')+' · Ler e pensar';
+  document.title=(S.view==='story'&&st?st.title:S.view==='done'?'Resultado':S.view==='area'?areaById(S.area).name:S.view==='pais'?'Para os pais':'Início')+' · Ler e pensar';
   if(key!==lastView){if(lastView!==null){const h=$('#titulo');if(h)h.focus({preventScroll:true})}
     if(!popping){const h={v:S.view,a:S.area,s:S.sid};if(lastView===null||S.view==='done')history.replaceState(h,'');else history.pushState(h,'')}
     lastView=key}
@@ -307,10 +356,14 @@ addEventListener('popstate',e=>{const h=e.state;if(!h||!h.v)return;S.view=h.v;S.
 
 function nameForm(){return `<form class="namebox" id="nf"><label for="nome" class="sr">O teu nome</label><input id="nome" placeholder="Escreve o teu nome" value="${esc(S.name)}" autocomplete="off"><button class="big" type="submit">Guardar</button></form>`}
 function renderMenu(){
-  $('#app').innerHTML=`<section class="hero"><div><h2 id="titulo" tabindex="-1">O que queres treinar hoje${esc(nm())}?</h2><p>Escolhe uma disciplina. Cada resposta certa à primeira vale 2 pontos, à segunda vale 1. Se precisares de ajuda, há pistas passo a passo. No fim de cada história ganhas até 3 estrelas e, com 2 estrelas em todas as histórias de um nível, sobes de nível.</p>${nameForm()}</div><div class="art"><img src="img/capa.svg" alt="" width="640" height="400"></div></section>
+  $('#app').innerHTML=`<section class="hero"><div><h2 id="titulo" tabindex="-1">O que queres treinar hoje${esc(nm())}?</h2><p>Escolhe uma disciplina e ganha estrelas em cada história.</p><details class="como"><summary>Como funciona?</summary><p>Cada resposta certa à primeira vale 2 pontos, à segunda vale 1. Se precisares de ajuda, há pistas passo a passo. No fim de cada história ganhas até 3 estrelas e, com 2 estrelas em todas as histórias de um nível, sobes de nível.</p></details>${nameForm()}</div><div class="art"><img src="img/capa.svg" alt="" width="640" height="400"></div></section>
+  ${(c=>c?`<button class="cont" id="cont" data-cor="${areaOf(c.st)}"><img src="img/${esc(c.st.img||'capa')}.svg" alt="" width="640" height="400"><span class="b"><small>${c.meio?'Continua de onde ficaste':'Próxima história de '+esc(areaById(areaOf(c.st)).name)}</small><h3>${esc(c.st.title)}</h3><span class="q2">${c.meio?c.feitas+' de '+c.st.qs.length+' perguntas feitas':esc(c.st.kind)+' · Nível '+(c.st.lv||1)}</span></span><span class="go" aria-hidden="true">${c.meio?'Continuar':'Começar'}</span></button>`:'')(contCard())}
   <div class="areas">${AREAS.map(ar=>{const l=inArea(ar.id),max=l.length*3,got=l.reduce((t,st)=>t+(S.best[st.id]||0),0);const lvs=[...new Set(l.map(st=>st.lv||4))].sort();const top=lvs.filter(n=>unlocked(n,ar.id)).pop();
     return `<button class="area" data-area="${ar.id}" data-cor="${ar.id}" ${l.length?'':'disabled'}><div class="pic"><img src="img/${esc(ar.img)}.svg" alt="" width="640" height="400">${l.length?'':'<span class="soon" aria-hidden="true">Em breve</span>'}</div><div class="b"><h3>${esc(ar.name)}</h3><p>${esc(ar.txt)}</p>${l.length?`<div class="prog"><span>${l.length} histórias · Nível ${top} · ${esc(lvName(top))}</span><span><span class="star" aria-hidden="true">★</span> ${got} de ${max} estrelas</span></div><div class="barra"><i style="width:${max?Math.round(got/max*100):0}%"></i></div>`:'<div class="prog"><span>Em breve</span></div>'}</div></button>`}).join('')}</div>
-  <section class="hist" id="hist"><h3>Últimas histórias feitas</h3><ul id="hl"></ul></section>`;
+  <section class="hist" id="hist"><h3>Últimas histórias feitas</h3><ul id="hl"></ul></section>
+  <p class="paislink"><button id="pais" type="button">Para os pais</button></p>`;
+  if($('#cont')){const c=contCard();$('#cont').onclick=()=>openStory(c.st.id)}
+  $('#pais').onclick=()=>{S.view='pais';render();scrollTo(0,0)};
   $('#nf').onsubmit=e=>{e.preventDefault();S.name=$('#nome').value.trim().slice(0,30);snap();loadHist();const g=$('#nf button');if(g)g.focus();say(S.name?'Olá, '+S.name+'! O teu nome ficou guardado.':'Nome apagado.')};
   document.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{S.area=b.dataset.area;S.view='area';snap();render();scrollTo(0,0)});
   drawHist();
@@ -319,9 +372,40 @@ function renderArea(){
   const ar=areaById(S.area),l=inArea(ar.id);
   $('#app').innerHTML=`<div class="areah"><button class="ghost" id="menu">Mudar de disciplina</button><h2 id="titulo" tabindex="-1">${esc(ar.name)}</h2><p>${esc(ar.txt)}</p></div>
   ${[...new Set(l.map(s=>s.lv||4))].sort().map(n=>{const ok=unlocked(n,ar.id);const L=LEVELS.find(x=>x.n===n);const prev=l.filter(s=>s.lv===n-1),feitas=prev.filter(s=>(S.best[s.id]||0)>=2).length;
-    return `<section class="lv ${ok?'':'locked'}"><div class="lvh"><h2>${ok?'':'<span class="cad" aria-hidden="true"></span>'}Nível ${n} · ${esc(lvName(n))}</h2><p>${ok?esc(L?L.txt:'Histórias extra.'):'Ainda está fechado. Para abrir, ganha 2 estrelas em cada história do nível '+esc(lvName(n-1))+'. <b>Já tens '+feitas+' de '+prev.length+'</b>'}</p></div><div class="grid">${l.filter(s=>(s.lv||4)===n).map(st=>{const b=S.best[st.id]||0;return `<button class="st" data-go="${esc(st.id)}" ${ok?'':'disabled'}><div class="pic"><img src="img/${esc(st.img||'capa')}.svg" alt="" width="640" height="400" loading="lazy"></div><div class="b"><span class="tag ${tagClass(st)}">${esc(st.kind)}</span><h3>${esc(st.title)}</h3><div class="stars" aria-hidden="true"><i>${'★'.repeat(b)}</i>${'★'.repeat(3-b)}</div><span class="sr">${b} de 3 estrelas${ok?'':', ainda fechada'}</span></div></button>`}).join('')}</div></section>`}).join('')}`;
+    return `<section class="lv ${ok?'':'locked'}"><div class="lvh"><h2>${ok?'':'<span class="cad" aria-hidden="true"></span>'}Nível ${n} · ${esc(lvName(n))}</h2><p>${ok?esc(L?L.txt:'Histórias extra.'):'Ainda está fechado. Para abrir, ganha 2 estrelas em cada história do nível '+esc(lvName(n-1))+'. <b>Já tens '+feitas+' de '+prev.length+'</b>'}</p></div><div class="grid">${l.filter(s=>(s.lv||4)===n).map(st=>{const b=S.best[st.id]||0;return `<button class="st" data-go="${esc(st.id)}" ${ok?'':'disabled'}><div class="pic"><img src="img/${esc(st.img||'capa')}.svg" alt="" width="640" height="400" loading="lazy">${ok&&meio(st.id)?`<span class="ameio">A meio: ${nFeitas(st)} de ${st.qs.length}</span>`:''}</div><div class="b"><span class="tag ${tagClass(st)}">${esc(st.kind)}</span><h3>${esc(st.title)}</h3><div class="stars" aria-hidden="true"><i>${'★'.repeat(b)}</i>${'★'.repeat(3-b)}</div><span class="sr">${b} de 3 estrelas${ok?'':', ainda fechada'}</span></div></button>`}).join('')}</div></section>`}).join('')}`;
   $('#menu').onclick=()=>{S.view='menu';snap();render();scrollTo(0,0)};
-  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.sid=b.dataset.go;S.ans[S.sid]={};S.view='story';snap();render();scrollTo(0,0)});
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openStory(b.dataset.go));
+}
+
+/* página para os pais: os resultados que já ficam guardados neste browser (lep-resultados) */
+function renderPais(){
+  const res=loadResults().slice().reverse(),nomes=[...new Set(res.map(r=>r.nome).filter(Boolean))];
+  const qOf=(r,i)=>{const st=storyById(r.historia);return st&&st.qs[i]};
+  const resumo=AREAS.map(ar=>{const l=inArea(ar.id);if(!l.length)return '';const feitas=l.filter(s=>(S.best[s.id]||0)>0).length,got=l.reduce((t,s)=>t+(S.best[s.id]||0),0);
+    const top=[...new Set(l.map(s=>s.lv||4))].sort().filter(n=>unlocked(n,ar.id)).pop();
+    return `<tr><td><b>${esc(ar.name)}</b></td><td>${feitas} de ${l.length}</td><td>${got} de ${l.length*3}</td><td>${top} · ${esc(lvName(top))}</td></tr>`}).join('');
+  /* última vez que fez cada história: perguntas com erros ou com ajuda */
+  const ult=new Map();res.forEach(r=>{if(r.historia&&!ult.has(r.historia))ult.set(r.historia,r)});
+  const dif=[...ult.values()].map(r=>({r,m:(r.respostas||[]).map((x,i)=>({x,i})).filter(o=>o.x.pontos<2||o.x.ajuda)})).filter(o=>o.m.length)
+    .sort((a,b)=>(a.r.estrelas||0)-(b.r.estrelas||0)||b.m.length-a.m.length).slice(0,10);
+  const txt=[];res.forEach(r=>(r.respostas||[]).forEach((x,i)=>{const q=qOf(r,i);if(q&&q.t==='txt'&&x.resposta)txt.push({r,x})}));
+  const data=t=>t?new Date(t).toLocaleDateString('pt-PT'):'';
+  const est=n=>`<span aria-hidden="true">${'★'.repeat(n)}${'☆'.repeat(3-n)}</span><span class="sr">${n} de 3 estrelas</span>`;
+  const quem=r=>nomes.length>1&&r.nome?' · '+esc(r.nome):'';
+  /* as respostas dadas, por ordem, com "errada" ou "certa" (antes aparecia a opção certa como resposta, mesmo quando a criança tinha errado);
+     os resultados antigos só têm a última resposta */
+  const tent=x=>{const t=x.tentadas&&x.tentadas.length?x.tentadas:null;
+    if(!t)return `<ul class="tent"><li>Última resposta: <q>${esc(x.resposta||'(sem resposta)')}</q> · ${x.tentativas} ${x.tentativas===1?'tentativa':'tentativas'}</li></ul>`;
+    return `<ul class="tent">${t.map((v,k)=>{const ok=x.certa&&k===t.length-1;return `<li>${k+1}.ª resposta: <q>${esc(v||'(sem resposta)')}</q> <span class="${ok?'c':'e'}">${ok?'certa':'errada'}</span></li>`}).join('')}</ul>`};
+  const falhou=x=>x.certa===false||(x.certa===undefined&&!x.pontos);
+  const meta=x=>`<span class="meta">${x.pontos} de 2 pontos${x.ajuda?' · pediu ajuda ('+x.ajuda+(x.ajuda===1?' passo':' passos')+')':''}${falhou(x)&&x.esperado?' · resposta certa: '+esc(x.esperado):''}</span>`;
+  $('#app').innerHTML=`<div class="areah"><button class="ghost" id="menu">Voltar ao início</button><h2 id="titulo" tabindex="-1">Para os pais</h2><p class="nota">Estes resultados ficam só neste browser. Noutro computador ou tablet, os resultados são outros.${nomes.length>1?' Há resultados com os nomes: '+nomes.map(esc).join(', ')+'.':''}</p></div>
+  <div class="pais">
+  <section><h3>Resumo</h3><table><thead><tr><th>Disciplina</th><th>Histórias feitas</th><th>Estrelas</th><th>Nível aberto</th></tr></thead><tbody>${resumo}</tbody></table><p class="nota">${res.length} ${res.length===1?'história feita':'histórias feitas'} no total${res.length?', a última em '+data(res[0].quando):''}.</p></section>
+  <section><h3>Onde precisou de ajuda</h3>${dif.length?`<ul class="dif">${dif.map(({r,m})=>`<li><b>${esc(r.titulo||r.historia)}</b> <small>${est(r.estrelas||0)} · ${r.pontos} de ${r.max} pontos · ${data(r.quando)}${quem(r)}</small><ul class="qq">${m.map(({x})=>`<li><span class="pq">${esc(x.pergunta)}</span>${tent(x)}${meta(x)}</li>`).join('')}</ul></li>`).join('')}</ul>`:'<p class="nota">Ainda não há perguntas com erros ou ajuda.</p>'}</section>
+  <section><h3>Respostas escritas</h3>${txt.length?`<ul class="dif">${txt.slice(0,20).map(({r,x})=>`<li><small>${esc(r.titulo||r.historia)} · ${data(r.quando)}${quem(r)}</small><br><span class="pq">${esc(x.pergunta)}</span>${tent(x)}${meta(x)}</li>`).join('')}</ul>`:'<p class="nota">Ainda não há respostas escritas.</p>'}</section>
+  </div>`;
+  $('#menu').onclick=()=>{S.view='menu';render();scrollTo(0,0)};
 }
 
 function drawHist(){
@@ -355,7 +439,8 @@ function qHTML(q,i,st){
   else body=`<form data-f="${i}"><textarea id="in-${st.id}-${i}" aria-labelledby="qt-${i}" placeholder="Escreve aqui a tua resposta com uma frase completa." ${done?'disabled':''}>${esc(a.val||'')}</textarea><div class="row" style="margin-top:8px"><button class="big" ${done?'disabled':''}>Verificar</button></div></form>`;
   const ptsTxt=done?`<span class="pts" aria-hidden="true">${'★'.repeat(a.pts)}</span>`:'';
   /* acabada: verde se a última resposta foi a certa, moldura neutra se a resposta certa teve de ser mostrada */
-  return `<article class="q ${done?(a.msgc==='ok'?'ok':'miss'):''}" id="q-${i}">${ptsTxt}<h3 id="qt-${i}"><span class="qn" aria-hidden="true">${i+1}</span><span class="sr">Pergunta ${i+1}. </span>${esc(q.q)}${done?`<span class="sr"> (${a.pts} ${a.pts===1?'ponto':'pontos'})</span>`:''}</h3>${body}<div class="msg ${a.msgc||''} ${a.msg?'show':''}" id="m-${i}">${esc(a.msg||'')}</div>${helpHTML(q,i,a,done)}</article>`;
+  const ouvir='speechSynthesis' in window?`<button class="ouvirq${lendo===i?' on':''}" type="button" data-say="${i}" aria-label="Ouvir a pergunta ${i+1}" aria-pressed="${lendo===i}">${ALTIF}</button>`:'';
+  return `<article class="q ${done?(a.msgc==='ok'?'ok':'miss'):''}" id="q-${i}">${ptsTxt}<div class="qhead"><h3 id="qt-${i}"><span class="qn" aria-hidden="true">${i+1}</span><span class="sr">Pergunta ${i+1}. </span>${esc(q.q)}${done?`<span class="sr"> (${a.pts} ${a.pts===1?'ponto':'pontos'})</span>`:''}</h3>${ouvir}</div>${body}<div class="msg ${a.msgc||''} ${a.msg?'show':''}" id="m-${i}">${esc(a.msg||'')}</div>${helpHTML(q,i,a,done)}</article>`;
 }
 
 function renderStory(){
@@ -365,13 +450,14 @@ function renderStory(){
   const img=`img/${esc(st.img||'capa')}.svg`;
   $('#app').innerHTML=`<div class="bar"><button class="ghost" id="back">Voltar às histórias</button></div>
   <div class="story"><div class="lado"><div class="pic"><img src="${img}" alt="" width="640" height="400"></div><section class="reader ${S.mini?'min':''}" aria-labelledby="titulo"><div class="txt"><span class="tag ${tagClass(st)}">${esc(st.kind)}</span><div class="cab"><h2 id="titulo" tabindex="-1">${esc(st.title)}</h2><div class="bar"><button class="ghost" id="ouvir" hidden>${OUVIR}</button><button class="ghost" id="verimg" aria-haspopup="dialog" aria-label="Ver a imagem"><span class="lg">Ver a imagem</span><span class="sm">Imagem</span></button><button class="ghost" id="mini" aria-expanded="${S.mini?'false':'true'}">${S.mini?'Mostrar o texto':'Esconder o texto'}</button></div></div>${st.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div><button class="more" id="more" type="button" hidden tabindex="-1" aria-hidden="true">Continua ↓</button></section></div>
-  <section class="qs"><p class="ptsq"><span><span class="star" aria-hidden="true">★</span> ${pts} de ${max} pontos</span><span class="barra" aria-hidden="true"><i style="width:${max?Math.round(pts/max*100):0}%"></i></span></p>${st.qs.map((q,i)=>qHTML(q,i,st)).join('')}${allDone?`<button class="big" id="fin">Ver o resultado</button>`:''}<p class="foot">Se não souberes, carrega em "Preciso de ajuda" e vai passo a passo.</p></section></div>
+  <section class="qs"><p class="ptsq"><span><span class="star" aria-hidden="true">★</span> ${pts} de ${max} pontos</span><span class="barra" aria-hidden="true"><i style="width:${max?Math.round(pts/max*100):0}%"></i></span></p>${st.qs.map((q,i)=>qHTML(q,i,st)).join('')}${allDone?`<div class="todas" id="todas">Respondeste a todas as perguntas! Vê quantas estrelas ganhaste.</div><button class="big" id="fin">Ver o resultado</button>`:'<p class="foot">Se não souberes, carrega em "Preciso de ajuda" e vai passo a passo.</p>'}</section></div>
   <dialog class="ver" id="ver" aria-label="Imagem da história"><img src="${img}" alt="Imagem da história ${esc(st.title)}" width="640" height="400"><form method="dialog" class="row"><button class="big">Fechar</button></form></dialog>`;
   $('#back').onclick=()=>{S.area=areaOf(st);S.view='area';snap();render()};
   if($('#fin'))$('#fin').onclick=finish;
   $('#mini').onclick=()=>{S.mini=!S.mini;renderKeep(-1)};
   $('#verimg').onclick=()=>$('#ver').showModal();$('#ver').onclick=e=>{if(e.target.id==='ver')$('#ver').close()};
   setupTTS(st);moreCue();
+  document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>ouvirPergunta(st,+b.dataset.say));
   document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>checkMC(st,+b.dataset.q,+b.dataset.o));
   document.querySelectorAll('[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=+f.dataset.f;const v=$(`#in-${st.id}-${i}`).value;st.qs[i].t==='txt'?checkTxt(st,i,v):checkVal(st,i,v)});
   document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;const a=rec(st,i);a.help=(a.help||0)+1;snap();renderKeep(i,'help')});
@@ -379,8 +465,10 @@ function renderStory(){
 
 function rec(st,i){S.ans[st.id]=S.ans[st.id]||{};return S.ans[st.id][i]=S.ans[st.id][i]||{tries:0,wrong:[]}}
 /* certa à terceira tentativa (0 pontos): sem parabéns */
-function right(st,i,extra,parcial){const a=rec(st,i);a.tries++;a.done=true;a.pts=a.tries===1?2:a.tries===2?1:0;if(a.help&&a.pts>1)a.pts=1;a.msg=a.pts?(extra||pick(PRAISE)+nm()+'!'):(parcial?extra:'É essa a resposta certa.')+' Para a próxima já sabes!';a.msgc='ok';snap();renderKeep(i)}
-function wrong(st,i,m){const a=rec(st,i);a.tries++;if(a.tries>=3){a.done=true;a.pts=0;a.msg=(st.qs[i].t==='txt'?'Uma boa resposta seria: ':'A resposta certa é: ')+answerText(st.qs[i])+(st.qs[i].t==='txt'?'':'.')+' Para a próxima já sabes!';a.msgc='no'}else{a.msg=m||pick(RETRY);a.msgc='no'}snap();renderKeep(i)}
+/* cada resposta dada fica guardada por ordem (na escolha múltipla, a opção escolhida), para a página dos pais */
+function tenta(st,i,a,certa){const q=st.qs[i];(a.tent=a.tent||[]).push(q.t==='mc'?q.o[certa?q.a:a.wrong[a.wrong.length-1]]:String(a.val??''))}
+function right(st,i,extra,parcial){const a=rec(st,i);tenta(st,i,a,true);a.tries++;a.done=true;a.pts=a.tries===1?2:a.tries===2?1:0;if(a.help&&a.pts>1)a.pts=1;a.msg=a.pts?(extra||pick(PRAISE)+nm()+'!'):(parcial?extra:'É essa a resposta certa.')+' Para a próxima já sabes!';a.msgc='ok';fecha(st);snap();renderKeep(i)}
+function wrong(st,i,m){const a=rec(st,i);tenta(st,i,a,false);a.tries++;if(a.tries>=3){a.done=true;a.pts=0;a.msg=(st.qs[i].t==='txt'?'Uma boa resposta seria: ':'A resposta certa é: ')+answerText(st.qs[i])+(st.qs[i].t==='txt'?'':'.')+' Para a próxima já sabes!';a.msgc='no'}else{a.msg=m||pick(RETRY);a.msgc='no'}fecha(st);snap();renderKeep(i)}
 function answerText(q){return q.t==='txt'?q.model:q.t==='mc'?q.o[q.a]:q.t==='hora'?q.a.replace(':','h'):(/euro/.test(q.unit||'')&&!Number.isInteger(q.a)?q.a.toFixed(2):String(q.a)).replace('.',',')+' '+(q.unit||'')}
 function renderKeep(i,how){const y=scrollY,tx=$('.reader .txt'),t=tx?tx.scrollTop:0,ae=document.activeElement,fid=ae&&ae!==document.body?ae.id:'';
   renderStory();scrollTo(0,y);const nt=$('.reader .txt');if(nt)nt.scrollTop=t;moreCue(); /* mantém o sítio do texto que a criança estava a ler */
@@ -394,6 +482,8 @@ function renderKeep(i,how){const y=scrollY,tx=$('.reader .txt'),t=tx?tx.scrollTo
   if(f){if(!f.matches('button,input,textarea'))f.tabIndex=-1;f.focus({preventScroll:true});
     if(f.tagName==='INPUT')f.select();else if(f.tagName==='TEXTAREA'){const n=f.value.length;f.setSelectionRange(n,n)}}
   showBelow(i,how);
+  /* acabou a última pergunta: o aviso e o botão do resultado ficam à vista */
+  if(a.done&&isDone(storyById(S.sid),S.ans[S.sid])){const f=$('#fin');if(f){f.scrollIntoView({block:'nearest',behavior:reduz()?'auto':'smooth'});say('Respondeste a todas as perguntas! '+(a.msg||''));return}}
   if(how==='help'){const li=q.querySelectorAll('.steps li');if(li.length)say(li[li.length-1].textContent)}else if(!a.done&&a.msg)say(a.msg)}
 /* se a mensagem ou os passos de ajuda ficaram abaixo do fundo do ecrã (ou atrás do teclado), sobe a página só o necessário,
    sem esconder o campo de resposta debaixo do painel do texto */
@@ -448,37 +538,53 @@ function checkTxt(st,i,v){
 }
 
 const OUVIR='Ouvir<span class="lg"> a história</span>';
+const ALTIF='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function voz(){const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang==='pt-PT')||vs.find(v=>/^pt/i.test(v.lang))||null}
+/* o que está a ser lido fica em "lendo" ('h' para a história, o número da pergunta, ou null) e "fala" é a frase atual:
+   os botões são redesenhados a cada resposta e o estado deles vem daqui (antes, ler uma pergunta e responder punha "Parar" no botão da história) */
+function falar(texto,o){const ss=speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(texto);u.lang='pt-PT';u.rate=0.9;u.voice=voz();
+  u.onend=u.onerror=()=>{if(fala!==u)return;fala=lendo=null;botoesVoz()};fala=u;lendo=o;botoesVoz();ss.speak(u)}
+function calar(){fala=lendo=null;speechSynthesis.cancel();botoesVoz()}
+function botoesVoz(){const h=$('#ouvir');if(h)h.innerHTML=lendo==='h'?'Parar':OUVIR;
+  document.querySelectorAll('[data-say]').forEach(x=>{const on=lendo===+x.dataset.say;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
+/* lê a pergunta em voz alta (e as opções, nas de escolha); carregar outra vez pára */
+function ouvirPergunta(st,i){const q=st.qs[i];if(lendo===i)return calar();
+  falar(q.q+(q.t==='mc'?' '+q.o.map((o,k)=>'Opção '+(k+1)+': '+o+'.').join(' '):''),i)}
 function setupTTS(st){
-  const b=$('#ouvir');if(!b||!('speechSynthesis' in window))return;b.hidden=false;if(speechSynthesis.speaking)b.textContent='Parar';
-  b.onclick=()=>{const ss=speechSynthesis;if(ss.speaking){ss.cancel();b.innerHTML=OUVIR;return}
-    const u=new SpeechSynthesisUtterance(st.title+'. '+st.text.join(' '));u.lang='pt-PT';u.rate=0.9;
-    const vs=ss.getVoices();u.voice=vs.find(v=>v.lang==='pt-PT')||vs.find(v=>/^pt/i.test(v.lang))||null;
-    /* o botão é redesenhado a cada resposta: procura-se o atual */
-    u.onend=u.onerror=()=>{const x=$('#ouvir');if(x)x.innerHTML=OUVIR};b.textContent='Parar';ss.speak(u)};
+  const b=$('#ouvir');if(!b||!('speechSynthesis' in window))return;b.hidden=false;botoesVoz();
+  b.onclick=()=>lendo==='h'?calar():falar(st.title+'. '+st.text.join(' '),'h');
 }
 
-async function finish(){
-  const st=storyById(S.sid);const {pts,max,stars}=starsFor(st);
-  const ar=areaOf(st),nxt=(st.lv||4)+1,was=unlocked(nxt,ar);S.area=ar;
+/* o resultado fica guardado logo que a última pergunta fica respondida, antes de "Ver o resultado":
+   se a criança voltar atrás, recarregar ou fechar a página nesse momento, as estrelas não se perdem */
+function fecha(st){const a=S.ans[st.id];if(guardadas.has(st.id)||!isDone(st,a))return;guardadas.add(st.id);
+  const {pts,max,stars}=starsFor(st),ar=areaOf(st),nxt=(st.lv||4)+1,was=unlocked(nxt,ar);
   S.best[st.id]=Math.max(S.best[st.id]||0,stars);
-  S.levelUp=(!was&&unlocked(nxt,ar)&&inArea(ar).some(s=>s.lv===nxt))?nxt:0;
+  subiu[st.id]=(!was&&unlocked(nxt,ar)&&inArea(ar).some(s=>s.lv===nxt))?nxt:0;
+  /* tentadas: todas as respostas dadas, por ordem; certa: se acabou com a resposta certa (ou se a certa teve de ser mostrada) */
+  const row={historia:st.id,titulo:st.title,disciplina:ar,nivel:st.lv||0,nome:S.name||'',pontos:pts,max,respostas:st.qs.map((q,i)=>{const x=a[i]||{},t=x.tent||[];
+    return {pergunta:q.q,resposta:t.length?t[t.length-1]:String(x.val??(q.t==='mc'&&x.done?q.o[q.a]:'')),tentadas:t,certa:x.msgc==='ok',tentativas:x.tries||0,pontos:x.pts||0,ajuda:x.help||0,esperado:q.t==='txt'?q.model:answerText(q)}})};
+  row.quando=Date.now();row.estrelas=stars;hist.unshift(saveResult(row))}
+function finish(){
+  const st=storyById(S.sid);fecha(st);S.area=areaOf(st);S.levelUp=subiu[st.id]||0;delete subiu[st.id];
   S.view='done';snap();render();scrollTo(0,0); /* o resultado abre sempre no topo */
-  const row={historia:st.id,titulo:st.title,disciplina:ar,nivel:st.lv||0,nome:S.name||'',pontos:pts,max,respostas:st.qs.map((q,i)=>{const a=(S.ans[st.id]||{})[i]||{};return {pergunta:q.q,resposta:String(a.val??(q.t==='mc'&&a.done?q.o[q.a]:'')),tentativas:a.tries||0,pontos:a.pts||0,ajuda:a.help||0,esperado:q.t==='txt'?q.model:answerText(q)}})};
-  row.quando=Date.now();row.estrelas=stars;hist.unshift(saveResult(row));
 }
 
 function renderDone(){
   const st=storyById(S.sid);const {pts,max,stars}=starsFor(st);
+  /* com nível novo, a próxima é a primeira do nível que abriu */
+  const nx=S.levelUp?inArea(areaOf(st)).find(s=>s.lv===S.levelUp)||nextIn(areaOf(st),st):nextIn(areaOf(st),st);
   const title=stars===3?'Parabéns'+nm()+'!':stars===2?'Muito bem'+nm()+'!':stars===1?'Boa tentativa'+nm()+'!':'Vamos tentar outra vez'+nm()+'?';
   const sub=pts===max?'Acertaste tudo à primeira. És um verdadeiro detetive das histórias!':stars===3?'Acertaste quase tudo à primeira. És um verdadeiro detetive das histórias!':stars>=1?'Já percebeste muita coisa. Se repetires a história, ainda ganhas mais estrelas.':'Lê a história outra vez com calma e usa as dicas. Tu consegues!';
-  $('#app').innerHTML=`<section class="done" id="dn"><h2 id="titulo" tabindex="-1">${esc(title)}</h2><div class="bigstars" aria-hidden="true">${'<b>★</b>'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><p class="sr">${stars} de 3 estrelas</p><p><b>${pts}</b> de ${max} pontos em "${esc(st.title)}"</p><p>${esc(sub)}</p>${S.levelUp?`<div class="up">Passaste o nível ${esc(lvName(S.levelUp-1))} de ${esc(areaById(areaOf(st)).name)}! Agora vamos melhorar um bocadinho: o nível ${esc(lvName(S.levelUp))} está desbloqueado.</div>`:''}<div class="row" style="justify-content:center;margin-top:14px"><button class="ghost" id="again">Repetir esta história</button><button class="big" id="home">${S.levelUp?'Ir para o nível '+esc(lvName(S.levelUp)):'Escolher outra história'}</button></div></section>`;
-  $('#again').onclick=()=>{S.ans[st.id]={};S.view='story';snap();render();scrollTo(0,0)};
+  $('#app').innerHTML=`<section class="done" id="dn"><h2 id="titulo" tabindex="-1">${esc(title)}</h2><div class="bigstars" aria-hidden="true">${'<b>★</b>'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><p class="sr">${stars} de 3 estrelas</p><p><b>${pts}</b> de ${max} pontos em "${esc(st.title)}"</p><p>${esc(sub)}</p>${S.levelUp?`<div class="up">Passaste o nível ${esc(lvName(S.levelUp-1))} de ${esc(areaById(areaOf(st)).name)}! Agora vamos melhorar um bocadinho: o nível ${esc(lvName(S.levelUp))} está desbloqueado.</div>`:''}<div class="row" style="justify-content:center;margin-top:14px">${nx?`<button class="big" id="next">Próxima história: ${esc(nx.title)}</button>`:''}<button class="ghost" id="again">Repetir esta história</button><button class="ghost" id="home">${S.levelUp?'Ver o nível '+esc(lvName(S.levelUp)):'Escolher outra história'}</button></div></section>`;
+  if(nx)$('#next').onclick=()=>openStory(nx.id);
+  $('#again').onclick=()=>openStory(st.id,true);
   $('#home').onclick=()=>{S.area=areaOf(st);S.view='area';snap();render();if(L){const t=[...document.querySelectorAll('.lv')][L-1];t?.scrollIntoView({behavior:reduz()?'auto':'smooth'})}else scrollTo(0,0)};
   const L=S.levelUp;S.levelUp=0;
   if(stars>=2&&!reduz()){const d=$('#dn');const cs=['#ff7a1a','#ffd23f','#1f9d55','#1d6fb8','#e63946'];for(let k=0;k<40;k++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cs[k%5];c.style.animationDelay=(Math.random()*0.8)+'s';d.append(c)}}
 }
 
-function start(){try{const p=JSON.parse(localStorage.getItem('lep-v1')||'null');if(p){S.name=p.name||'';S.best=p.best||{}}}catch(e){}
+function start(){try{const p=JSON.parse(localStorage.getItem('lep-v1')||'null');if(p){S.name=p.name||'';S.best=p.best||{};S.ans=p.ans&&typeof p.ans==='object'?p.ans:{};S.last=p.last||null}}catch(e){}
   $('#app').innerHTML='<p style="font-weight:800">A carregar as histórias…</p>';
   fetch('stories.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{STORIES=Array.isArray(d)?d:[];render();loadHist()}).catch(()=>{$('#app').innerHTML='<p style="font-weight:800">Não consegui carregar as histórias. Tenta recarregar a página.</p>'});
 }

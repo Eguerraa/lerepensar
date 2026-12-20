@@ -33,17 +33,21 @@ O 2.º lote (35 histórias, 2026-12-20) seguiu as Aprendizagens Essenciais do 3.
 
 ## Como funciona a aplicação
 
-- Menu inicial: nome da criança, três cartões de disciplina (Português, Matemática, Estudo do Meio) com as estrelas e o nível de cada uma, e as últimas histórias feitas. Uma disciplina sem histórias aparece como "Em breve". As disciplinas estão em `AREAS` no `index.html`.
+- Menu inicial: título com o nome da criança, uma frase e "Como funciona?" (as regras), um cartão "Continua de onde ficaste" (história a meio, com "X de N perguntas feitas") ou "Próxima história de <disciplina>", três cartões de disciplina (Português, Matemática, Estudo do Meio) com as estrelas e o nível de cada uma, as últimas histórias feitas e o link "Para os pais". Uma disciplina sem histórias aparece como "Em breve". As disciplinas estão em `AREAS` no `index.html`.
 - Página da disciplina: histórias agrupadas por nível, estrelas por história, botão "Mudar de disciplina".
 - Níveis: 1 Fácil, 2 Médio, 3 Difícil (campo `lv`), contados dentro de cada disciplina. Um nível abre quando todas as histórias do nível anterior, da mesma disciplina, têm pelo menos 2 estrelas. Ao desbloquear aparece, por exemplo: "Passaste o nível Fácil de Português! Agora vamos melhorar um bocadinho: o nível Médio está desbloqueado."
 - História: o texto fica sempre legível enquanto a criança faz scroll nas perguntas (pedido do Emanuel). A imagem fica por cima, inteira, e sai com o scroll; o painel do texto fica preso e tem scroll próprio, com a última linha esbatida e a faixa "Continua ↓" quando há mais texto. O botão "Ver a imagem" abre a imagem inteira numa janela (para gráficos e relógios). Até 820 px de largura, o painel fica no topo e "Esconder o texto" encolhe-o. Ao responder, a página é redesenhada sem perder o sítio do texto, o foco volta ao campo se a resposta estiver errada (o teclado do telemóvel não fecha) e a página sobe só o necessário para se ver a mensagem.
+- Cada pergunta tem um altifalante, "Ouvir a pergunta" (lê também as opções das de escolha). Quando a última pergunta fica respondida aparece "Respondeste a todas as perguntas!" e o resultado fica logo guardado, mesmo que a criança saia sem carregar em "Ver o resultado".
+- Resultado: "Próxima história: <título>" (a seguinte da disciplina num nível aberto, primeiro as nunca feitas), "Repetir esta história" e "Escolher outra história".
+- Histórias a meio: as respostas ficam guardadas e a história continua na primeira pergunta por responder; a página da disciplina mostra "A meio: 2 de 6".
+- Página "Para os pais": resumo por disciplina, perguntas em que a criança errou ou pediu ajuda (com as respostas tentadas e a certa) e as respostas escritas. Lê o `localStorage` deste browser.
 - O botão voltar do browser e o gesto de voltar do tablet andam entre história, disciplina e menu sem sair da aplicação (`pushState`/`popstate`).
 - Cores: cada disciplina tem a sua cor (variáveis `--c`, `--c-txt`, `--c-btn` com `body[data-cor]`), com contraste WCAG AA nos temas claro e escuro. Uma pergunta falhada 3 vezes fica com moldura neutra e o valor errado riscado.
 - A interface foi revista a 2026-12-20 por três agentes (experiência da criança e acessibilidade, aspeto visual, responsividade em 11 tamanhos de ecrã) e as propostas juntadas numa só versão. Relatórios no scratchpad dessa sessão.
 - Pontos por pergunta: 2 à primeira tentativa, 1 à segunda, 0 depois. Com ajuda, no máximo 1 ponto. À terceira tentativa errada mostra a resposta certa (nas escritas, "Uma boa resposta seria: …"). As estrelas da história são `round(pontos / máximo × 3)`.
 - "Preciso de ajuda": cada clique mostra mais um passo do campo `ajuda`.
 - "Ouvir a história": `speechSynthesis` do browser, com voz pt-PT se existir.
-- Progresso e resultados ficam no `localStorage` do browser (chaves `lep-v1` e `lep-resultados`). Não há base de dados central.
+- Progresso e resultados ficam no `localStorage` do browser. `lep-v1` guarda o nome, as melhores estrelas (`best`), as respostas das histórias a meio (`ans`) e a última história aberta (`last`). `lep-resultados` guarda os últimos 200 resultados, com as respostas, tentativas, ajuda, as respostas tentadas (`tentadas`) e se acertou (`certa`). Não há base de dados central.
 
 ## Esquema do `stories.json`
 
