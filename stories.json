@@ -1,0 +1,639 @@
+[
+ {
+  "id": "pipoca",
+  "lv": 1,
+  "title": "O Tomás e a Pipoca",
+  "kind": "Texto",
+  "img": "pipoca",
+  "text": [
+   "No sábado de manhã, o Tomás acordou cedo porque ia ao parque com a sua cadela, a Pipoca. Antes de sair, tomou o pequeno-almoço com a avó Lurdes: leite com chocolate e uma torrada.",
+   "No parque, a Pipoca correu atrás de uma bola vermelha e caiu dentro do lago. O Tomás ficou assustado, mas a Pipoca nadou até à margem e sacudiu-se toda, molhando o Tomás dos pés à cabeça.",
+   "Quando chegaram a casa, a avó riu-se muito e disse: \"Agora são os dois que precisam de banho!\""
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Como se chama a cadela?",
+    "o": [
+     "Lurdes",
+     "Pipoca",
+     "Bolinha"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Volta ao texto e lê o primeiro parágrafo devagar.",
+     "Procura a palavra \"cadela\". Que nome aparece logo a seguir?",
+     "A cadela chama-se como a pipoca do cinema."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Em que dia da semana aconteceu a história?",
+    "o": [
+     "Domingo",
+     "Segunda-feira",
+     "Sábado"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê só a primeira frase da história.",
+     "A primeira palavra importante diz o dia: \"No ... de manhã\".",
+     "Escolhe esse dia nas opções."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que o Tomás ficou molhado?",
+    "o": [
+     "Caiu dentro do lago.",
+     "A Pipoca sacudiu-se ao pé dele.",
+     "Começou a chover no parque."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Pega numa folha e escreve: quem caiu ao lago? Quem ficou molhado?",
+     "Quem caiu ao lago foi a Pipoca, não o Tomás.",
+     "Depois de sair da água, o que fez a Pipoca? E onde estava o Tomás nesse momento?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O que comeu o Tomás ao pequeno-almoço?",
+    "o": [
+     "Leite com chocolate e uma torrada",
+     "Cereais com leite",
+     "Pão com manteiga e sumo"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Procura as palavras \"pequeno-almoço\" no texto.",
+     "Depois dos dois pontos ( : ) aparece o que ele comeu.",
+     "São duas coisas: uma bebida e uma coisa para comer."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "O que quis dizer a avó com \"Agora são os dois que precisam de banho\"?",
+    "model": "O Tomás também ficou molhado e sujo como a Pipoca, por isso tanto a cadela como o Tomás precisam de tomar banho.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "o Tomás também",
+      "palavras": [
+       "tomas",
+       "ele",
+       "menino",
+       "rapaz",
+       "dono",
+       "tambem",
+       "os dois",
+       "ambos",
+       "todos",
+       "cao e o",
+       "cadela e o",
+       "pipoca e o"
+      ],
+      "pista": "Quem mais precisa de banho, além da Pipoca?"
+     },
+     {
+      "nome": "ficou molhado ou sujo",
+      "palavras": [
+       "molhado",
+       "molhou",
+       "molhados",
+       "molhar",
+       "agua",
+       "sujo",
+       "sujos",
+       "sujou",
+       "encharcado",
+       "lama",
+       "sacudiu",
+       "salpicou"
+      ],
+      "pista": "O que aconteceu ao Tomás quando a Pipoca se sacudiu?"
+     }
+    ],
+    "exemplos": [
+     "O Tomás também ficou molhado por isso os dois precisam de banho",
+     "A Pipoca molhou o Tomás e agora os dois estão sujos",
+     "Ele ficou todo molhado como a cadela"
+    ],
+    "ajuda": [
+     "Pensa: quem precisa de banho por ter caído ao lago?",
+     "Agora pensa: quem mais ficou molhado? Como é que isso aconteceu?",
+     "A avó diz \"os dois\". Escreve quem são os dois e porque precisam de banho."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "golfinhos",
+  "lv": 2,
+  "title": "Os golfinhos",
+  "kind": "Texto",
+  "img": "golfinhos",
+  "text": [
+   "Os golfinhos vivem no mar, mas não são peixes. São mamíferos, tal como nós, e por isso precisam de vir à superfície para respirar ar. Respiram por um buraco que têm no alto da cabeça, chamado espiráculo.",
+   "Os golfinhos vivem em grupos e comunicam através de assobios e estalidos. Alimentam-se sobretudo de peixes e lulas. Um golfinho pode nadar a mais de 30 quilómetros por hora.",
+   "No estuário do Sado, perto de Setúbal, vive um grupo de golfinhos que muita gente visita de barco."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Os golfinhos são…",
+    "o": [
+     "peixes",
+     "mamíferos",
+     "aves"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê a segunda frase do texto.",
+     "O texto diz que os golfinhos são \"tal como nós\". Nós somos peixes ou mamíferos?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Verdadeiro ou falso: os golfinhos respiram debaixo de água.",
+    "o": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Procura no texto o que os golfinhos precisam de fazer para respirar.",
+     "Se respirassem debaixo de água, precisavam de vir à superfície?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Como comunicam os golfinhos?",
+    "o": [
+     "Com assobios e estalidos",
+     "Com cores",
+     "Não comunicam"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o segundo parágrafo.",
+     "Procura a palavra \"comunicam\". O que vem depois de \"através de\"?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Um golfinho pode nadar a mais de quantos quilómetros por hora?",
+    "a": 30,
+    "unit": "km/h",
+    "ajuda": [
+     "Procura no texto as palavras \"quilómetros por hora\".",
+     "Que número está antes dessas palavras? Escreve só o número."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Perto de que cidade vive um grupo de golfinhos?",
+    "o": [
+     "Porto",
+     "Setúbal",
+     "Faro"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o último parágrafo.",
+     "Que cidade aparece perto do \"estuário do Sado\"?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica por palavras tuas o que é o espiráculo.",
+    "model": "É o buraco que os golfinhos têm no alto da cabeça e por onde respiram o ar.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "é um buraco",
+      "palavras": [
+       "buraco",
+       "orificio",
+       "furo",
+       "abertura",
+       "nariz",
+       "buraquinho"
+      ],
+      "pista": "O que é que os golfinhos têm no alto da cabeça?"
+     },
+     {
+      "nome": "serve para respirar",
+      "palavras": [
+       "respira",
+       "respirar",
+       "respiram",
+       "respiracao",
+       "ar",
+       "oxigenio"
+      ],
+      "pista": "Para que serve esse buraco?"
+     }
+    ],
+    "exemplos": [
+     "É um buraco na cabeça por onde o golfinho respira",
+     "É por onde eles respiram o ar",
+     "O nariz do golfinho em cima da cabeça para respirar"
+    ],
+    "ajuda": [
+     "Procura a palavra \"espiráculo\" no texto. Lê a frase inteira onde ela aparece.",
+     "O espiráculo é uma coisa que o golfinho tem. Onde fica? Para que serve?",
+     "Escreve uma frase: \"O espiráculo é ... que serve para ...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cromos",
+  "lv": 1,
+  "title": "Os cromos da Maria",
+  "kind": "Problema",
+  "img": "cromos",
+  "text": [
+   "A Maria tem 8 anos e anda no 3.º ano. Foi à papelaria com o pai e comprou 4 pacotes de cromos de futebol.",
+   "Cada pacote tem 6 cromos e custa 1 euro. A papelaria fica a 300 metros de casa."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Que informação NÃO é precisa para saber quantos cromos a Maria comprou?",
+    "o": [
+     "O número de pacotes",
+     "A idade da Maria",
+     "Os cromos de cada pacote"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Pega numa folha e escreve todos os números do problema: 8, 3, 4, 6, 1, 300.",
+     "Agora pergunta a ti mesmo: o que quero saber? Quantos cromos a Maria comprou.",
+     "Quais destes números falam de cromos ou de pacotes? Os outros não são precisos."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que conta resolve o problema?",
+    "o": [
+     "4 + 6",
+     "6 − 4",
+     "4 × 6"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Desenha 4 pacotes na folha.",
+     "Dentro de cada pacote desenha 6 bolinhas, uma por cromo.",
+     "Quando juntamos grupos iguais, que conta fazemos? Somar o mesmo número várias vezes é multiplicar."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos cromos comprou a Maria?",
+    "a": 24,
+    "unit": "cromos",
+    "ajuda": [
+     "Olha para o desenho dos 4 pacotes com 6 cromos cada.",
+     "Conta: 6 + 6 = 12. Mais 6 = 18. Mais 6 = ?",
+     "Também podes usar a tabuada do 6: 4 × 6."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quanto dinheiro gastou?",
+    "a": 4,
+    "unit": "euros",
+    "ajuda": [
+     "Cada pacote custa 1 euro.",
+     "Quantos pacotes comprou a Maria? Escreve 1 euro por cada pacote e soma."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Se a Maria der metade dos cromos ao irmão, com quantos fica?",
+    "a": 12,
+    "unit": "cromos",
+    "ajuda": [
+     "Já sabes quantos cromos ela tem ao todo.",
+     "Metade é dividir em 2 partes iguais: uma para ela, outra para o irmão.",
+     "Se tens dificuldade, pensa: que número somado com ele próprio dá 24?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "treino",
+  "lv": 3,
+  "title": "O treino de futebol",
+  "kind": "Problema",
+  "img": "treino",
+  "text": [
+   "O treino do Rodrigo começa às 17h30 e dura 1 hora e 15 minutos.",
+   "Depois do treino, o Rodrigo demora 20 minutos a chegar a casa. O jantar é às 19h30."
+  ],
+  "qs": [
+   {
+    "t": "hora",
+    "q": "A que horas termina o treino?",
+    "a": "18:45",
+    "ajuda": [
+     "Escreve na folha: começa às 17h30, dura 1 hora e 15 minutos.",
+     "Primeiro soma só a hora: 17h30 mais 1 hora. Que horas são?",
+     "Agora soma os 15 minutos: 30 minutos mais 15 minutos são quantos minutos?",
+     "Junta tudo: a hora que encontraste e os minutos."
+    ]
+   },
+   {
+    "t": "hora",
+    "q": "A que horas chega o Rodrigo a casa?",
+    "a": "19:05",
+    "ajuda": [
+     "Começa na hora em que o treino acaba: 18h45.",
+     "Soma 20 minutos. 45 + 15 = 60, que é uma hora certa. Ainda faltam 5 minutos.",
+     "19h00 mais 5 minutos são?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O Rodrigo chega a tempo do jantar?",
+    "o": [
+     "Sim",
+     "Não"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Escreve as duas horas na folha: hora a que chega a casa e hora do jantar.",
+     "Qual é mais cedo? Se chegar antes do jantar, chega a tempo."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos minutos sobram até ao jantar?",
+    "a": 25,
+    "unit": "minutos",
+    "ajuda": [
+     "O Rodrigo chega às 19h05 e o jantar é às 19h30.",
+     "Conta de 5 em 5 minutos: 19h05, 19h10, 19h15 ... até 19h30.",
+     "Quantos saltos de 5 minutos deste? Multiplica por 5."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste a hora a que o treino termina.",
+    "model": "Somei 1 hora a 17h30 e deu 18h30. Depois somei 15 minutos e deu 18h45.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "somou 1 hora",
+      "palavras": [
+       "uma hora",
+       "1 hora",
+       "1h",
+       "18h30",
+       "18h",
+       "mais uma hora",
+       "dezoito e meia",
+       "18 e meia"
+      ],
+      "pista": "O que somaste primeiro a 17h30?"
+     },
+     {
+      "nome": "somou 15 minutos",
+      "palavras": [
+       "15",
+       "quinze",
+       "15 minutos",
+       "18h45",
+       "um quarto",
+       "dezoito e quarenta e cinco",
+       "quarto"
+      ],
+      "pista": "E depois, quantos minutos faltava somar?"
+     }
+    ],
+    "exemplos": [
+     "Somei uma hora e deu 18h30 depois somei 15 minutos e deu 18h45",
+     "17h30 mais 1 hora são 18h30 mais 15 minutos 18h45"
+    ],
+    "ajuda": [
+     "Pensa no que fizeste na primeira pergunta.",
+     "Diz o que somaste primeiro (a hora) e que hora deu.",
+     "Depois diz o que somaste a seguir (os minutos) e a hora final."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pizza",
+  "lv": 2,
+  "title": "A pizza do jantar",
+  "kind": "Problema",
+  "img": "pizza",
+  "text": [
+   "A mãe cortou uma pizza em 8 fatias iguais.",
+   "O Pedro comeu um quarto da pizza, a irmã comeu 1 fatia e o pai comeu metade da pizza."
+  ],
+  "qs": [
+   {
+    "t": "num",
+    "q": "Quantas fatias comeu o Pedro?",
+    "a": 2,
+    "unit": "fatias",
+    "ajuda": [
+     "Desenha uma pizza redonda com 8 fatias.",
+     "Um quarto quer dizer dividir a pizza em 4 partes iguais.",
+     "8 fatias divididas por 4 partes. Quantas fatias tem cada parte?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas fatias comeu o pai?",
+    "a": 4,
+    "unit": "fatias",
+    "ajuda": [
+     "Metade é dividir a pizza em 2 partes iguais.",
+     "8 fatias a dividir por 2. Quantas fatias são?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas fatias comeram os três juntos?",
+    "a": 7,
+    "unit": "fatias",
+    "ajuda": [
+     "Escreve na folha: Pedro comeu ..., irmã comeu 1, pai comeu ...",
+     "Agora soma as três quantidades."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas fatias sobraram para a mãe?",
+    "a": 1,
+    "unit": "fatia",
+    "ajuda": [
+     "A pizza tinha 8 fatias ao todo.",
+     "Tira as fatias que os três comeram. 8 menos esse número dá as fatias que sobraram."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Quem comeu mais pizza? Explica porquê.",
+    "model": "Foi o pai, porque comeu metade da pizza, que são 4 fatias, e o Pedro só comeu 2 e a irmã 1.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "foi o pai",
+      "palavras": [
+       "pai"
+      ],
+      "pista": "Quem comeu metade da pizza?"
+     },
+     {
+      "nome": "comeu metade ou 4 fatias",
+      "palavras": [
+       "metade",
+       "4",
+       "quatro",
+       "mais fatias",
+       "mais pizza",
+       "meia pizza",
+       "mais"
+      ],
+      "pista": "Quantas fatias comeu essa pessoa? Compara com os outros."
+     }
+    ],
+    "exemplos": [
+     "O pai porque comeu metade que são 4 fatias",
+     "Foi o pai comeu 4 fatias e o Pedro só 2"
+    ],
+    "ajuda": [
+     "Escreve quantas fatias comeu cada um: Pedro, irmã e pai.",
+     "Quem tem o número maior?",
+     "Escreve: \"Quem comeu mais foi ... porque comeu ... fatias.\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "visita",
+  "lv": 3,
+  "title": "A visita de estudo",
+  "kind": "Problema",
+  "img": "autocarro",
+  "text": [
+   "A turma do 3.º B vai visitar o Oceanário. Vão 30 alunos e 2 professoras. O bilhete de cada aluno custa 6 euros e as professoras não pagam.",
+   "O autocarro custa 90 euros e o valor é dividido em partes iguais pelos alunos.",
+   "O autocarro sai da escola às 9h15 e a viagem demora 45 minutos. A visita dura 2 horas."
+  ],
+  "qs": [
+   {
+    "t": "num",
+    "q": "Quantas pessoas vão à visita ao todo?",
+    "a": 32,
+    "unit": "pessoas",
+    "ajuda": [
+     "Escreve na folha: alunos, quantos? Professoras, quantas?",
+     "Soma os dois números."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quanto custam os bilhetes de todos os alunos juntos?",
+    "a": 180,
+    "unit": "euros",
+    "ajuda": [
+     "Só os alunos pagam bilhete: são 30 alunos e cada um paga 6 euros.",
+     "Pensa primeiro em 3 alunos: 3 × 6 = 18 euros.",
+     "30 alunos é 10 vezes mais do que 3. Então 18 × 10 = ?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quanto paga cada aluno pelo autocarro?",
+    "a": 3,
+    "unit": "euros",
+    "ajuda": [
+     "O autocarro custa 90 euros e o valor é dividido pelos 30 alunos em partes iguais.",
+     "Pergunta: 30 vezes quanto dá 90?",
+     "Ajuda: 30 + 30 + 30 = 90."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quanto paga cada aluno ao todo pela visita?",
+    "a": 9,
+    "unit": "euros",
+    "ajuda": [
+     "Cada aluno paga o bilhete e uma parte do autocarro.",
+     "Bilhete: 6 euros. Autocarro: o que encontraste na pergunta anterior.",
+     "Soma os dois valores."
+    ]
+   },
+   {
+    "t": "hora",
+    "q": "A que horas chegam ao Oceanário?",
+    "a": "10:00",
+    "ajuda": [
+     "Saem às 9h15 e a viagem demora 45 minutos.",
+     "15 minutos mais 45 minutos são 60 minutos, que é uma hora inteira.",
+     "9h00 mais uma hora são?"
+    ]
+   },
+   {
+    "t": "hora",
+    "q": "A que horas acaba a visita?",
+    "a": "12:00",
+    "ajuda": [
+     "Chegam às 10h00 e a visita dura 2 horas.",
+     "10 mais 2 são?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Porque é que as professoras não contam para dividir o preço do autocarro?",
+    "model": "Porque o texto diz que o valor do autocarro é dividido só pelos alunos, por isso as professoras não pagam.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "só os alunos",
+      "palavras": [
+       "alunos",
+       "aluno",
+       "so",
+       "apenas",
+       "criancas",
+       "meninos"
+      ],
+      "pista": "Por quem é dividido o preço do autocarro?"
+     },
+     {
+      "nome": "professoras não pagam",
+      "palavras": [
+       "dividido",
+       "dividir",
+       "divide",
+       "pagam",
+       "paga",
+       "pagar",
+       "nao pagam",
+       "de graca",
+       "gratis"
+      ],
+      "pista": "Lê outra vez a frase sobre o autocarro. As professoras pagam?"
+     }
+    ],
+    "exemplos": [
+     "Porque o autocarro é dividido só pelos alunos",
+     "Porque as professoras não pagam só os alunos pagam"
+    ],
+    "ajuda": [
+     "Lê a frase sobre o autocarro: por quem é dividido o valor?",
+     "As professoras estão nessa frase?",
+     "Escreve: \"Porque o preço do autocarro é dividido só ...\""
+    ]
+   }
+  ]
+ }
+]

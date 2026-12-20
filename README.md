@@ -1,0 +1,41 @@
+# Ler e pensar
+
+Jogo de leitura e problemas de matemática para o 3.º ano. A criança lê uma história ilustrada, responde a perguntas de escolha múltipla, números, horas e respostas escritas, e recebe a correção na hora. Se não souber, o botão "Preciso de ajuda" mostra a resolução passo a passo.
+
+É um site estático: funciona no GitHub Pages sem servidor.
+
+## Como funciona
+
+- `index.html`: a aplicação inteira (níveis, pontos, ajuda e corretor).
+- `stories.json`: histórias, perguntas, soluções e passos de ajuda.
+- `img/`: ilustrações de cada história.
+- O progresso e os resultados ficam guardados no browser de cada computador.
+
+## Níveis
+
+Cada história tem um `lv` (1 Fácil, 2 Médio, 3 Difícil). Um nível abre quando todas as histórias do nível anterior têm pelo menos 2 estrelas.
+
+## Tipos de pergunta em `stories.json`
+
+| `t` | Campos | Correção |
+|---|---|---|
+| `mc` | `o` (opções), `a` (índice da certa) | escolha |
+| `num` | `a` (número), `unit` | aceita "24", "24 cromos", "0,75" |
+| `hora` | `a` ("18:45") | aceita "18h45", "18:45", "18 e 45" |
+| `txt` | `model`, `conceitos`, `minimo`, `exemplos` | ideias-chave com sinónimos e tolerância a erros |
+
+Todas as perguntas têm `q` (pergunta) e `ajuda` (lista de passos).
+
+## Publicar no GitHub Pages
+
+1. Criar o repositório `lerepensar` no GitHub e fazer push desta pasta.
+2. Em Settings, Pages: Source "Deploy from a branch", branch `main`, pasta `/ (root)`.
+3. O site fica em `https://<utilizador>.github.io/lerepensar/`.
+
+## Testar localmente
+
+```
+python3 -m http.server 8000
+```
+
+e abrir http://localhost:8000.
