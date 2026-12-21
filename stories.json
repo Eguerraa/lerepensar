@@ -11463,6 +11463,1233 @@
   ]
  },
  {
+  "id": "dentes",
+  "lv": 1,
+  "title": "Os dentes de leite",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "dentes",
+  "text": [
+   "Ao Bernardo caiu um dente da frente. Foi ao dentista.",
+   "\"Os primeiros dentes são os de leite. São 20 e começam a cair por volta dos 6 anos. Depois nascem os definitivos, que têm de durar a vida toda. Um adulto tem 32\", explicou a dentista.",
+   "\"Os incisivos, à frente, cortam. Os caninos, pontiagudos, rasgam. Os molares, lá atrás, trituram.\"",
+   "\"Escova os dentes de manhã e antes de dormir. Come poucos doces: os micróbios da boca usam o açúcar para fazer ácidos que furam os dentes. São as cáries.\""
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "O que acontece aos dentes de leite?",
+    "o": [
+     "Ficam na boca a vida toda.",
+     "Caem e nascem os definitivos.",
+     "Crescem e ficam mais compridos."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o segundo parágrafo, onde a dentista fala dos dentes de leite.",
+     "Procura a palavra \"cair\" e lê a frase seguinte."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos dentes tem um adulto a mais do que uma criança com todos os dentes de leite? Escreve só esse número.",
+    "a": 12,
+    "unit": "dentes",
+    "ajuda": [
+     "Procura no texto quantos dentes de leite tem uma criança e quantos dentes tem um adulto.",
+     "Pega numa folha e escreve os dois números, o maior em cima.",
+     "Para saber quantos são a mais, tira o menor ao maior."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que dentes servem para rasgar?",
+    "o": [
+     "Os molares",
+     "Os incisivos",
+     "Os caninos"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o terceiro parágrafo.",
+     "Procura a palavra \"rasgam\". Que dentes estão escritos antes dela?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que tipo de dente caiu ao Bernardo?",
+    "o": [
+     "Um dos incisivos",
+     "Um dos caninos",
+     "Um dos molares"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê a primeira frase. De que sítio da boca era o dente que caiu?",
+     "Agora lê o terceiro parágrafo. Que dentes estão à frente?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Segundo a dentista, quando deve o Bernardo escovar os dentes?",
+    "o": [
+     "Só ao almoço, na escola",
+     "De manhã e antes de dormir",
+     "Só depois de comer doces"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o último parágrafo.",
+     "Procura a palavra \"Escova\" e lê a frase até ao fim."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Porque é que comer muitos doces pode dar cáries? Explica o que acontece na boca.",
+    "model": "Os micróbios da boca usam o açúcar dos doces para fazer ácidos que furam os dentes.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "os micróbios usam o açúcar",
+      "palavras": [
+       "microbios",
+       "microbio",
+       "bacterias",
+       "bacteria",
+       "bichinhos",
+       "bichinho",
+       "bichos",
+       "bicharocos",
+       "germes",
+       "micro organismos",
+       "microorganismos",
+       "comem o acucar",
+       "comem acucar",
+       "come o acucar",
+       "usam o acucar",
+       "usa o acucar",
+       "gostam do acucar",
+       "alimentam se do acucar",
+       "alimentam se de acucar"
+      ],
+      "pista": "Quem vive na boca e usa o açúcar dos doces? Lê o que diz a dentista no fim."
+     },
+     {
+      "nome": "fazem ácidos que furam os dentes",
+      "palavras": [
+       "acido",
+       "acidos",
+       "buracos",
+       "buraco",
+       "buraquinhos",
+       "buraquinho",
+       "furam",
+       "furar",
+       "furos",
+       "furo",
+       "furinhos",
+       "furados",
+       "furado",
+       "esmalte",
+       "podres",
+       "podre",
+       "apodrecem",
+       "apodrecer",
+       "acucar fica nos dentes",
+       "fica nos dentes",
+       "ficam nos dentes",
+       "agarrado aos dentes",
+       "restos de acucar",
+       "restos de doces",
+       "restos de comida"
+      ],
+      "pista": "E o que fazem os micróbios aos dentes, com o açúcar? Lê a última frase da dentista."
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "acucar tem microbios",
+       "acucar tem bacterias",
+       "acucar tem bichinhos",
+       "doces tem microbios",
+       "doces tem bacterias",
+       "doces tem bichinhos",
+       "doces trazem microbios",
+       "acucar traz microbios",
+       "microbios vem dos doces",
+       "microbios vem do acucar",
+       "os doces sao microbios",
+       "acucar e um microbio"
+      ],
+      "pista": "Os micróbios não vêm nos doces: já vivem na nossa boca. O que fazem eles com o açúcar?"
+     },
+     {
+      "palavras": [
+       "caiu por causa dos doces",
+       "caiu por comer doces",
+       "caiu por comer muitos doces",
+       "caiu porque comeu doces",
+       "caiu porque comeu muitos doces",
+       "caiu por causa do acucar",
+       "dente caiu por causa",
+       "caiu por causa das caries"
+      ],
+      "pista": "O dente do Bernardo caiu porque era um dente de leite. O que fazem os micróbios da boca com o açúcar?"
+     },
+     {
+      "palavras": [
+       "microbios comem os dentes",
+       "microbios comem o dente",
+       "bichinhos comem os dentes",
+       "bichinhos comem o dente",
+       "bacterias comem os dentes",
+       "bacterias comem o dente",
+       "germes comem os dentes",
+       "bichos comem os dentes",
+       "boca comem os dentes",
+       "boca come o dente"
+      ],
+      "pista": "Os micróbios não comem os dentes: usam o açúcar. O que fazem eles com o açúcar?"
+     },
+     {
+      "palavras": [
+       "acucar e um acido",
+       "acucar e uma acido",
+       "acucar e acido e",
+       "acucar e acido que",
+       "acucar e muito acido",
+       "acucar tem acido",
+       "acucar tem acidos",
+       "acucar sao acidos",
+       "acucar e acido por isso"
+      ],
+      "pista": "O açúcar não é um ácido. Quem usa o açúcar para fazer os ácidos?"
+     }
+    ],
+    "exemplos": [
+     "Os micróbios da boca comem o açúcar e fazem buracos nos dentes",
+     "Porque os micróbios usam o açúcar para fazer ácidos que furam os dentes",
+     "As bactérias da boca comem o açúcar dos doces e fazem ácidos que estragam os dentes"
+    ],
+    "ajuda": [
+     "Lê o que a dentista diz no último parágrafo.",
+     "Procura a palavra \"micróbios\". O que usam eles? E o que fazem aos dentes?",
+     "Escreve: \"Quando comemos doces, os micróbios da boca…\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pele",
+  "lv": 1,
+  "title": "A pele que nos protege",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "pele",
+  "text": [
+   "Num dia de calor, a Carlota andou de bicicleta e ficou cheia de suor. \"O suor seca na pele e arrefece o corpo\", disse o pai.",
+   "Depois, caiu e arranhou o joelho. O pai lavou o arranhão com água e sabão e pôs-lhe um penso. \"A pele protege-nos dos micróbios, mas eles podem entrar por um arranhão. Também ficam nas mãos, por isso lava-as antes de comer.\"",
+   "A pele também sente o quente, o frio e a dor. Para a proteger do sol, a Carlota usa chapéu e protetor solar."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Para que serve o suor?",
+    "o": [
+     "Para aquecer o corpo",
+     "Para arrefecer o corpo",
+     "Para dar cor à pele"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "Procura a palavra \"suor\" no que disse o pai e lê a frase até ao fim."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O que sente a pele?",
+    "o": [
+     "O quente, o frio e a dor",
+     "Os cheiros e os sabores",
+     "A luz, as cores e os sons"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o último parágrafo.",
+     "Procura a palavra \"sente\" e lê o que vem a seguir."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Em qual destes momentos a Carlota vai ficar com mais suor?",
+    "o": [
+     "A ler no sofá, no inverno",
+     "A dormir, numa noite fria",
+     "A correr, num dia de calor"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o primeiro parágrafo. O que estava a Carlota a fazer quando ficou cheia de suor? E como estava o dia?",
+     "Procura a opção mais parecida com isso."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "A Carlota vai passar a tarde na praia. Como deve proteger a pele do sol?",
+    "o": [
+     "Com um penso em cada joelho",
+     "Com chapéu e protetor solar",
+     "Com água e sabão na pele"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê a última frase do texto.",
+     "O que usa a Carlota para proteger a pele do sol?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Segundo o pai, quando é que a Carlota deve lavar as mãos?",
+    "o": [
+     "Antes de comer",
+     "Antes de andar de bicicleta",
+     "Só quando chove"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o que o pai diz no segundo parágrafo.",
+     "Procura a palavra \"mãos\" e lê a frase até ao fim."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "O pai lavou o arranhão da Carlota antes de pôr o penso. Explica porquê.",
+    "model": "Porque os micróbios podem entrar no corpo por um arranhão. A água e o sabão tiram a sujidade e os micróbios.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "tirar a sujidade e os micróbios",
+      "palavras": [
+       "microbios",
+       "microbio",
+       "bacterias",
+       "bacteria",
+       "bichinhos",
+       "bichos",
+       "germes",
+       "sujidade",
+       "sujidades",
+       "sujo",
+       "suja",
+       "sujos",
+       "sujas",
+       "sujar",
+       "sujou",
+       "porcaria",
+       "porcarias",
+       "terra",
+       "areia",
+       "lixo",
+       "limpar",
+       "limpo",
+       "limpa",
+       "limpe",
+       "desinfetar",
+       "desinfeta",
+       "desinfetado",
+       "desinfetada"
+      ],
+      "pista": "O que é que a água e o sabão tiram do arranhão?"
+     },
+     {
+      "nome": "para os micróbios não entrarem no corpo",
+      "palavras": [
+       "entrar",
+       "entrem",
+       "entrou",
+       "para dentro",
+       "dentro do corpo",
+       "no corpo",
+       "infetar",
+       "infecao",
+       "infeccao",
+       "infeta",
+       "inflamar",
+       "inflamado",
+       "inflamada",
+       "ficar doente",
+       "ficasse doente",
+       "fique doente",
+       "adoecer",
+       "para sarar",
+       "sarar mais depressa",
+       "ferida sarar",
+       "joelho sarar",
+       "arranhao sarar",
+       "curar",
+       "cure",
+       "cicatrizar",
+       "piorar",
+       "pior",
+       "ficar bom",
+       "fique bom",
+       "ficar boa",
+       "fique boa"
+      ],
+      "pista": "Lê o que o pai disse sobre os micróbios. O que podem eles fazer quando há um arranhão?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "para os microbios entrarem",
+       "para entrarem os microbios",
+       "para os bichinhos entrarem",
+       "para as bacterias entrarem",
+       "para os germes entrarem",
+       "para deixar entrar os microbios",
+       "para os microbios entrar",
+       "para microbios entrarem"
+      ],
+      "pista": "Os micróbios não devem entrar no arranhão! Para que serve então lavá-lo com água e sabão?"
+     }
+    ],
+    "exemplos": [
+     "Para tirar os micróbios e eles não entrarem no corpo",
+     "Porque os micróbios podem entrar pelo arranhão e é preciso limpar",
+     "Para limpar a sujidade e o joelho não infetar"
+    ],
+    "ajuda": [
+     "Lê o segundo parágrafo, onde o pai fala da pele.",
+     "O que podem fazer os micróbios quando há um arranhão?",
+     "Escreve: \"O pai lavou o arranhão porque…\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "habitat",
+  "lv": 1,
+  "title": "Onde vivem os animais?",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "habitat",
+  "text": [
+   "Nas férias, o Miguel fez um caderno sobre os animais que viu.",
+   "Na floresta, viu um pica-pau. Come insetos das árvores e faz o ninho num buraco do tronco. No campo, viu um coelho a comer erva junto à toca, onde se esconde. No rio, viu trutas a nadar. No mar, viu um polvo escondido entre as rochas.",
+   "\"Cada animal vive onde encontra comida, água e abrigo\", explicou a mãe. \"Os animais que vivem na água são aquáticos. Os que vivem em terra são terrestres.\""
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Onde faz o pica-pau o ninho?",
+    "o": [
+     "Num buraco do tronco",
+     "Numa toca no campo",
+     "Entre as rochas do mar"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê a parte do texto que fala da floresta.",
+     "Procura a palavra \"ninho\" e lê a frase até ao ponto final."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que animais do caderno do Miguel são aquáticos?",
+    "o": [
+     "O pica-pau e o coelho",
+     "As trutas e o polvo",
+     "O coelho e as trutas"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o que a mãe explicou. Quais são os animais aquáticos?",
+     "Agora pensa em cada animal do caderno: vive na água ou em terra?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "O Miguel viu animais na floresta e noutros sítios. Em quantos sítios diferentes, ao todo?",
+    "a": 4,
+    "unit": "sítios",
+    "ajuda": [
+     "Lê o segundo parágrafo. Procura as palavras que dizem onde o Miguel estava: \"Na floresta\", \"No campo\"…",
+     "Pega numa folha e escreve esses sítios um por baixo do outro.",
+     "Agora conta quantos escreveste."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Para que serve a toca ao coelho?",
+    "o": [
+     "Para guardar erva",
+     "Para beber água",
+     "Para se esconder"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Procura a palavra \"toca\" no texto.",
+     "Lê a frase até ao fim. O que faz o coelho na toca?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Qual destes animais é terrestre, como o coelho?",
+    "o": [
+     "A sardinha",
+     "O golfinho",
+     "A raposa"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o que a mãe explicou sobre os animais terrestres.",
+     "Para cada animal das opções, pensa: vive em terra ou na água?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "O coelho vive no campo. Explica porquê: o que encontra ele lá?",
+    "model": "O coelho vive no campo porque lá encontra comida, a erva, e abrigo, a toca onde se esconde.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "encontra comida (a erva)",
+      "palavras": [
+       "erva",
+       "ervas",
+       "ervinha",
+       "comida",
+       "comidinha",
+       "comer",
+       "come",
+       "comem",
+       "alimento",
+       "alimentos",
+       "alimentar",
+       "alimenta",
+       "alimentacao",
+       "pasto",
+       "relva",
+       "plantas",
+       "folhas",
+       "cenouras",
+       "cenoura",
+       "fome",
+       "herva",
+       "hervas"
+      ],
+      "pista": "O que está o coelho a comer? Lê a frase que fala dele."
+     },
+     {
+      "nome": "encontra abrigo (a toca)",
+      "palavras": [
+       "toca",
+       "tocas",
+       "toquinha",
+       "abrigo",
+       "abrigar",
+       "abriga",
+       "abrigado",
+       "esconder",
+       "esconde",
+       "escondem",
+       "escondido",
+       "esconderijo",
+       "casa",
+       "casinha",
+       "buraco",
+       "buracos",
+       "refugio",
+       "proteger",
+       "protege",
+       "protegido",
+       "descansar",
+       "descansa",
+       "dormir",
+       "dorme",
+       "seguro",
+       "seguranca",
+       "toka",
+       "tokas"
+      ],
+      "pista": "Onde se esconde o coelho?"
+     },
+     {
+      "nome": "encontra água",
+      "palavras": [
+       "agua",
+       "aguas",
+       "aguinha",
+       "beber",
+       "bebe",
+       "bebem",
+       "sede"
+      ],
+      "pista": "Além de comer, de que mais precisa um animal para viver?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "buraco do tronco",
+       "buraco no tronco",
+       "insetos das arvores",
+       "coelho come insetos",
+       "coelho comem insetos",
+       "coelho vive nas arvores",
+       "coelho faz o ninho",
+       "coelho tem um ninho",
+       "porque come insetos",
+       "porque come os insetos",
+       "ele come insetos",
+       "ele come os insetos",
+       "coelho come os insetos",
+       "encontra insetos",
+       "tem insetos para comer",
+       "ha insetos para comer",
+       "e come insetos",
+       "e come os insetos",
+       "que come insetos",
+       "coelhos comem insetos"
+      ],
+      "pista": "Isso é o pica-pau. Lê a frase que fala do coelho: o que come e onde se esconde?"
+     },
+     {
+      "palavras": [
+       "coelho e aquatico",
+       "coelho e um animal aquatico",
+       "coelho vive na agua"
+      ],
+      "pista": "O coelho vive em terra. O que encontra ele no campo?"
+     },
+     {
+      "palavras": [
+       "come peixes",
+       "come peixe",
+       "comer peixes",
+       "comer peixe",
+       "comem peixes",
+       "encontra peixes",
+       "encontra peixe",
+       "peixes para comer",
+       "peixe para comer",
+       "come carne",
+       "comer carne",
+       "come outros animais",
+       "comer outros animais",
+       "come animais",
+       "caca animais",
+       "caca outros animais"
+      ],
+      "pista": "O coelho não come peixe nem outros animais. O que come ele no campo?"
+     }
+    ],
+    "exemplos": [
+     "Porque lá tem erva para comer e uma toca para se esconder",
+     "Lá encontra comida e uma toca para se abrigar e se esconder",
+     "Porque come a erva do campo e esconde-se na toca"
+    ],
+    "ajuda": [
+     "Lê a frase que fala do coelho.",
+     "O que está o coelho a comer? E onde se esconde?",
+     "Escreve: \"O coelho vive no campo porque lá encontra…\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "domesticos",
+  "lv": 1,
+  "title": "Animais domésticos e selvagens",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "domesticos",
+  "text": [
+   "A Teresa tem um cão. Todos os dias, dá-lhe comida e água fresca. O cão dorme numa casota, abrigado do frio e da chuva. À tarde, a Teresa e o pai levam-no a passear.",
+   "Hoje foram à veterinária, para o cão levar uma vacina. Na sala de espera estavam também um gato e um periquito.",
+   "\"São animais domésticos: vivem com as pessoas e precisam dos nossos cuidados\", explicou a veterinária. \"A raposa e o javali são selvagens: vivem livres na natureza e arranjam a comida sozinhos.\""
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Onde dorme o cão da Teresa?",
+    "o": [
+     "No sofá da sala",
+     "Numa casota",
+     "Na cama da Teresa"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "Procura a palavra \"dorme\" e lê a frase até ao ponto final."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque foram à veterinária?",
+    "o": [
+     "Para o cão cortar as unhas",
+     "Para comprarem um periquito",
+     "Para o cão levar uma vacina"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o segundo parágrafo.",
+     "Procura a palavra \"veterinária\" e lê a frase até ao fim."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos animais domésticos estavam na sala de espera, contando com o cão da Teresa?",
+    "a": 3,
+    "unit": "animais",
+    "ajuda": [
+     "Lê o segundo parágrafo.",
+     "Pega numa folha e escreve os animais que estavam na sala de espera. Não te esqueças do cão da Teresa.",
+     "Agora conta quantos escreveste."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Qual destes cuidados tem a Teresa com o cão?",
+    "o": [
+     "Leva-o a passear à tarde.",
+     "Dá-lhe banho todos os dias.",
+     "Dá-lhe doces ao lanche."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o primeiro parágrafo. Fala de tudo o que a Teresa faz pelo cão.",
+     "Para cada opção, procura no texto se a Teresa faz isso."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Qual destes animais é selvagem?",
+    "o": [
+     "O gato",
+     "O periquito",
+     "O cão",
+     "O javali"
+    ],
+    "a": 3,
+    "ajuda": [
+     "Lê o que disse a veterinária.",
+     "Para cada animal, pensa: vive com as pessoas ou vive livre na natureza?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Qual é a diferença entre um animal doméstico e um animal selvagem? Explica.",
+    "model": "Um animal doméstico vive com as pessoas e precisa dos nossos cuidados. Um animal selvagem vive livre na natureza e arranja a comida sozinho.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "o doméstico vive com as pessoas e precisa de cuidados",
+      "palavras": [
+       "com as pessoas",
+       "com pessoas",
+       "com os humanos",
+       "com o homem",
+       "com os donos",
+       "com o dono",
+       "com a familia",
+       "com as familias",
+       "perto das pessoas",
+       "junto das pessoas",
+       "ao pe das pessoas",
+       "em casa",
+       "nas casas",
+       "numa casa",
+       "em casas",
+       "na quinta",
+       "nas quintas",
+       "numa quinta",
+       "tem dono",
+       "tem donos",
+       "tem um dono",
+       "cuidados",
+       "cuidado",
+       "cuidamos",
+       "cuidam",
+       "cuida",
+       "cuidar",
+       "tratamos",
+       "tratam",
+       "trata",
+       "tratar",
+       "precisa de nos",
+       "precisam de nos",
+       "precisa das pessoas",
+       "precisam das pessoas",
+       "damos",
+       "estimacao",
+       "com a gente",
+       "connosco",
+       "racao",
+       "lhe damos",
+       "lhes damos",
+       "dentro de casa",
+       "de casa",
+       "com as pesoas",
+       "com pesoas",
+       "da lhe comida",
+       "dao lhe comida",
+       "lhe da comida",
+       "lhes da comida",
+       "lhe dao comida",
+       "lhes dao comida",
+       "da lhe de comer"
+      ],
+      "pista": "Onde vivem os animais domésticos? Quem cuida deles?"
+     },
+     {
+      "nome": "o selvagem vive livre na natureza e arranja a comida sozinho",
+      "palavras": [
+       "natureza",
+       "livre",
+       "livres",
+       "liberdade",
+       "na floresta",
+       "no campo",
+       "no mato",
+       "na selva",
+       "no bosque",
+       "no monte",
+       "sozinhos",
+       "sozinho",
+       "sozinha",
+       "sozinhas",
+       "sem dono",
+       "sem donos",
+       "nao tem dono",
+       "nao tem donos",
+       "ninguem cuida",
+       "ninguem trata",
+       "ninguem lhes da",
+       "ninguem lhe da",
+       "arranjam comida",
+       "arranja comida",
+       "cacam",
+       "procuram comida",
+       "procura comida",
+       "nao vive com as pessoas",
+       "nao vivem com as pessoas",
+       "nao precisa de cuidados",
+       "nao precisam de cuidados",
+       "nao precisa das pessoas",
+       "nao precisam das pessoas",
+       "nao precisa de nos",
+       "nao precisam de nos",
+       "fora de casa"
+      ],
+      "pista": "Onde vivem os animais selvagens? Quem lhes dá a comida?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "domestico vive na natureza",
+       "domesticos vivem na natureza",
+       "domestico vive livre",
+       "domesticos vivem livres",
+       "domestico vive sozinho",
+       "domesticos vivem sozinhos",
+       "domestico arranja a comida sozinho",
+       "domesticos arranjam a comida sozinhos",
+       "selvagem vive com as pessoas",
+       "selvagens vivem com as pessoas",
+       "selvagem vive em casa",
+       "selvagens vivem em casa",
+       "selvagem tem dono",
+       "selvagens tem dono",
+       "selvagens tem donos",
+       "selvagem precisa de cuidados",
+       "selvagens precisam de cuidados",
+       "selvagens precisam dos nossos cuidados",
+       "domestico vive na selva",
+       "domesticos vivem na selva",
+       "domestico vive na floresta",
+       "domesticos vivem na floresta"
+      ],
+      "pista": "Trocaste os dois. Quem vive com as pessoas: o doméstico ou o selvagem?"
+     }
+    ],
+    "exemplos": [
+     "O doméstico vive com as pessoas e o selvagem vive na natureza",
+     "Os domésticos têm dono que cuida deles e os selvagens arranjam a comida sozinhos",
+     "O animal doméstico vive em casa e o selvagem vive livre"
+    ],
+    "ajuda": [
+     "Lê o que explicou a veterinária.",
+     "Onde vive o cão da Teresa? E onde vivem a raposa e o javali? Quem lhes dá a comida?",
+     "Escreve: \"Um animal doméstico… Um animal selvagem…\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arvores",
+  "lv": 1,
+  "title": "As árvores do parque",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "arvores",
+  "text": [
+   "Em novembro, a Filipa e o pai foram ao parque. A Filipa apanhou 8 folhas de carvalho e 5 de castanheiro.",
+   "\"O carvalho e o castanheiro são árvores de folha caduca\", disse o pai. \"No outono, as folhas secam e caem. No inverno, as árvores ficam despidas. Na primavera, nascem folhas novas.\"",
+   "O pinheiro e o sobreiro estavam verdes. São árvores de folha persistente: perdem as folhas aos poucos e nunca ficam despidas.",
+   "As árvores libertam oxigénio, dão sombra no verão e abrigo aos animais. No pinheiro, havia um esquilo."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Que árvores do parque são de folha caduca?",
+    "o": [
+     "O pinheiro e o sobreiro",
+     "O carvalho e o castanheiro",
+     "O sobreiro e o castanheiro"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o que o pai disse.",
+     "Procura as palavras \"folha caduca\". De que árvores fala essa frase?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "No texto, o que quer dizer que as árvores ficam \"despidas\"?",
+    "o": [
+     "Ficam sem folhas",
+     "Ficam sem raízes",
+     "Ficam sem casca"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Procura a palavra \"despidas\" no que disse o pai.",
+     "Lê a frase que vem antes: o que acontece às folhas no outono?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas folhas apanhou a Filipa, ao todo?",
+    "a": 13,
+    "unit": "folhas",
+    "ajuda": [
+     "Procura no primeiro parágrafo quantas folhas de carvalho e quantas folhas de castanheiro a Filipa apanhou.",
+     "Pega numa folha e desenha um risco por cada folha de carvalho. Ao lado, faz um risco por cada folha de castanheiro.",
+     "Agora conta todos os riscos, ou junta os dois números."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O que acontece às folhas do pinheiro e do sobreiro?",
+    "o": [
+     "Caem todas no outono.",
+     "Caem aos poucos.",
+     "Não cai nenhuma."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o terceiro parágrafo.",
+     "Procura as palavras \"perdem as folhas\". Como é que as perdem?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Num dia de muito calor, porque é bom brincar debaixo de uma árvore?",
+    "o": [
+     "Porque tem folhas secas.",
+     "Porque dá castanhas.",
+     "Porque dá sombra."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o último parágrafo.",
+     "O que dão as árvores no verão, quando está calor?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Em janeiro, o castanheiro do parque estava sem uma única folha. A Filipa pensou que ele tinha morrido. Explica porque é que ela está enganada.",
+    "model": "O castanheiro não morreu. É uma árvore de folha caduca: perde as folhas no outono e fica despido no inverno. Na primavera, nascem folhas novas.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "é de folha caduca: perde as folhas no outono e fica despido no inverno",
+      "palavras": [
+       "caduca",
+       "caducas",
+       "caduco",
+       "caducos",
+       "folha caduca",
+       "perde as folhas",
+       "perdem as folhas",
+       "perdeu as folhas",
+       "perderam as folhas",
+       "perde folhas",
+       "perdeu folhas",
+       "perder as folhas",
+       "perder folhas",
+       "perde a folha",
+       "perde todas as folhas",
+       "perdeu todas as folhas",
+       "deixa cair as folhas",
+       "deixou cair as folhas",
+       "deixam cair as folhas",
+       "as folhas caem",
+       "as folhas cairam",
+       "as folhas caiem",
+       "as folhas caiam",
+       "folhas caem",
+       "folhas cairam",
+       "folhas caiem",
+       "caem as folhas",
+       "cairam as folhas",
+       "caiem as folhas",
+       "caiu as folhas",
+       "cairam lhe as folhas",
+       "caem lhe as folhas",
+       "as folhas secam",
+       "as folhas secaram",
+       "folhas secaram",
+       "fica sem folhas",
+       "ficam sem folhas",
+       "ficou sem folhas",
+       "ficar sem folhas",
+       "fica sem as folhas",
+       "ficou sem as folhas",
+       "esta sem folhas porque",
+       "despido",
+       "despida",
+       "despidos",
+       "despidas",
+       "no inverno fica",
+       "no inverno ficam",
+       "no inverno nao tem folhas",
+       "no inverno nao tem",
+       "no inverno esta sem",
+       "no inverno nao ha folhas",
+       "inverno nao tem folhas",
+       "descansa",
+       "descansar",
+       "descansam",
+       "a descansar",
+       "repouso",
+       "a dormir",
+       "esta a dormir",
+       "dorme no inverno",
+       "dormir no inverno",
+       "adormecido",
+       "adormecida",
+       "ficarem sem folhas",
+       "fique sem folhas",
+       "ficasse sem folhas",
+       "sem folhas no inverno",
+       "por causa do inverno",
+       "porque e inverno",
+       "por ser inverno",
+       "estamos no inverno",
+       "porque era inverno",
+       "era inverno",
+       "caem",
+       "caiem",
+       "cairam",
+       "caiam",
+       "perde"
+      ],
+      "pista": "Que tipo de árvore é o castanheiro? O que lhe acontece no outono e no inverno?"
+     },
+     {
+      "nome": "não morreu: na primavera nascem folhas novas",
+      "palavras": [
+       "primavera",
+       "primaveras",
+       "folhas novas",
+       "folha nova",
+       "novas folhas",
+       "nova folha",
+       "folhas nascem",
+       "folhas vao nascer",
+       "folhas voltam",
+       "folhas crescem",
+       "folhas vao crescer",
+       "nascem folhas",
+       "nascem as folhas",
+       "nascer folhas",
+       "nascer as folhas",
+       "nasce folhas",
+       "nascem outras folhas",
+       "nascer outras folhas",
+       "crescem folhas",
+       "crescem as folhas",
+       "crescer folhas",
+       "crescer as folhas",
+       "cresce folhas",
+       "crescem outras folhas",
+       "outras folhas",
+       "vai ter folhas",
+       "vai voltar a ter folhas",
+       "volta a ter folhas",
+       "voltar a ter folhas",
+       "vai ganhar folhas",
+       "ganha folhas",
+       "ganhar folhas",
+       "folhas outra vez",
+       "folhas de novo",
+       "voltam as folhas",
+       "volta a ficar com folhas",
+       "vai ficar com folhas",
+       "fica com folhas outra vez",
+       "rebentos",
+       "rebenta",
+       "outra vez",
+       "de novo",
+       "voltam a nascer",
+       "voltam a crescer",
+       "volta a nascer",
+       "volta a crescer",
+       "voltar a nascer",
+       "voltar a crescer",
+       "depois crescem",
+       "depois nascem",
+       "depois voltam",
+       "todos os invernos",
+       "mas esta vivo",
+       "mas esta viva",
+       "mas continua vivo",
+       "mas continua viva",
+       "mas nao morreu",
+       "mas nao esta morto",
+       "nao quer dizer que morreu",
+       "nao quer dizer que esta morto",
+       "nao significa que morreu",
+       "nao significa que esta morto",
+       "mas estao vivas",
+       "mas estao vivos",
+       "como todos os anos",
+       "folhas todos os anos",
+       "todos os anos perde",
+       "todos os anos fica",
+       "todos os anos as folhas",
+       "acontece todos os anos",
+       "todos os outonos"
+      ],
+      "pista": "E depois do inverno, o que acontece ao castanheiro?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "castanheiro e de folha persistente",
+       "porque e de folha persistente",
+       "ele e de folha persistente",
+       "castanheiro e persistente",
+       "porque e persistente",
+       "ele e persistente"
+      ],
+      "pista": "O castanheiro não é de folha persistente. Lê outra vez o que o pai disse sobre o carvalho e o castanheiro."
+     },
+     {
+      "palavras": [
+       "nunca perde as folhas",
+       "nunca perdem as folhas",
+       "nunca perdeu as folhas",
+       "nao perde as folhas no",
+       "nao perdem as folhas no",
+       "nunca fica despido",
+       "nunca fica sem folhas",
+       "perde as folhas aos poucos",
+       "perdem as folhas aos poucos"
+      ],
+      "pista": "Isso acontece ao pinheiro e ao sobreiro, que são de folha persistente. E ao castanheiro, o que acontece no outono?"
+     },
+     {
+      "palavras": [
+       "caem na primavera",
+       "caiem na primavera",
+       "caem no verao",
+       "caiem no verao",
+       "cai na primavera",
+       "cai no verao",
+       "na primavera caem",
+       "na primavera as folhas caem",
+       "perde as folhas na primavera",
+       "perde as folhas no verao",
+       "perdem as folhas na primavera",
+       "perdem as folhas no verao",
+       "nascem no inverno",
+       "nascem no outono",
+       "nascem no verao",
+       "folhas novas no inverno",
+       "folhas novas no outono",
+       "folhas novas no verao",
+       "no inverno nascem",
+       "no outono nascem",
+       "no outono as folhas nascem",
+       "no inverno crescem",
+       "no outono crescem",
+       "no inverno vai ter folhas",
+       "no inverno volta a ter"
+      ],
+      "pista": "Lê outra vez o que disse o pai: em que estação caem as folhas? E em que estação nascem as folhas novas?"
+     },
+     {
+      "palavras": [
+       "e morreu",
+       "porque morreu",
+       "ja morreu",
+       "morreu mesmo",
+       "morreu de frio",
+       "ele esta morto",
+       "castanheiro esta morto",
+       "esta mesmo morto",
+       "morrem no inverno",
+       "morre no inverno",
+       "porque o castanheiro morreu",
+       "porque a arvore morreu",
+       "porque ele morreu",
+       "porque o castanheiro esta morto",
+       "porque a arvore esta morta",
+       "porque ele esta morto"
+      ],
+      "pista": "O castanheiro não morreu! O que acontece às árvores de folha caduca no inverno? E na primavera?"
+     },
+     {
+      "palavras": [
+       "nunca mais nascem",
+       "nunca mais crescem",
+       "nunca mais voltam",
+       "nunca mais vai ter folhas",
+       "nunca mais tem folhas",
+       "nunca mais ganha folhas",
+       "nao voltam a nascer",
+       "nao voltam a crescer",
+       "nao volta a ter folhas",
+       "nao vai voltar a ter folhas",
+       "nao nascem mais",
+       "nao crescem mais"
+      ],
+      "pista": "Lê outra vez o que disse o pai. O que acontece ao castanheiro na primavera?"
+     }
+    ],
+    "exemplos": [
+     "É de folha caduca, perde as folhas no outono e na primavera nascem folhas novas",
+     "O castanheiro está só a descansar no inverno e na primavera vai ter folhas outra vez",
+     "Porque no outono as folhas caem e na primavera voltam a nascer"
+    ],
+    "ajuda": [
+     "Lê outra vez o que o pai disse sobre o carvalho e o castanheiro.",
+     "Que tipo de folha tem o castanheiro? O que acontece a estas árvores no outono e no inverno?",
+     "E na primavera, o que acontece? Escreve: \"A Filipa está enganada porque...\""
+    ]
+   }
+  ]
+ },
+ {
   "id": "respirar",
   "lv": 2,
   "title": "Ar para dentro, ar para fora",
@@ -12504,6 +13731,1245 @@
      "Lê outra vez onde ficou o vaso 2.",
      "O que tinha o vaso 3 que o vaso 2 não tinha?",
      "Lê o que a Mariana leu no livro: o que é que as plantas não conseguem fazer sem luz?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alimentacao",
+  "lv": 2,
+  "title": "A roda dos alimentos",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "alimentacao",
+  "text": [
+   "Na escola, uma nutricionista mostrou à turma do Rafael a Roda dos Alimentos. Tem 7 grupos: cereais e tubérculos; hortícolas; fruta; laticínios; carne, pescado e ovos; leguminosas; gorduras e óleos. No centro está a água.",
+   "\"Cada grupo dá ao corpo coisas diferentes, e o corpo precisa de todas. Por isso, comemos de todos os grupos. E quanto maior é o grupo, mais comemos dele. O maior é o dos cereais e tubérculos, como o pão e a batata. O mais pequeno é o das gorduras, como o azeite. Os laticínios são o leite, o queijo e o iogurte.\"",
+   "O Rafael às vezes não tomava o pequeno-almoço. \"O pequeno-almoço dá energia para a manhã\", disse ela. No dia seguinte, ele comeu pão com queijo e uma laranja e bebeu leite."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "De que grupo devemos comer mais?",
+    "o": [
+     "Das gorduras e dos óleos",
+     "Dos cereais e tubérculos",
+     "Do leite, queijo e iogurte"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o segundo parágrafo.",
+     "Procura as palavras \"quanto maior é o grupo\". Depois vê qual é o grupo maior."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Qual destas frases está de acordo com a roda?",
+    "o": [
+     "Devemos comer mais azeite do que pão.",
+     "Devemos comer só do grupo maior.",
+     "Devemos comer mais pão do que azeite."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Procura no texto o grupo do pão e o grupo do azeite. Qual é o maior? Qual é o mais pequeno?",
+     "Lê outra vez: quanto maior é o grupo, mais ou menos comemos dele?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "No dia seguinte, ao pequeno-almoço, de quantos grupos diferentes da roda comeu o Rafael? Escreve só o número.",
+    "a": 3,
+    "unit": "grupos",
+    "ajuda": [
+     "Lê a última frase do texto e escreve numa folha tudo o que o Rafael comeu e bebeu.",
+     "Ao lado de cada alimento, escreve o grupo da roda a que pertence. Procura no segundo parágrafo os exemplos de cada grupo.",
+     "Cuidado: dois alimentos podem ser do mesmo grupo. Conta os grupos diferentes, e não os alimentos."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Qual destes almoços tem alimentos de mais grupos da roda?",
+    "o": [
+     "Peixe, arroz, cenoura e pera",
+     "Pão, arroz, massa e batata",
+     "Bife, ovo, frango e fiambre"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê a lista dos 7 grupos no primeiro parágrafo.",
+     "Pega numa folha. Para cada almoço, escreve o grupo de cada alimento.",
+     "Vê em que almoço há mais grupos diferentes."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que o Rafael deve tomar o pequeno-almoço?",
+    "o": [
+     "Para não ter de almoçar",
+     "Para ter energia de manhã",
+     "Para dormir melhor à noite"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o último parágrafo.",
+     "Procura a palavra \"pequeno-almoço\" no que diz a nutricionista."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "O Rafael perguntou se podia comer só pão e batatas, porque são do grupo maior. A nutricionista disse que não. Explica porquê.",
+    "model": "Porque cada grupo dá ao corpo coisas diferentes e o corpo precisa de todas. Só com pão e batatas faltavam as coisas dos outros grupos.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "temos de comer de todos os grupos",
+      "palavras": [
+       "todos os grupos",
+       "os grupos todos",
+       "outros grupos",
+       "outro grupo",
+       "cada grupo",
+       "varios grupos",
+       "mais grupos",
+       "mesmo grupo",
+       "so um grupo",
+       "so de um grupo",
+       "um so grupo",
+       "de tudo",
+       "comer tudo",
+       "variado",
+       "variada",
+       "variar",
+       "fruta",
+       "frutas",
+       "legumes",
+       "horticolas",
+       "hortalicas",
+       "sopa",
+       "peixe",
+       "pescado",
+       "carne",
+       "ovos",
+       "leite",
+       "laticinios",
+       "queijo",
+       "iogurte",
+       "feijao",
+       "grao",
+       "leguminosas",
+       "batata nao tem",
+       "batatas nao tem",
+       "pao nao tem"
+      ],
+      "pista": "O pão e a batata são só de um grupo. E os outros grupos?"
+     },
+     {
+      "nome": "cada grupo dá coisas diferentes e o corpo precisa de todas",
+      "palavras": [
+       "diferentes",
+       "diferente",
+       "precisa",
+       "precisamos",
+       "precisam",
+       "necessita",
+       "falta",
+       "faltam",
+       "faltar",
+       "faltava",
+       "faltavam",
+       "nutrientes",
+       "vitaminas",
+       "vitamina",
+       "proteinas",
+       "minerais",
+       "nao tem tudo",
+       "nao da tudo",
+       "nao dao tudo",
+       "nao tem todas",
+       "nao tem as coisas",
+       "nao chega",
+       "nao chegam",
+       "nao e suficiente",
+       "nao sao suficientes",
+       "saude",
+       "saudavel",
+       "saudaveis",
+       "crescer",
+       "cresce",
+       "doente",
+       "doentes"
+      ],
+      "pista": "O que dá cada grupo ao corpo? Lê o que a nutricionista disse no princípio do segundo parágrafo."
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "porque sao do grupo mais pequeno",
+       "porque estao no grupo mais pequeno",
+       "porque pertencem ao grupo mais pequeno",
+       "porque sao do grupo menor",
+       "batatas sao do grupo mais pequeno",
+       "batata e do grupo mais pequeno",
+       "pao e do grupo mais pequeno",
+       "pao e a batata sao do grupo mais pequeno",
+       "pao e as batatas sao do grupo mais pequeno"
+      ],
+      "pista": "O pão e a batata são do grupo maior. Mas o corpo precisa só desse grupo?"
+     },
+     {
+      "palavras": [
+       "porque o pao e a batata nao sao saudaveis",
+       "porque o pao e as batatas nao sao saudaveis",
+       "porque pao e batatas nao sao saudaveis",
+       "porque pao e batata nao sao saudaveis",
+       "porque o pao e a batata nao e saudavel",
+       "porque o pao e as batatas nao e saudavel",
+       "porque o pao e a batata fazem mal",
+       "porque o pao e as batatas fazem mal",
+       "porque pao e batatas fazem mal",
+       "porque pao e batata fazem mal",
+       "porque as batatas fazem mal",
+       "porque a batata faz mal",
+       "pao e a batata sao maus",
+       "pao e as batatas sao maus",
+       "pao e a batata nao sao bons",
+       "pao e as batatas nao sao bons",
+       "batata nao tem nada de bom",
+       "batatas nao tem nada de bom",
+       "pao nao tem nada de bom",
+       "por que o pao e a batata nao sao saudaveis",
+       "por que o pao e as batatas nao sao saudaveis"
+      ],
+      "pista": "O pão e a batata fazem bem, são do grupo maior! Mas chegam sozinhos? O que dá cada grupo ao corpo?"
+     }
+    ],
+    "exemplos": [
+     "Porque cada grupo dá coisas diferentes ao corpo e ele precisa de todas",
+     "Porque se só comer pão e batatas faltam as coisas dos outros grupos",
+     "Porque o corpo precisa também de fruta, legumes, leite e peixe"
+    ],
+    "ajuda": [
+     "Lê o que a nutricionista explica no princípio do segundo parágrafo.",
+     "O que dá cada grupo ao corpo? E de quantos grupos precisa o corpo?",
+     "Escreve: \"Não pode comer só pão e batatas porque…\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sono",
+  "lv": 2,
+  "title": "Dormir e mexer",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "sono",
+  "text": [
+   "Na consulta, a médica de família perguntou ao Bernardo como dormia. \"Nos dias de escola, durmo das 21h30 às 7h30\", respondeu ele. \"Mas ontem joguei no tablet até tarde e só adormeci às 23h30. Hoje acordei às 7h30, cheio de sono.\"",
+   "\"Na tua idade, deves dormir cerca de 10 horas\", disse a médica. \"A dormir, o corpo descansa e cresce, e o cérebro guarda o que aprendeste. Desliga os ecrãs uma hora antes de ires para a cama, porque a luz deles tira o sono.\"",
+   "\"E mexe-te pelo menos uma hora por dia: corre, salta, anda de bicicleta. Brincar ao ar livre, no parque ou no campo, faz bem ao corpo e à cabeça.\"",
+   "Nessa noite, o Bernardo deixou o tablet na sala e adormeceu cedo."
+  ],
+  "qs": [
+   {
+    "t": "num",
+    "q": "Na noite em que jogou no tablet, quantas horas dormiu o Bernardo?",
+    "a": 8,
+    "unit": "horas",
+    "ajuda": [
+     "Procura no texto a que horas o Bernardo adormeceu nessa noite e a que horas acordou.",
+     "Pega numa folha e conta de hora em hora: 23h30, 0h30, 1h30… até chegares às 7h30.",
+     "Cada salto é uma hora. Conta os saltos que deste."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas horas de sono faltaram ao Bernardo nessa noite, para dormir o que a médica aconselha? Escreve só esse número.",
+    "a": 2,
+    "unit": "horas",
+    "ajuda": [
+     "Procura quantas horas a médica diz que o Bernardo deve dormir.",
+     "Usa o número de horas que ele dormiu nessa noite (é a pergunta anterior).",
+     "Tira as horas que ele dormiu às horas que devia dormir."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Nos dias de escola, o Bernardo dorme…",
+    "o": [
+     "menos horas do que a médica aconselha.",
+     "as horas que a médica aconselha.",
+     "mais horas do que a médica aconselha."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Procura a que horas o Bernardo adormece e acorda nos dias de escola.",
+     "Conta as horas de sono, de hora em hora, desde as 21h30 até às 7h30.",
+     "Compara com as horas que a médica aconselha."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que a médica disse para desligar os ecrãs uma hora antes de ir para a cama?",
+    "o": [
+     "Porque a luz deles tira o sono",
+     "Porque gastam muita eletricidade",
+     "Porque fazem barulho de noite"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o segundo parágrafo.",
+     "Procura a palavra \"ecrãs\" e lê a frase até ao fim."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Qual destas tardes segue melhor os conselhos da médica?",
+    "o": [
+     "Jogar três horas no telemóvel",
+     "Ver desenhos animados no sofá",
+     "Andar de bicicleta no parque"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o terceiro parágrafo.",
+     "O que aconselha a médica para fazer durante o dia? Procura isso nas opções."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "A médica disse que o Bernardo precisa de dormir bem. Explica porque é que dormir é importante para o corpo e para o cérebro.",
+    "model": "Porque, a dormir, o corpo descansa e cresce, e o cérebro guarda o que aprendemos.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "o corpo descansa e cresce",
+      "palavras": [
+       "descansa",
+       "descansar",
+       "descansamos",
+       "descanso",
+       "descansado",
+       "descansada",
+       "repousa",
+       "repousar",
+       "repouso",
+       "cresce",
+       "crescer",
+       "crescemos",
+       "cresca",
+       "recupera",
+       "recuperar",
+       "energia",
+       "energias",
+       "forcas",
+       "forte",
+       "fortes",
+       "cansado",
+       "cansada",
+       "cansados",
+       "cansadas",
+       "cansaco"
+      ],
+      "pista": "O que acontece ao corpo enquanto dormimos? Lê o que disse a médica."
+     },
+     {
+      "nome": "o cérebro guarda o que aprendemos",
+      "palavras": [
+       "guarda",
+       "guardar",
+       "guardamos",
+       "guardou",
+       "aprende",
+       "aprender",
+       "aprendemos",
+       "aprendeste",
+       "aprendeu",
+       "aprendido",
+       "aprendizagem",
+       "memoria",
+       "lembrar",
+       "lembramos",
+       "atencao",
+       "atento",
+       "atenta",
+       "concentrar",
+       "concentrado",
+       "concentracao",
+       "pensar",
+       "pensamos",
+       "raciocinar",
+       "arruma",
+       "arrumar",
+       "organiza",
+       "organizar",
+       "estudar",
+       "mal disposto",
+       "mal disposta",
+       "mau humor",
+       "irritado",
+       "irritada",
+       "rabugento",
+       "rabugenta"
+      ],
+      "pista": "E o cérebro? O que faz ele com o que aprendeste, enquanto dormes?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "cerebro desliga",
+       "cerebro desliga se",
+       "cerebro fica desligado",
+       "cerebro esta desligado",
+       "cerebro apaga",
+       "cerebro apaga se",
+       "cerebro para de trabalhar",
+       "cerebro deixa de trabalhar",
+       "cerebro nao faz nada",
+       "cerebro fica parado",
+       "cerebro nao pensa",
+       "cerebro nao trabalha",
+       "cerebro nao funciona",
+       "cerebro tambem nao faz nada",
+       "cerebro dorme e nao faz nada",
+       "cerebro tambem dorme e nao faz nada",
+       "cerebro descansa e nao faz nada",
+       "cerebro tambem descansa e nao faz nada",
+       "cerebro dorme e nao pensa",
+       "cerebro tambem dorme e nao pensa",
+       "cerebro tambem nao pensa",
+       "cerebro tambem nao trabalha",
+       "cerebro tambem desliga",
+       "cerebro tambem se desliga",
+       "cerebro tambem fica desligado",
+       "cerebro tambem fica parado",
+       "cerebro tambem para de trabalhar",
+       "cerebro tambem para de pensar"
+      ],
+      "pista": "O cérebro não se desliga quando dormimos. O que faz ele com o que aprendeste?"
+     }
+    ],
+    "exemplos": [
+     "Para o corpo descansar e o cérebro guardar o que aprendemos",
+     "Porque a dormir o corpo descansa e cresce e o cérebro guarda as coisas",
+     "Para crescer e para nos lembrarmos do que aprendemos na escola"
+    ],
+    "ajuda": [
+     "Lê o que a médica diz no segundo parágrafo.",
+     "Procura as palavras \"A dormir\". O que acontece ao corpo? E ao cérebro?",
+     "Escreve: \"Dormir é importante porque o corpo… e o cérebro…\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metamorfose",
+  "lv": 2,
+  "title": "Da lagarta à borboleta",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "metamorfose",
+  "text": [
+   "Na primavera, o Xavier encontrou uns ovinhos amarelos debaixo de uma folha de couve, na horta da mãe. \"São ovos de borboleta-da-couve\", disse ela.",
+   "Uma semana depois, saíram dos ovos lagartas pequeninas, sem asas, que não se pareciam nada com uma borboleta. Durante três semanas, comeram folhas de couve sem parar e cresceram muito.",
+   "Depois, as lagartas subiram ao muro, prenderam-se com fios de seda e transformaram-se em crisálidas, duras e quietas. Lá dentro, o corpo estava a mudar.",
+   "Duas semanas mais tarde, as crisálidas abriram-se e saíram borboletas brancas, com asas. \"Ovo, lagarta, crisálida e borboleta. A estas mudanças de forma chama-se metamorfose\", explicou a mãe.",
+   "\"E as lagartixas do muro?\", perguntou o Xavier. \"Também nascem de ovos, mas já saem parecidas com os pais, só que mais pequenas.\""
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Onde estavam os ovos que o Xavier encontrou?",
+    "o": [
+     "Agarrados ao muro do quintal",
+     "Debaixo de uma folha de couve",
+     "Dentro de uma crisálida"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "Procura a palavra \"ovinhos\" e lê a frase até ao ponto final."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O que estava a acontecer dentro das crisálidas?",
+    "o": [
+     "A lagarta dormia e não mudava.",
+     "O corpo estava a mudar.",
+     "Nasciam ovos pequeninos."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Procura a palavra \"crisálidas\" no terceiro parágrafo.",
+     "Lê a frase que vem logo a seguir."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas semanas passaram desde que o Xavier encontrou os ovos até saírem as borboletas?",
+    "a": 6,
+    "unit": "semanas",
+    "ajuda": [
+     "Procura no texto as palavras \"semana\" e \"semanas\". Aparecem em três sítios.",
+     "Pega numa folha e escreve quanto tempo passou em cada parte: até saírem as lagartas, enquanto comiam e dentro da crisálida.",
+     "Agora junta os três tempos."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque será que a borboleta pôs os ovos numa folha de couve?",
+    "o": [
+     "Para as lagartas terem logo comida",
+     "Para os ovos ficarem mais bonitos",
+     "Para o Xavier os conseguir ver"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o segundo parágrafo. O que fizeram as lagartas durante três semanas?",
+     "Agora pensa: porque é bom uma lagarta nascer em cima de uma couve?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Em que é que a lagartixa é diferente da borboleta?",
+    "o": [
+     "Nasce da barriga da mãe.",
+     "Muda de forma ao crescer.",
+     "Nasce parecida com os pais."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o último parágrafo. O que disse a mãe sobre as lagartixas?",
+     "Agora pensa na lagarta: quando saiu do ovo, era parecida com a borboleta?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica, por ordem, o que acontece desde o ovo até à borboleta.",
+    "model": "Do ovo sai uma lagarta, que come muitas folhas e cresce. Depois, a lagarta transforma-se numa crisálida e, lá dentro, o corpo muda. Por fim, da crisálida sai a borboleta.",
+    "minimo": 3,
+    "conceitos": [
+     {
+      "nome": "do ovo sai uma lagarta",
+      "essencial": true,
+      "palavras": [
+       "lagartas",
+       "lagartinhas",
+       "larva",
+       "larvas",
+       "bichinho",
+       "bichinhos",
+       "largata",
+       "largatas",
+       "minhoca",
+       "minhocas",
+       "bicho",
+       "bichos"
+      ],
+      "pista": "O que sai primeiro do ovo? Lê o segundo parágrafo."
+     },
+     {
+      "nome": "a lagarta come e cresce",
+      "palavras": [
+       "come",
+       "comem",
+       "comer",
+       "comeu",
+       "comeram",
+       "comia",
+       "comiam",
+       "cresce",
+       "crescem",
+       "crescer",
+       "cresceu",
+       "cresceram",
+       "engorda",
+       "engordam",
+       "engordou",
+       "folhas",
+       "couve",
+       "couves",
+       "alimenta",
+       "alimentam"
+      ],
+      "pista": "O que faz a lagarta durante três semanas?"
+     },
+     {
+      "nome": "a lagarta transforma-se em crisálida",
+      "palavras": [
+       "crisalida",
+       "crisalidas",
+       "crisalia",
+       "crisalide",
+       "crizalida",
+       "casca dura",
+       "fios de seda",
+       "fio de seda",
+       "prende se",
+       "prendeu se",
+       "prenderam se"
+      ],
+      "pista": "Em que se transforma a lagarta, no muro?"
+     },
+     {
+      "nome": "da crisálida sai a borboleta",
+      "palavras": [
+       "sai a borboleta",
+       "sai uma borboleta",
+       "saem as borboletas",
+       "saem borboletas",
+       "sai borboleta",
+       "saiu a borboleta",
+       "saiu uma borboleta",
+       "sairam as borboletas",
+       "sairam borboletas",
+       "nasce a borboleta",
+       "nasce uma borboleta",
+       "nascem as borboletas",
+       "nascem borboletas",
+       "vira borboleta",
+       "vira uma borboleta",
+       "viram borboletas",
+       "fica borboleta",
+       "fica uma borboleta",
+       "ficam borboletas",
+       "em borboleta",
+       "numa borboleta",
+       "em borboletas",
+       "crisalida borboleta",
+       "crisalida e borboleta",
+       "crisalida e depois borboleta",
+       "depois borboleta",
+       "depois a borboleta",
+       "depois uma borboleta",
+       "depois e borboleta",
+       "por fim borboleta",
+       "por fim a borboleta",
+       "por fim uma borboleta",
+       "no fim borboleta",
+       "no fim a borboleta",
+       "no fim uma borboleta",
+       "finalmente a borboleta",
+       "finalmente borboleta",
+       "e borboleta",
+       "e a borboleta",
+       "abre se",
+       "abriu se",
+       "abriram se",
+       "ganha asas",
+       "ganham asas",
+       "com asas"
+      ],
+      "pista": "E no fim, o que sai da crisálida?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "ovo sai uma borboleta",
+       "ovo sai a borboleta",
+       "ovo sai logo a borboleta",
+       "ovo nasce uma borboleta",
+       "ovo nasce a borboleta",
+       "ovo vira borboleta",
+       "ovo vira uma borboleta",
+       "ovo transforma se em borboleta",
+       "ovo transforma se numa borboleta",
+       "ovo sai logo uma borboleta",
+       "ovo nasce logo uma borboleta",
+       "ovo nasce logo a borboleta"
+      ],
+      "pista": "Do ovo ainda não sai a borboleta. O que sai primeiro do ovo?"
+     },
+     {
+      "palavras": [
+       "ovo vira crisalida",
+       "ovo vira uma crisalida",
+       "ovo transforma se em crisalida",
+       "ovo transforma se numa crisalida",
+       "ovo sai uma crisalida",
+       "ovo sai a crisalida",
+       "ovo crisalida lagarta",
+       "crisalida vira lagarta",
+       "crisalida vira uma lagarta",
+       "crisalida transforma se em lagarta",
+       "crisalida transforma se numa lagarta",
+       "crisalida sai a lagarta",
+       "crisalida sai uma lagarta",
+       "crisalida nasce a lagarta",
+       "crisalida nasce uma lagarta",
+       "borboleta vira lagarta",
+       "borboleta vira uma lagarta",
+       "borboleta transforma se em lagarta",
+       "borboleta transforma se numa lagarta",
+       "borboleta vira crisalida",
+       "borboleta transforma se em crisalida",
+       "crisalida depois lagarta",
+       "crisalida depois a lagarta",
+       "crisalida depois uma lagarta",
+       "crisalida e depois lagarta",
+       "crisalida e depois a lagarta",
+       "crisalida e depois uma lagarta",
+       "borboleta e depois a crisalida",
+       "borboleta depois a crisalida",
+       "borboleta e depois crisalida",
+       "borboleta depois crisalida",
+       "ovo borboleta",
+       "ovo depois a borboleta",
+       "ovo depois borboleta",
+       "ovo e depois a borboleta",
+       "ovo e depois borboleta",
+       "borboleta depois a lagarta",
+       "borboleta depois lagarta",
+       "borboleta e depois a lagarta",
+       "borboleta e depois lagarta",
+       "lagarta borboleta crisalida",
+       "lagarta borboleta e crisalida",
+       "lagarta borboleta e a crisalida",
+       "lagarta e borboleta e crisalida",
+       "borboleta e por fim a crisalida",
+       "borboleta e por fim crisalida",
+       "borboleta e no fim a crisalida"
+      ],
+      "pista": "Trocaste a ordem. O que sai do ovo? E em que se transforma depois?"
+     },
+     {
+      "palavras": [
+       "lagarta poe ovos",
+       "lagartas poem ovos",
+       "lagarta pos ovos",
+       "lagarta poe os ovos",
+       "lagartas poem os ovos",
+       "crisalida poe ovos",
+       "crisalida come",
+       "crisalidas comem",
+       "crisalida comia",
+       "borboleta come folhas",
+       "borboletas comem folhas",
+       "borboleta come as folhas",
+       "borboletas comem as folhas",
+       "borboleta come couve",
+       "borboletas comem couves",
+       "borboleta come a couve",
+       "borboletas comem as couves"
+      ],
+      "pista": "Cuidado com quem faz o quê: a borboleta põe os ovos, a lagarta come as folhas e a crisálida fica quieta."
+     },
+     {
+      "palavras": [
+       "crisalida lagartixa",
+       "crisalida e lagartixa",
+       "crisalida lagarta",
+       "crisalida e lagarta"
+      ],
+      "pista": "Depois da crisálida não vem a lagarta nem a lagartixa. O que sai da crisálida?"
+     }
+    ],
+    "exemplos": [
+     "Primeiro sai uma lagarta, come muito, transforma-se em crisálida e no fim é borboleta",
+     "Primeiro o ovo, depois a lagarta, depois a crisálida e por fim a borboleta",
+     "A lagarta come folhas, faz uma crisálida e de lá sai a borboleta"
+    ],
+    "ajuda": [
+     "Lê o texto do princípio ao fim. Os parágrafos contam as mudanças pela ordem.",
+     "Pega numa folha e desenha quatro caixas seguidas. Escreve em cada uma uma fase da vida da borboleta, pela ordem do texto.",
+     "Agora escreve uma frase com as caixas por ordem: \"Do ovo sai… Depois… Por fim…\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "comemos",
+  "lv": 2,
+  "title": "As plantas que comemos",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "comemos",
+  "text": [
+   "No sábado, o André foi ao mercado com a mãe. Compraram cenouras, batatas, espargos, alface, uma couve-flor, tomates, feijão e grão.",
+   "Em casa, a mãe propôs um jogo: \"Todos estes alimentos vêm de plantas. Que parte da planta comemos em cada um?\"",
+   "Da cenoura comemos a raiz e do espargo comemos o caule. Da alface comemos as folhas e da couve-flor, as flores ainda fechadas. O tomate é um fruto: nasce da flor e tem as sementes lá dentro. O feijão e o grão são sementes.",
+   "\"A batata é uma raiz, porque cresce debaixo da terra!\", disse o André. \"Não é\", respondeu a mãe. \"A batata é um caule. Vês estes olhos? De cada olho pode nascer um rebento, que é um caule novo.\""
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "De qual destes alimentos comemos as folhas?",
+    "o": [
+     "Da cenoura",
+     "Do espargo",
+     "Da alface"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o terceiro parágrafo.",
+     "Procura a palavra \"folhas\". De que alimento fala essa frase?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "A mãe abriu um pimento e viu sementes lá dentro. Que parte da planta é o pimento?",
+    "o": [
+     "O fruto",
+     "A flor",
+     "O caule"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê a frase sobre o tomate.",
+     "Porque é que o tomate é um fruto? O pimento também é assim?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Cada alimento que compraram é uma parte da planta. De quantas partes diferentes da planta são esses alimentos? Escreve só esse número.",
+    "a": 6,
+    "unit": "partes",
+    "ajuda": [
+     "Pega numa folha e escreve os 8 alimentos que compraram, um por linha.",
+     "Ao lado de cada alimento, escreve a parte da planta que é. Não te esqueças do que a mãe disse sobre a batata!",
+     "Agora conta as partes diferentes. Se uma parte aparece mais do que uma vez, conta-a só uma vez."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Na sopa do jantar, a mãe pôs cenoura e espargos. Que partes da planta estavam na sopa?",
+    "o": [
+     "Raiz e folhas",
+     "Raiz e caule",
+     "Flor e caule"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Procura no texto que parte da planta é a cenoura.",
+     "Agora procura que parte da planta é o espargo."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "As ervilhas crescem dentro de uma vagem, que nasce da flor. Que parte da planta são as ervilhas?",
+    "o": [
+     "Raízes",
+     "Folhas",
+     "Sementes"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê a frase sobre o tomate. O tomate também nasce da flor.",
+     "A vagem nasce da flor, como o tomate. Que parte da planta é a vagem? E o que tem ela lá dentro?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "O André pensava que a batata era uma raiz, porque cresce debaixo da terra. Explica como é que se sabe que a batata é um caule.",
+    "model": "A batata tem olhos, e de cada olho pode nascer um rebento, que é um caule novo. É por isso que se sabe que a batata é um caule.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "tem olhos",
+      "palavras": [
+       "olhos",
+       "olhinhos",
+       "olho",
+       "olhinho",
+       "gomos",
+       "gomo"
+      ],
+      "pista": "O que mostrou a mãe na batata?"
+     },
+     {
+      "nome": "de cada olho nasce um rebento, um caule novo",
+      "palavras": [
+       "rebento",
+       "rebentos",
+       "rebentar",
+       "rebenta",
+       "rebentam",
+       "grelo",
+       "grelos",
+       "grela",
+       "grelar",
+       "grelam",
+       "grelou",
+       "caule novo",
+       "caules novos",
+       "novo caule",
+       "novos caules",
+       "planta nova",
+       "plantas novas",
+       "nova planta",
+       "novas plantas",
+       "batateira nova",
+       "nasce um",
+       "nascem uns",
+       "nascer um",
+       "pode nascer",
+       "podem nascer",
+       "nasce uma",
+       "brota",
+       "brotam",
+       "brotar",
+       "crescem caules",
+       "cresce um caule",
+       "sai um caule",
+       "saem caules",
+       "nasce um caule",
+       "nascem caules",
+       "sai um rebento",
+       "saem rebentos",
+       "folhas novas",
+       "nascer caules",
+       "nascer um caule",
+       "nascer caule",
+       "fazem nascer",
+       "faz nascer",
+       "pes de batata",
+       "pe de batata",
+       "batateira",
+       "batateiras"
+      ],
+      "pista": "O que pode nascer de cada olho da batata?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "batata e uma raiz",
+       "batata e raiz",
+       "batata e a raiz"
+      ],
+      "pista": "A batata não é uma raiz. Lê outra vez o que respondeu a mãe: o que tem a batata?"
+     },
+     {
+      "palavras": [
+       "olhos para ver",
+       "olhos e consegue ver",
+       "olhos que veem",
+       "olhos para olhar",
+       "olhos como as pessoas",
+       "olhos como nos",
+       "olhos como os nossos",
+       "olhos como os animais",
+       "batata consegue ver",
+       "batata pode ver",
+       "para a batata ver",
+       "olhos e ve as",
+       "olhos e ve o",
+       "olhos e ve a",
+       "olhos e ve tudo",
+       "olhos e ve coisas",
+       "olhos e pode ver"
+      ],
+      "pista": "Os olhos da batata não servem para ver. O que pode nascer de cada olho?"
+     },
+     {
+      "palavras": [
+       "nasce uma raiz",
+       "nascer uma raiz",
+       "nasce raiz",
+       "nascem raizes",
+       "nascer raizes",
+       "sai uma raiz",
+       "saem raizes",
+       "cresce uma raiz",
+       "crescem raizes",
+       "raiz nova",
+       "raizes novas",
+       "nova raiz",
+       "novas raizes"
+      ],
+      "pista": "O que nasce de cada olho da batata não é uma raiz. Lê outra vez o que disse a mãe."
+     }
+    ],
+    "exemplos": [
+     "Porque tem olhos e de cada olho pode nascer um caule novo",
+     "A batata tem olhinhos e deles nascem rebentos",
+     "Sabe-se porque dos olhos da batata nascem rebentos que são caules novos"
+    ],
+    "ajuda": [
+     "Lê outra vez o que a mãe respondeu ao André.",
+     "O que é que a mãe mostrou na batata? O que pode nascer daí?",
+     "Escreve: \"Sabe-se que a batata é um caule porque...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cortica",
+  "lv": 2,
+  "title": "O sobreiro e a cortiça",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "cortica",
+  "text": [
+   "Em julho, a Constança foi passar uns dias a casa da tia, no Alentejo. Perto da casa havia um montado, um campo com sobreiros e ovelhas a pastar. O sobreiro é a árvore nacional de Portugal.",
+   "Nesse dia, dois homens estavam a tirar a cortiça a um sobreiro, com machados. A cortiça é a casca grossa do sobreiro.",
+   "\"Vão cortar a árvore?\", perguntou a Constança. \"Não\", respondeu a tia. \"O sobreiro continua vivo e faz cortiça nova. Só daqui a 9 anos é que se pode tirar outra vez.\" No fim, os homens pintaram no tronco o último algarismo do ano.",
+   "A cortiça é leve, flutua e não deixa passar a água. Com ela fazem-se rolhas, solas de sapatos e placas que protegem as casas do frio e do barulho."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "O que é a cortiça?",
+    "o": [
+     "A madeira do sobreiro",
+     "O fruto do sobreiro",
+     "A casca do sobreiro"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o segundo parágrafo.",
+     "Procura a frase que começa com \"A cortiça é\"."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Segundo a tia, o que acontece ao sobreiro depois de lhe tirarem a cortiça?",
+    "o": [
+     "Faz cortiça nova.",
+     "Seca e morre.",
+     "Perde as folhas."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o que a tia respondeu à Constança.",
+     "A tia diz que o sobreiro continua vivo. E o que faz ele a seguir?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Os homens tiraram a cortiça deste sobreiro no ano de 2026. Em que ano é que se pode voltar a tirar a cortiça desta árvore? Escreve só o ano.",
+    "a": 2035,
+    "unit": "",
+    "ajuda": [
+     "Procura no texto quantos anos é preciso esperar para tirar outra vez a cortiça.",
+     "Pega numa folha e escreve 2026. Depois escreve os anos seguintes, um a um, até contares esses anos de espera.",
+     "Também podes fazer uma conta de somar: o ano em que tiraram a cortiça mais os anos de espera."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Para que serve o algarismo pintado no tronco?",
+    "o": [
+     "Para contar os sobreiros do montado.",
+     "Para saber quando se tirou a cortiça.",
+     "Para mostrar quantos anos tem a árvore."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê a última frase do terceiro parágrafo. Que algarismo pintaram os homens?",
+     "Pensa: daqui a uns anos, como é que os homens vão saber se já podem tirar a cortiça deste sobreiro?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que a cortiça é boa para fazer rolhas de garrafas?",
+    "o": [
+     "Porque é dura e muito pesada.",
+     "Porque tem a cor das garrafas.",
+     "Porque não deixa passar a água."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o último parágrafo: como é a cortiça?",
+     "Uma rolha tapa uma garrafa. O que é que ela não pode deixar sair?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Para tirar a cortiça, não se corta o sobreiro. Explica porque é que se pode tirar cortiça à mesma árvore muitas vezes.",
+    "model": "Porque o sobreiro não é cortado e continua vivo. Depois de lhe tirarem a cortiça, faz cortiça nova. Passados 9 anos, já se pode tirar outra vez.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "o sobreiro continua vivo",
+      "palavras": [
+       "continua vivo",
+       "continua viva",
+       "fica vivo",
+       "fica viva",
+       "ficar vivo",
+       "esta vivo",
+       "esta viva",
+       "vivo",
+       "viva",
+       "nao morrer",
+       "nao morra",
+       "nao estragam",
+       "nao faz mal",
+       "nao magoa",
+       "sobreiro nao morre",
+       "arvore nao morre",
+       "ele nao morre",
+       "ela nao morre",
+       "e nao morre",
+       "porque nao morre",
+       "nao morre o sobreiro",
+       "nao morre a arvore",
+       "sobreiro nao morreu",
+       "arvore nao morreu",
+       "ele nao morreu",
+       "e nao morreu",
+       "morria",
+       "morreria",
+       "morriam",
+       "morreriam"
+      ],
+      "pista": "O que acontece ao sobreiro quando lhe tiram a cortiça? Morre?"
+     },
+     {
+      "nome": "faz cortiça nova",
+      "palavras": [
+       "cortica nova",
+       "nova cortica",
+       "faz cortica",
+       "fazer cortica",
+       "faz mais cortica",
+       "faz outra cortica",
+       "volta a crescer",
+       "volta a nascer",
+       "voltar a crescer",
+       "voltar a nascer",
+       "cresce outra vez",
+       "cresce de novo",
+       "crescer outra vez",
+       "crescer de novo",
+       "nasce outra vez",
+       "nasce de novo",
+       "outra cortica",
+       "mais cortica",
+       "cria cortica",
+       "produz cortica",
+       "cresce cortica",
+       "ganha cortica",
+       "volta a ter cortica",
+       "casca nova",
+       "nova casca",
+       "outra casca",
+       "casca cresce",
+       "cortica cresce",
+       "cresce a cortica",
+       "cresce a casca",
+       "cortica volta",
+       "casca volta",
+       "regenera",
+       "volta a fazer",
+       "cresce outra cortica",
+       "cresce outra casca",
+       "cresse outra vez",
+       "crese outra vez",
+       "cresce outra ves",
+       "cresse outra ves",
+       "cresse de novo",
+       "volta a cresser",
+       "volta a crecer",
+       "volta a creser",
+       "cortisa nova",
+       "cortissa nova",
+       "nova cortisa",
+       "mais casca",
+       "faz casca",
+       "faz mais casca",
+       "cria casca",
+       "faz outra casca",
+       "pele nova",
+       "nova pele",
+       "outra pele",
+       "faz outra",
+       "cria outra",
+       "cria nova",
+       "faz nova",
+       "renova",
+       "renasce",
+       "volta a aparecer",
+       "aparece outra vez",
+       "aparece de novo",
+       "volta a ganhar"
+      ],
+      "pista": "Depois de lhe tirarem a cortiça, o que faz o sobreiro?"
+     },
+     {
+      "nome": "passados 9 anos pode-se tirar outra vez",
+      "palavras": [
+       "9 anos",
+       "nove anos",
+       "9 em 9",
+       "nove em nove",
+       "esperar",
+       "esperam",
+       "espera",
+       "esperamos",
+       "daqui a",
+       "passados",
+       "passado",
+       "anos depois"
+      ],
+      "pista": "Quanto tempo é preciso esperar para tirar outra vez a cortiça?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "plantam outro sobreiro",
+       "plantam outra arvore",
+       "planta se outro",
+       "planta se outra",
+       "plantar outro sobreiro",
+       "plantar outra arvore",
+       "nasce outro sobreiro",
+       "nasce outra arvore",
+       "nascem outros sobreiros",
+       "cresce outro sobreiro",
+       "cresce outra arvore",
+       "plantam outro",
+       "plantam outra",
+       "plantar outro",
+       "plantar outra"
+      ],
+      "pista": "O sobreiro não é trocado por outro. O que faz ele depois de lhe tirarem a cortiça?"
+     },
+     {
+      "palavras": [
+       "tiram todos os anos",
+       "tirar todos os anos",
+       "tira se todos os anos",
+       "todos os anos tiram",
+       "todos os anos se tira",
+       "tiram cortica todos os anos",
+       "9 meses",
+       "nove meses",
+       "9 dias",
+       "nove dias",
+       "9 semanas",
+       "nove semanas",
+       "cortica todos os anos",
+       "casca todos os anos"
+      ],
+      "pista": "Lê outra vez o que disse a tia: quanto tempo é preciso esperar para tirar outra vez a cortiça?"
+     },
+     {
+      "palavras": [
+       "tiram a madeira",
+       "tirar a madeira",
+       "tira se a madeira",
+       "cortica e a madeira",
+       "cortica e madeira"
+      ],
+      "pista": "A cortiça não é a madeira. Lê outra vez o que é a cortiça."
+     }
+    ],
+    "exemplos": [
+     "Porque a árvore continua viva e faz cortiça nova",
+     "O sobreiro não morre e a cortiça volta a crescer e daqui a 9 anos tiram outra vez",
+     "Não cortam a árvore e a casca cresce outra vez"
+    ],
+    "ajuda": [
+     "Lê o que a tia respondeu à Constança.",
+     "O que acontece ao sobreiro depois de lhe tirarem a cortiça? Fica sem cortiça para sempre?",
+     "Escreve: \"Pode-se tirar cortiça muitas vezes porque...\""
     ]
    }
   ]
@@ -13716,6 +16182,1284 @@
      "Lê o último parágrafo do texto.",
      "Pensa no ar: que gás libertam as plantas e quem precisa dele?",
      "Pensa também na comida e nas coisas que fazemos com as plantas. Escreve: \"As plantas são importantes porque...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "socorros",
+  "lv": 3,
+  "title": "Uma tarde de primeiros socorros",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "socorros",
+  "text": [
+   "Num sábado, a Carlota e o Rafael passaram a tarde em casa do tio. Na cozinha, a Carlota tocou numa panela quente e queimou a ponta de um dedo. Chamou logo o tio, que lhe pôs o dedo debaixo da água da torneira, a correr, durante vários minutos, até a dor acalmar. \"Numa queimadura, gelo, manteiga ou pasta de dentes, nunca! Podem piorar.\"",
+   "Ao lanche, começou a sair sangue do nariz do Rafael. O tio sentou-o com a cabeça inclinada para a frente e apertou-lhe a parte mole do nariz durante 10 minutos. \"Se puseres a cabeça para trás, o sangue escorre para a garganta.\"",
+   "No jardim, uma abelha picou a Carlota no braço. O tio tirou o ferrão com a unha, a raspar a pele, para não espremer o veneno, e pôs gelo embrulhado num pano. \"Se ela tivesse dificuldade em respirar ou a cara inchada, era uma alergia grave e eu ligava logo para o 112.\"",
+   "\"Quando alguém se magoa, chamem logo um adulto\", disse o tio."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Um amigo teu queimou a mão, ao de leve, num tabuleiro quente. O que deve fazer um adulto logo a seguir?",
+    "o": [
+     "Pôr manteiga em cima da queimadura",
+     "Pôr a mão debaixo da água a correr",
+     "Pôr pasta de dentes na queimadura",
+     "Pôr gelo em cima da queimadura"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "O que fez o tio ao dedo da Carlota, logo depois de ela o chamar?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Em quantos dos três acidentes o tio usou água ou gelo?",
+    "a": 2,
+    "unit": "acidentes",
+    "ajuda": [
+     "Pega numa folha e escreve os três acidentes, um por linha: a queimadura, o sangue do nariz e a picada.",
+     "Lê o que o tio fez em cada um. Ao lado de cada acidente, escreve \"sim\" se ele usou água ou gelo e \"não\" se não usou.",
+     "Conta quantos \"sim\" escreveste."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O tio pôs gelo na picada, mas disse que numa queimadura não se põe gelo. O que mostra isto?",
+    "o": [
+     "Que o gelo serve para qualquer ferida.",
+     "Que o gelo nunca se pode usar no corpo.",
+     "Que cada acidente tem o seu cuidado."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o que o tio fez na queimadura e o que fez na picada.",
+     "Pega numa folha e faz duas colunas, \"queimadura\" e \"picada\". Em cada uma, escreve o que o tio usou e o que disse."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que o tio tirou o ferrão a raspar com a unha?",
+    "o": [
+     "Para não espremer o veneno",
+     "Para a abelha não voltar",
+     "Para a picada não sangrar"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o terceiro parágrafo.",
+     "Procura a palavra \"ferrão\" e lê a frase até ao fim."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Em qual destes casos o tio ligaria logo para o 112?",
+    "o": [
+     "Se o braço ficasse vermelho",
+     "Se a Carlota chorasse com dores",
+     "Se a cara da Carlota inchasse"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o que o tio disse depois de pôr o gelo.",
+     "Em que casos disse ele que ligava para o 112? Procura um deles nas opções."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Imagina que começa a sair sangue do teu nariz. Para que lado deves inclinar a cabeça? Explica porquê.",
+    "model": "Para a frente, porque, se a puser para trás, o sangue escorre para a garganta.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "a cabeça para a frente",
+      "palavras": [
+       "frente",
+       "para baixo",
+       "pra baixo",
+       "olhar para baixo",
+       "olhar para o chao",
+       "baixar",
+       "baixo a cabeca",
+       "cabeca em baixo",
+       "cabeca baixa",
+       "nao para tras",
+       "e nao para tras",
+       "nunca para tras",
+       "nao pra tras",
+       "nunca pra tras",
+       "nao e para tras",
+       "nao e pra tras",
+       "para tras nao",
+       "pra tras nao",
+       "para tras nunca",
+       "nao se poe a cabeca para tras",
+       "nao se inclina a cabeca para tras",
+       "nao se deve por a cabeca para tras",
+       "nao se deve inclinar a cabeca para tras",
+       "nao por a cabeca para tras",
+       "nao inclinar a cabeca para tras",
+       "nao devo por a cabeca para tras",
+       "nao devo inclinar a cabeca para tras",
+       "nao deves por a cabeca para tras",
+       "nao deves inclinar a cabeca para tras",
+       "nao ponho a cabeca para tras",
+       "nao inclino a cabeca para tras",
+       "nao se deve por para tras",
+       "nao se deve inclinar para tras",
+       "nao por para tras",
+       "nao inclinar para tras",
+       "nao a por para tras",
+       "nao a ponho para tras",
+       "nao a inclino para tras",
+       "nao a inclinar para tras",
+       "nao deitar a cabeca para tras",
+       "nao virar a cabeca para tras",
+       "nao puxar a cabeca para tras",
+       "nunca se poe a cabeca para tras",
+       "nunca se inclina a cabeca para tras",
+       "nunca se deve por a cabeca para tras",
+       "nunca se deve inclinar a cabeca para tras",
+       "nunca por a cabeca para tras",
+       "nunca inclinar a cabeca para tras",
+       "nunca devo por a cabeca para tras",
+       "nunca devo inclinar a cabeca para tras",
+       "nunca deves por a cabeca para tras",
+       "nunca deves inclinar a cabeca para tras",
+       "nunca ponho a cabeca para tras",
+       "nunca inclino a cabeca para tras",
+       "nunca se deve por para tras",
+       "nunca se deve inclinar para tras",
+       "nunca por para tras",
+       "nunca inclinar para tras",
+       "nunca a por para tras",
+       "nunca a ponho para tras",
+       "nunca a inclino para tras",
+       "nunca a inclinar para tras",
+       "nunca deitar a cabeca para tras",
+       "nunca virar a cabeca para tras",
+       "nunca puxar a cabeca para tras"
+      ],
+      "pista": "Lê o que o tio fez ao Rafael. Inclinou-lhe a cabeça para trás ou para a frente?",
+      "essencial": true
+     },
+     {
+      "nome": "o sangue não escorre para a garganta",
+      "palavras": [
+       "garganta",
+       "gargantas",
+       "goela",
+       "engolir",
+       "engole",
+       "engolia",
+       "engolimos",
+       "engulo",
+       "estomago",
+       "barriga",
+       "para dentro",
+       "pra dentro",
+       "vomitar",
+       "vomito",
+       "vomitos",
+       "enjoar",
+       "enjoado",
+       "enjoada",
+       "sufocar",
+       "afogar",
+       "engasgar",
+       "engasgo",
+       "para fora",
+       "pra fora",
+       "cair no chao",
+       "pingar no chao"
+      ],
+      "pista": "E se puseres a cabeça para trás, para onde escorre o sangue?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "para o sangue ir para a garganta",
+       "para o sangue ir pra garganta",
+       "para o sangue escorrer para a garganta",
+       "para o sangue descer para a garganta",
+       "para o sangue ir para dentro",
+       "para o sangue ir para a barriga",
+       "para engolir o sangue",
+       "para engolir sangue",
+       "para eu engolir o sangue"
+      ],
+      "pista": "O sangue não deve ir para a garganta! Lê outra vez o que disse o tio."
+     },
+     {
+      "palavras": [
+       "tras e nao para a frente",
+       "tras e nao pra frente",
+       "tras e nao para frente",
+       "tras e nunca para a frente",
+       "tras e nao e para a frente"
+      ],
+      "pista": "Lê outra vez o que o tio fez ao Rafael. Para que lado lhe inclinou a cabeça?"
+     }
+    ],
+    "exemplos": [
+     "Para a frente porque se for para trás o sangue vai para a garganta",
+     "Senão engolimos o sangue, por isso é para a frente",
+     "Para a frente e não para trás senão o sangue escorre para a garganta"
+    ],
+    "ajuda": [
+     "Lê o segundo parágrafo, onde sai sangue do nariz do Rafael.",
+     "Para que lado o tio inclinou a cabeça do Rafael?",
+     "Lê o que o tio disse a seguir. O que acontece ao sangue se a cabeça for para trás?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "inverno",
+  "lv": 3,
+  "title": "Como passam o inverno os animais",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "inverno",
+  "text": [
+   "Em setembro, a turma do 3.º ano viu as andorinhas do beiral da escola juntas nos fios da rua. Dias depois, tinham partido.",
+   "\"Migraram para África, onde está mais quente\", explicou a professora. \"Comem insetos que apanham a voar e, cá no inverno, faz frio e há poucos insetos. Voltam na primavera.\"",
+   "\"E as cegonhas?\", perguntou um aluno. \"Antes, iam quase todas para África. Hoje, muitas ficam cá o ano todo, porque encontram comida.\"",
+   "Em novembro, o jardineiro da escola descobriu um ouriço-cacheiro num ninho de folhas secas, debaixo de uma sebe. Ia hibernar: ficar quieto até à primavera, num estado parecido com um sono muito profundo. Quando está acordado, o coração dele bate cerca de 190 vezes por minuto. Quando hiberna, bate só cerca de 20. Assim, gasta pouca energia e vive da gordura que juntou no outono. Os morcegos também hibernam.",
+   "Na mata perto da escola, um esquilo enterrava bolotas. O esquilo não hiberna: no outono guarda comida e, no inverno, vai buscá-la."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Porque é que as andorinhas partiram?",
+    "o": [
+     "Porque o ninho do beiral se estragou.",
+     "Porque no inverno há poucos insetos.",
+     "Porque tinham medo das cegonhas."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o que a professora explicou sobre as andorinhas.",
+     "Procura no texto o que comem as andorinhas e o que acontece no inverno."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas vezes a menos por minuto bate o coração do ouriço quando hiberna? Escreve só esse número.",
+    "a": 170,
+    "unit": "vezes",
+    "ajuda": [
+     "Procura no texto quantas vezes bate o coração do ouriço quando está acordado e quando hiberna.",
+     "Pega numa folha e escreve os dois números, o maior em cima.",
+     "Para saber quantas são a menos, tira o menor ao maior."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Um ouriço-cacheiro comeu pouco no outono e ficou magro. Porque é que o inverno é perigoso para ele?",
+    "o": [
+     "Falta-lhe gordura para o inverno todo.",
+     "O coração começa a bater mais depressa.",
+     "Tem de ir para África com as andorinhas."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê outra vez o que acontece ao ouriço quando hiberna.",
+     "Enquanto hiberna, o ouriço não come. Como é que o corpo dele aguenta o inverno todo?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que hoje muitas cegonhas já não precisam de ir para África?",
+    "o": [
+     "Porque já não conseguem voar tanto.",
+     "Porque em África está muito frio.",
+     "Porque cá já encontram comida."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o que a professora respondeu sobre as cegonhas.",
+     "Lembra-te porque é que as andorinhas partem. O que é que lhes falta cá no inverno?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que o esquilo não precisa de hibernar?",
+    "o": [
+     "Porque dorme o inverno inteiro.",
+     "Porque guardou comida no outono.",
+     "Porque vai para África no inverno."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o último parágrafo.",
+     "O que faz o esquilo às bolotas no outono? E no inverno?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "No inverno, as andorinhas partem e o ouriço-cacheiro hiberna. O que muda no inverno que os leva a fazer isto? Explica.",
+    "model": "No inverno faz frio e há pouca comida: há poucos insetos. As andorinhas vão para onde está mais quente e há comida, e o ouriço dorme para gastar pouca energia.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "faz frio",
+      "palavras": [
+       "frio",
+       "fria",
+       "friozinho",
+       "gelado",
+       "gelada",
+       "gelo",
+       "geada",
+       "neve",
+       "temperatura",
+       "arrefece",
+       "arrefecer",
+       "congelar",
+       "congelam",
+       "mais quente",
+       "mais calor",
+       "esta calor",
+       "ha calor",
+       "faz calor",
+       "procurar calor",
+       "procuram calor",
+       "procura calor",
+       "para o calor",
+       "onde esta quente",
+       "sitio quente",
+       "sitios quentes",
+       "lugar quente",
+       "lugares quentes",
+       "pais quente",
+       "paises quentes",
+       "quentinho",
+       "dias frios",
+       "muito frios",
+       "sao frios",
+       "ficam frios",
+       "noites frias",
+       "muito frias",
+       "estao frias",
+       "gostam do calor",
+       "gostam de calor",
+       "gosta do calor",
+       "gosta de calor",
+       "aguentam o frio",
+       "aguenta o frio"
+      ],
+      "pista": "Como está o tempo no inverno? Quente ou frio?"
+     },
+     {
+      "nome": "há pouca comida",
+      "palavras": [
+       "poucos insetos",
+       "pouco inseto",
+       "pouca comida",
+       "pouco comer",
+       "pouco alimento",
+       "pouca alimentacao",
+       "menos insetos",
+       "menos comida",
+       "menos alimento",
+       "nao ha insetos",
+       "nao ha comida",
+       "nao ha alimento",
+       "nao tem comida",
+       "nao tem insetos",
+       "nao tem alimento",
+       "nao ha muitos insetos",
+       "nao ha muita comida",
+       "nao encontram comida",
+       "nao encontra comida",
+       "nao encontram insetos",
+       "nao encontra insetos",
+       "sem comida",
+       "sem insetos",
+       "sem alimento",
+       "falta comida",
+       "falta de comida",
+       "falta a comida",
+       "falta alimento",
+       "falta de alimento",
+       "faltam insetos",
+       "falta de insetos",
+       "faltam os insetos",
+       "comida acaba",
+       "acaba a comida",
+       "insetos desaparecem",
+       "desaparecem os insetos",
+       "insetos morrem",
+       "fome",
+       "esfomeados",
+       "escassez",
+       "nao ha que comer",
+       "nao ha o que comer",
+       "nada para comer",
+       "nada que comer",
+       "ha poucos",
+       "procurar comida",
+       "procuram comida",
+       "procura comida",
+       "para comer",
+       "encontrar comida",
+       "encontram comida",
+       "encontra comida",
+       "nao ha bichinhos",
+       "nao ha bichos",
+       "nao tem bichinhos",
+       "nao tem bichos",
+       "poucos bichinhos",
+       "poucos bichos",
+       "menos bichinhos",
+       "menos bichos",
+       "sem bichinhos",
+       "sem bichos",
+       "nao ha moscas",
+       "poucas moscas",
+       "nao ha mosquitos",
+       "poucos mosquitos"
+      ],
+      "pista": "O que comem as andorinhas? Há muitos no inverno?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "africa e frio",
+       "africa esta frio",
+       "africa faz frio",
+       "africa e mais frio",
+       "africa esta mais frio",
+       "la esta frio",
+       "la faz frio",
+       "la e frio",
+       "andorinhas gostam do frio",
+       "andorinhas gostam de frio",
+       "andorinha gosta do frio",
+       "andorinha gosta de frio",
+       "porque gostam do frio",
+       "porque gosta do frio",
+       "porque gostam de frio",
+       "porque gosta de frio",
+       "porque procuram o frio",
+       "andorinhas procuram o frio",
+       "andorinhas vao para o frio",
+       "elas vao para o frio"
+      ],
+      "pista": "As andorinhas vão para onde está frio ou calor? Lê outra vez o que disse a professora."
+     },
+     {
+      "palavras": [
+       "ourico vai para africa",
+       "ourico foi para africa",
+       "ouricos vao para africa",
+       "ourico migra",
+       "ouricos migram",
+       "andorinhas hibernam",
+       "andorinha hiberna",
+       "andorinhas vao hibernar",
+       "andorinhas dormem o inverno",
+       "esquilo hiberna",
+       "esquilos hibernam"
+      ],
+      "pista": "Cuidado com quem faz o quê: as andorinhas migram, o ouriço hiberna e o esquilo guarda comida. O que muda no inverno?"
+     }
+    ],
+    "exemplos": [
+     "Faz frio e falta comida",
+     "O frio chega e acabam-se os insetos que elas comem",
+     "Fica muito frio e há pouca comida para eles"
+    ],
+    "ajuda": [
+     "Lê outra vez o que a professora explicou sobre as andorinhas.",
+     "O que comem as andorinhas? Há muitos no inverno? E como está o tempo?",
+     "Escreve: \"No inverno…\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lince",
+  "lv": 3,
+  "title": "O lince-ibérico",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "lince",
+  "text": [
+   "Na visita de estudo ao Vale do Guadiana, no Alentejo, o autocarro da turma passou por um sinal com o desenho de um lince. \"Aqui, os condutores devem ir devagar, para não atropelarem linces\", explicou a vigilante da natureza.",
+   "O lince-ibérico só vive em Portugal e em Espanha. Tem pincéis de pelo nas pontas das orelhas e a cauda curta. Vive no mato, onde se esconde e tem as crias. Come sobretudo coelhos-bravos: um lince adulto precisa de cerca de um coelho por dia.",
+   "\"Há pouco mais de vinte anos, restavam menos de cem linces\", contou a vigilante. \"Muitos coelhos morreram de doenças, muito mato foi destruído e muitos linces foram atropelados ou apanhados em armadilhas.\"",
+   "\"Agora, há centros onde nascem linces que depois são soltos aqui. Também se protege o mato e se fazem tocas para os coelhos.\" Hoje, já nascem linces em liberdade no Vale do Guadiana."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Para que serve o sinal com o desenho do lince?",
+    "o": [
+     "Para as pessoas tirarem fotografias.",
+     "Para os linces saberem onde atravessar.",
+     "Para os condutores irem devagar."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "Procura o que explicou a vigilante da natureza quando passaram pelo sinal."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Imagina 3 linces adultos. Quantos coelhos-bravos comem, ao todo, numa semana? Escreve só esse número.",
+    "a": 21,
+    "unit": "coelhos",
+    "ajuda": [
+     "Procura no texto quantos coelhos precisa de comer um lince adulto por dia.",
+     "Uma semana tem 7 dias. Quantos coelhos come um lince numa semana?",
+     "Agora pensa nos 3 linces. Podes desenhar 3 linces e escrever ao lado de cada um os coelhos que come numa semana."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "A raposa come coelhos, ratos, frutos e insetos. Se houver poucos coelhos, qual dos dois passa mais dificuldades?",
+    "o": [
+     "A raposa, que é mais pequena.",
+     "O lince, que come quase só coelhos.",
+     "Os dois, exatamente da mesma maneira."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o que o texto diz sobre a comida do lince.",
+     "Compara: quantas coisas diferentes come a raposa? E o lince?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Fazer tocas para os coelhos também ajuda os linces. Porquê?",
+    "o": [
+     "Assim há mais coelhos para caçar.",
+     "As tocas servem de casa aos linces.",
+     "Os coelhos deixam de fugir dos linces."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o que o texto diz sobre o sítio onde vive o lince e sobre o que ele come.",
+     "Com tocas, os coelhos ficam mais protegidos. Passa a haver mais ou menos coelhos?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "A vigilante contou porque é que o lince quase desapareceu. Qual destas razões NÃO está no texto?",
+    "o": [
+     "Muitos coelhos morreram de doenças.",
+     "Faltou água nos rios.",
+     "Muito mato foi destruído.",
+     "Houve linces atropelados."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o que a vigilante contou no terceiro parágrafo.",
+     "Para cada razão, procura-a no texto. Risca as que encontrares."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Os linces que nascem nos centros só podem ser soltos num sítio com muitos coelhos e muito mato. Explica porquê.",
+    "model": "Porque o lince come sobretudo coelhos: sem coelhos passava fome. E precisa do mato para se esconder e ter as crias.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "os coelhos são a comida do lince",
+      "palavras": [
+       "comida",
+       "comer",
+       "come",
+       "comem",
+       "comerem",
+       "comeriam",
+       "comia",
+       "comiam",
+       "alimento",
+       "alimentos",
+       "alimentar",
+       "alimentam",
+       "alimenta",
+       "alimentacao",
+       "fome",
+       "famintos",
+       "cacar",
+       "cacam",
+       "presas",
+       "presa",
+       "refeicao",
+       "coelho por dia",
+       "morrem",
+       "morrer",
+       "morriam",
+       "morreriam",
+       "sem coelhos",
+       "sem os coelhos",
+       "nao ha coelhos",
+       "nao houver coelhos",
+       "jantar",
+       "almoco",
+       "petisco"
+      ],
+      "pista": "O que come o lince? Lê o segundo parágrafo."
+     },
+     {
+      "nome": "o mato é o abrigo do lince",
+      "palavras": [
+       "esconder",
+       "esconde",
+       "escondem",
+       "escondam",
+       "esconderem",
+       "escondidos",
+       "escondido",
+       "esconderijo",
+       "abrigo",
+       "abrigar",
+       "abrigam",
+       "abriga",
+       "abrigados",
+       "crias",
+       "cria",
+       "filhos",
+       "filhotes",
+       "bebes",
+       "ter as crias",
+       "ter crias",
+       "ter filhos",
+       "nascer",
+       "nascerem",
+       "casa",
+       "casinha",
+       "covil",
+       "dormir",
+       "dormem",
+       "descansar",
+       "descansam",
+       "proteger",
+       "protege",
+       "protegem",
+       "protegidos",
+       "protecao",
+       "seguros",
+       "seguranca",
+       "vivem no mato",
+       "vive no mato",
+       "viver no mato",
+       "viverem no mato",
+       "mato e a casa",
+       "onde viver",
+       "onde vivem",
+       "onde vive",
+       "sitio para viver",
+       "sitio para viverem",
+       "lugar para viver",
+       "lugar para viverem"
+      ],
+      "pista": "E o mato? Lê o que o lince faz no mato."
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "lince come o mato",
+       "linces comem o mato",
+       "lince come mato",
+       "linces comem mato",
+       "linces comerem o mato",
+       "linces comer o mato",
+       "lince come plantas",
+       "linces comem plantas",
+       "lince come erva",
+       "linces comem erva",
+       "lince come ervas",
+       "linces comem ervas",
+       "linces comerem as plantas",
+       "lince comer as plantas",
+       "linces comem as plantas",
+       "lince come as plantas",
+       "lince e herbivoro",
+       "linces sao herbivoros",
+       "lince e um herbivoro",
+       "mato e a comida do lince",
+       "mato e a comida dos linces"
+      ],
+      "pista": "O lince não come plantas. O que come ele? E para que precisa do mato?"
+     },
+     {
+      "palavras": [
+       "coelhos comem os linces",
+       "coelhos comem linces",
+       "coelhos comerem os linces",
+       "coelhos cacam os linces",
+       "coelhos comem o lince",
+       "coelho come o lince"
+      ],
+      "pista": "Quem come quem? Lê outra vez o que come o lince."
+     },
+     {
+      "palavras": [
+       "coelhos protegem os linces",
+       "coelhos protegem o lince",
+       "coelho protege o lince",
+       "coelhos escondem os linces",
+       "coelhos escondem o lince",
+       "coelhos cuidam dos linces",
+       "coelhos cuidam do lince",
+       "coelhos tomam conta dos linces"
+      ],
+      "pista": "Os coelhos não protegem o lince: são a comida dele. E o mato, para que serve ao lince?"
+     }
+    ],
+    "exemplos": [
+     "Porque o lince precisa de caçar coelhos para comer e de mato onde se esconder",
+     "Os coelhos são a comida do lince e o mato é onde ele se esconde e tem as crias",
+     "Precisam de coelhos para comer e de mato para se esconderem"
+    ],
+    "ajuda": [
+     "Lê o segundo parágrafo, que diz onde vive e o que come o lince.",
+     "Pergunta a ti mesmo: para que precisa o lince dos coelhos? E para que precisa do mato?",
+     "Escreve: \"Os linces precisam de coelhos porque… e de mato porque…\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aguaplanta",
+  "lv": 3,
+  "title": "O caminho da água na planta",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "aguaplanta",
+  "text": [
+   "Na sala do 3.º ano, a professora cortou a ponta do caule de um cravo branco e pô-lo num copo com água e corante azul.",
+   "No dia seguinte, as pontas das pétalas estavam azuis! A professora cortou um bocado do caule e a turma viu, no corte, uns pontinhos azuis. \"São tubinhos muito finos, por onde a água sobe\", explicou.",
+   "Era um dia de sol. Às 10 horas, a professora enfiou um saco de plástico transparente num ramo de uma árvore do recreio e fechou-o bem. Ninguém molhou o ramo. Às 15 horas, a turma voltou ao recreio e o saco tinha gotinhas de água por dentro.",
+   "\"Numa planta com raiz, a raiz absorve a água da terra. O caule leva-a até às folhas e às flores. As folhas perdem água, em vapor, por buraquinhos tão pequenos que não se veem\", disse a professora."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Porque é que as pétalas do cravo ficaram azuis?",
+    "o": [
+     "A água com corante subiu até à flor.",
+     "A professora pintou as pétalas de azul.",
+     "O corante foi pelo ar até à flor."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Onde estava o corante azul no princípio da experiência?",
+     "Lê o que a professora disse sobre os tubinhos do caule. O que sobe por eles?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O cravo já não tinha raiz. Por onde entrou a água?",
+    "o": [
+     "Pelas pontas das pétalas",
+     "Pelo corte do caule",
+     "Pelos buraquinhos das folhas"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o primeiro parágrafo. O que fez a professora ao caule antes de pôr o cravo no copo?",
+     "Que parte do cravo estava mergulhada na água azul?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas horas passaram desde que a professora fechou o saco até a turma voltar ao recreio? Escreve só esse número.",
+    "a": 5,
+    "unit": "horas",
+    "ajuda": [
+     "Procura no terceiro parágrafo as duas horas: quando a professora fechou o saco e quando a turma voltou.",
+     "Conta pelos dedos, a partir da primeira hora. Cada salto para a hora seguinte é mais 1 hora.",
+     "A resposta é o número de saltos que deste, e não a hora onde chegaste. Também podes tirar a hora mais pequena à maior."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Se a professora tivesse posto o cravo em água sem corante, o que acontecia?",
+    "o": [
+     "A água não subia pelo caule.",
+     "As pétalas ficavam azuis na mesma.",
+     "A água subia, mas não se notava."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Para que serviu o corante azul na experiência?",
+     "O corante muda a cor da água. Muda também o caminho que a água faz dentro do cravo?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que a professora fechou bem o saco à volta do ramo?",
+    "o": [
+     "Para o ramo não ficar com frio.",
+     "Para apanhar a água das folhas.",
+     "Para as folhas não apanharem sol."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o que aconteceu ao saco às 15 horas.",
+     "Lê o que a professora disse sobre as folhas. Se o saco estivesse aberto, o que acontecia a essa água?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "O saco ficou com gotinhas por dentro, mas ninguém tinha molhado o ramo. Explica de onde veio essa água e como chegou ao saco.",
+    "model": "A água veio da própria árvore. A raiz absorveu-a da terra, o caule levou-a até às folhas e as folhas perderam-na em vapor, que ficou preso no saco e formou as gotinhas.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "a água saiu da própria árvore (das folhas)",
+      "essencial": true,
+      "palavras": [
+       "folhas",
+       "folha",
+       "folhinhas",
+       "folhinha",
+       "planta",
+       "plantas",
+       "arvore",
+       "arvores",
+       "veio do ramo",
+       "saiu do ramo",
+       "sai do ramo",
+       "vem do ramo",
+       "vieram do ramo",
+       "sairam do ramo",
+       "saem do ramo",
+       "do proprio ramo",
+       "de dentro do ramo",
+       "de dentro da arvore",
+       "de dentro da planta",
+       "raiz",
+       "raizes",
+       "caule",
+       "caules",
+       "tronco"
+      ],
+      "pista": "A água estava dentro do saco, à volta do ramo. De que parte da árvore saiu?"
+     },
+     {
+      "nome": "a água foi absorvida da terra e subiu pela árvore",
+      "palavras": [
+       "da terra",
+       "do solo",
+       "do chao",
+       "debaixo da terra",
+       "absorve",
+       "absorveu",
+       "absorvem",
+       "absorveram",
+       "subiu",
+       "sobe",
+       "subir",
+       "sobem",
+       "subiram",
+       "tubinhos",
+       "tubos",
+       "canos",
+       "canudinhos"
+      ],
+      "pista": "Antes de chegar às folhas, por onde passou a água dentro da árvore?"
+     },
+     {
+      "nome": "as folhas perdem água em vapor",
+      "palavras": [
+       "vapor",
+       "vapores",
+       "buraquinhos",
+       "buraquinho",
+       "buracos",
+       "buraco",
+       "furinhos",
+       "evapora",
+       "evaporou",
+       "evaporar",
+       "evaporacao",
+       "transpira",
+       "transpirou",
+       "transpiracao",
+       "suam",
+       "suou",
+       "suar",
+       "perdem agua",
+       "perde agua",
+       "perderam agua",
+       "perdeu agua",
+       "perdem a agua",
+       "perde a agua",
+       "perderam a agua",
+       "perdeu a agua",
+       "libertam agua",
+       "liberta agua",
+       "libertou agua",
+       "libertaram agua",
+       "libertam a agua",
+       "folhas deitam agua",
+       "folhas deitam a agua",
+       "folhas deitaram agua",
+       "sai agua",
+       "saiu agua",
+       "sai a agua",
+       "saiu a agua",
+       "sai das folhas",
+       "saiu das folhas",
+       "sairam das folhas",
+       "saem das folhas",
+       "sai pelas folhas",
+       "saiu pelas folhas",
+       "saem pelas folhas",
+       "sairam pelas folhas",
+       "pelas folhas",
+       "deitam agua fora",
+       "deitam a agua fora",
+       "deita agua fora",
+       "deitou agua fora",
+       "deitaram agua fora"
+      ],
+      "pista": "Como é que a água sai das folhas? Lê o que disse a professora."
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "da chuva",
+       "agua da chuva",
+       "chuva caiu",
+       "a chuva molhou",
+       "professora molhou",
+       "alguem molhou",
+       "folhas estavam molhadas",
+       "ramo estava molhado",
+       "arvore estava molhada",
+       "deitou agua no saco",
+       "deitaram agua no saco",
+       "pos agua no saco",
+       "puseram agua no saco",
+       "saco tinha agua",
+       "saco ja tinha",
+       "folhas molhadas",
+       "folha molhada",
+       "folhas humidas",
+       "ramo molhado"
+      ],
+      "pista": "Ninguém molhou o ramo e o saco estava bem fechado. De que parte da árvore saiu a água?"
+     },
+     {
+      "palavras": [
+       "entrou pelas folhas",
+       "entra pelas folhas",
+       "entraram pelas folhas",
+       "entrou nas folhas",
+       "entra nas folhas",
+       "folhas absorvem",
+       "folhas absorveram",
+       "folhas absorveu",
+       "folhas bebem",
+       "folhas beberam",
+       "veio do ar",
+       "vem do ar",
+       "agua do ar",
+       "humidade do ar"
+      ],
+      "pista": "A água não entrou nas folhas: saiu delas. Lê outra vez o que a professora disse sobre as folhas."
+     },
+     {
+      "palavras": [
+       "veio do sol",
+       "vem do sol",
+       "o sol fez a agua",
+       "o sol fez agua",
+       "sol fez as gotas",
+       "sol fez gotas",
+       "sol fez as gotinhas"
+      ],
+      "pista": "O Sol aquece, mas não faz água. De que parte da árvore saiu a água?"
+     }
+    ],
+    "exemplos": [
+     "Veio das folhas, que perdem água em vapor, e o vapor ficou preso no saco",
+     "A raiz absorveu a água da terra, o caule levou-a até às folhas e as folhas deitaram-na para o saco",
+     "A água saiu pelos buraquinhos das folhas da árvore"
+    ],
+    "ajuda": [
+     "Lê outra vez o que disse a professora no fim do texto.",
+     "Pensa no caminho da água numa árvore: por onde entra, por onde sobe e por onde sai?",
+     "Escreve: \"A água veio de... e chegou ao saco porque...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "algas",
+  "lv": 3,
+  "title": "As algas da praia",
+  "kind": "Estudo do Meio",
+  "area": "estudo",
+  "img": "algas",
+  "text": [
+   "Em maio, a turma do 3.º ano foi à praia com a professora e uma bióloga. A maré estava baixa. Nas poças entre as rochas, havia algas verdes, castanhas e vermelhas.",
+   "\"As algas parecem plantas, mas não têm raiz, caule nem folhas\", explicou a bióloga. \"Como as plantas, usam a luz do Sol para fazer o seu alimento e libertam oxigénio.\"",
+   "A bióloga tirou de uma poça uma alga castanha. Tinha uma parte que a agarrava à rocha, mas não era uma raiz: não ia buscar água. \"A alga vive no mar e absorve a água por todo o corpo\", disse. A alga tinha também umas bolinhas cheias de ar, que a ajudam a flutuar e a ficar mais perto da luz.",
+   "Numa poça, a turma contou 8 caranguejos pequeninos escondidos debaixo das algas e o dobro de caracóis do mar a comer algas. \"As algas dão alimento e abrigo a muitos animais do mar\", disse a bióloga."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Em que se parecem as algas com as plantas?",
+    "o": [
+     "Têm raiz, caule e folhas iguais.",
+     "Fazem o alimento com a luz do Sol.",
+     "Vivem as duas debaixo da terra."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o que a bióloga explicou no segundo parágrafo.",
+     "Procura as palavras \"Como as plantas\". O que vem a seguir?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "A parte que agarra a alga à rocha não é uma raiz. Porquê?",
+    "o": [
+     "Porque não vai buscar água.",
+     "Porque é toda de cor castanha.",
+     "Porque é mais pequena."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o que a bióloga mostrou na alga castanha.",
+     "O que faz uma raiz, além de segurar a planta? Essa parte da alga também o faz?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos animais contou a turma nessa poça, ao todo? Escreve só esse número.",
+    "a": 24,
+    "unit": "animais",
+    "ajuda": [
+     "Procura no último parágrafo quantos caranguejos a turma contou.",
+     "\"O dobro\" quer dizer duas vezes o mesmo número. Quantos caracóis do mar havia?",
+     "Agora junta os caranguejos e os caracóis do mar."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "As bolinhas de ar fazem a alga flutuar. Porque é que isso é bom para a alga?",
+    "o": [
+     "Fica mais longe dos animais.",
+     "Fica mais perto da areia.",
+     "Recebe mais luz do Sol."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê para que servem as bolinhas cheias de ar.",
+     "De que precisa a alga para fazer o seu alimento?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Se as algas desaparecessem daquela poça, o que podia acontecer aos caracóis do mar?",
+    "o": [
+     "Ficavam com menos comida.",
+     "Ficavam com mais comida.",
+     "Não lhes acontecia nada."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o último parágrafo. O que estavam a fazer os caracóis do mar?",
+     "Para os caracóis, as algas são abrigo ou comida? E se elas desaparecessem?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "A alga castanha não tem raiz para ir buscar água. Explica como é que ela consegue a água de que precisa.",
+    "model": "A alga vive no mar, dentro de água, e absorve a água por todo o corpo. Por isso não precisa de raiz.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "vive no mar, dentro de água",
+      "palavras": [
+       "no mar",
+       "na agua",
+       "dentro de agua",
+       "dentro da agua",
+       "debaixo de agua",
+       "debaixo da agua",
+       "no meio da agua",
+       "rodeada de agua",
+       "agua a volta",
+       "esta na agua",
+       "vive na agua",
+       "vive no mar",
+       "mergulhada",
+       "submersa",
+       "nas pocas",
+       "na poca",
+       "agua salgada",
+       "oceano",
+       "agua do mar",
+       "aguas do mar",
+       "vem do mar",
+       "veio do mar",
+       "e do mar"
+      ],
+      "pista": "Onde vive a alga?"
+     },
+     {
+      "nome": "absorve a água por todo o corpo",
+      "palavras": [
+       "todo o corpo",
+       "corpo todo",
+       "corpo inteiro",
+       "por todo",
+       "pelo corpo",
+       "pela pele",
+       "por fora",
+       "toda a alga",
+       "alga toda",
+       "absorve",
+       "absorvem",
+       "absorver",
+       "absorveu",
+       "bebe",
+       "bebem",
+       "beber",
+       "chupa",
+       "chupar",
+       "suga",
+       "sugar",
+       "entra",
+       "entrar",
+       "entram"
+      ],
+      "pista": "Por onde entra a água na alga?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "pela parte que agarra",
+       "pela parte que se agarra",
+       "pela parte que a agarra",
+       "parte que agarra vai buscar",
+       "parte que agarra bebe",
+       "parte que agarra absorve",
+       "agua da rocha",
+       "agua das rochas",
+       "vai buscar agua a rocha",
+       "absorve pela raiz",
+       "absorvem pela raiz",
+       "bebe pela raiz",
+       "bebem pela raiz",
+       "pelas raizes",
+       "buscar a agua a rocha",
+       "a agua a rocha",
+       "agua as rochas",
+       "agua a rocha",
+       "pela rocha",
+       "pelas rochas",
+       "pela pedra",
+       "pelas pedras",
+       "agua da pedra",
+       "agua das pedras",
+       "a agua a pedra",
+       "pela raiz",
+       "com a raiz",
+       "com as raizes",
+       "pelo pe",
+       "pelos pes",
+       "pela parte de baixo"
+      ],
+      "pista": "A parte que agarra a alga à rocha não vai buscar água. Por onde entra a água na alga?"
+     },
+     {
+      "palavras": [
+       "pelas bolinhas",
+       "pelas bolas",
+       "bolinhas de ar bebem",
+       "bolinhas guardam agua",
+       "bolinhas tem agua",
+       "bolinhas cheias de agua",
+       "bolinhas de agua",
+       "bolinhas de ar para beber",
+       "bolinhas para beber",
+       "bolinhas de ar para absorver",
+       "bolinhas para absorver",
+       "agua com as bolinhas",
+       "absorve com as bolinhas",
+       "bebe com as bolinhas",
+       "agua nas bolinhas",
+       "agua das bolinhas",
+       "bolinhas absorvem",
+       "bolinhas bebem",
+       "bolinhas chupam",
+       "bolinhas sugam",
+       "bolinhas vao buscar"
+      ],
+      "pista": "As bolinhas estão cheias de ar e ajudam a alga a flutuar. Por onde entra a água na alga?"
+     },
+     {
+      "palavras": [
+       "nao precisa de agua",
+       "nao precisam de agua",
+       "nao precisa agua",
+       "nao precisam agua",
+       "nao bebe agua",
+       "nao bebem agua",
+       "nao precisa de beber",
+       "nao precisam de beber"
+      ],
+      "pista": "As algas também precisam de água. Onde vive a alga? Por onde entra a água nela?"
+     },
+     {
+      "palavras": [
+       "pelas folhas",
+       "pelas suas folhas",
+       "pelo caule"
+      ],
+      "pista": "As algas não têm raiz, caule nem folhas. Por onde absorvem então a água?"
+     },
+     {
+      "palavras": [
+       "agua da chuva",
+       "da chuva",
+       "quando chove"
+      ],
+      "pista": "A alga vive no mar. Por onde entra nela a água do mar?"
+     },
+     {
+      "palavras": [
+       "pela boca",
+       "pelas bocas",
+       "com a boca",
+       "tem boca",
+       "tem uma boca"
+      ],
+      "pista": "A alga não tem boca. Por onde entra a água na alga?"
+     }
+    ],
+    "exemplos": [
+     "Vive no mar e absorve a água pelo corpo todo",
+     "Está sempre dentro de água e bebe a água por todo o corpo",
+     "A alga está na água e a água entra por todo o corpo dela",
+     "Absorve a água por todo o corpo"
+    ],
+    "ajuda": [
+     "Lê o que a bióloga disse quando mostrou a alga castanha.",
+     "Onde vive a alga? Por onde entra a água nela?",
+     "Escreve: \"A alga consegue a água porque...\""
     ]
    }
   ]

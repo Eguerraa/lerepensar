@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Paisagem do Vale do Guadiana, com o rio ao fundo e muito mato. O autocarro da turma passa numa estrada junto a um sinal de trânsito com o desenho de um lince. No mato, um lince-ibérico com pincéis nas orelhas observa um coelho-bravo junto à toca">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e2f4ff"/></linearGradient>
+<linearGradient id="rio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cbde8"/><stop offset="1" stop-color="#2a86c7"/></linearGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="560" cy="58" r="28" fill="#ffd84a"/><circle cx="560" cy="58" r="42" fill="#ffd84a" opacity=".25"/>
+<g fill="#fff" opacity=".9"><ellipse cx="160" cy="56" rx="44" ry="14"/><ellipse cx="190" cy="46" rx="26" ry="12"/><ellipse cx="400" cy="80" rx="30" ry="10"/></g>
+<path d="M0 176 Q120 140 250 168 T500 156 T640 164 V230 H0 Z" fill="#cfcf8a"/>
+<g fill="#6f8f4a"><circle cx="70" cy="168" r="9"/><circle cx="210" cy="164" r="8"/><circle cx="430" cy="160" r="9"/><circle cx="590" cy="162" r="8"/></g>
+<path d="M0 204 Q160 192 300 206 T640 198 V244 H0 Z" fill="url(#rio)"/>
+<g stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"><path d="M90 212 q10-3 20 0"/><path d="M420 210 q10-3 20 0"/></g>
+<path d="M0 226 Q140 214 300 230 T640 222 V400 H0 Z" fill="#b9c97a"/>
+<g>
+<rect x="104" y="224" width="7" height="18" fill="#6b4a2b"/><ellipse cx="107" cy="220" rx="20" ry="14" fill="#5a7a3a"/>
+<rect x="364" y="228" width="7" height="18" fill="#6b4a2b"/><ellipse cx="367" cy="224" rx="22" ry="15" fill="#5a7a3a"/>
+<rect x="596" y="226" width="7" height="18" fill="#6b4a2b"/><ellipse cx="599" cy="222" rx="20" ry="14" fill="#5a7a3a"/>
+</g>
+<g fill="#4f7d3a">
+<ellipse cx="330" cy="268" rx="34" ry="20"/><ellipse cx="380" cy="258" rx="30" ry="18"/><ellipse cx="440" cy="262" rx="36" ry="22"/><ellipse cx="600" cy="262" rx="40" ry="22"/>
+<ellipse cx="350" cy="330" rx="38" ry="22"/><ellipse cx="610" cy="330" rx="40" ry="24"/>
+</g>
+<g fill="#5f9446">
+<ellipse cx="460" cy="300" rx="34" ry="22"/><ellipse cx="572" cy="296" rx="32" ry="20"/><ellipse cx="306" cy="300" rx="28" ry="18"/>
+</g>
+<g fill="#fff"><circle cx="330" cy="258" r="3"/><circle cx="446" cy="252" r="3"/><circle cx="610" cy="252" r="3"/><circle cx="356" cy="320" r="3"/><circle cx="466" cy="290" r="3"/><circle cx="580" cy="288" r="3"/></g>
+<g fill="#ffd84a"><circle cx="330" cy="258" r="1.2"/><circle cx="446" cy="252" r="1.2"/><circle cx="610" cy="252" r="1.2"/><circle cx="356" cy="320" r="1.2"/><circle cx="466" cy="290" r="1.2"/><circle cx="580" cy="288" r="1.2"/></g>
+<path d="M0 318 L250 262 L290 262 L0 390 Z" fill="#8e959c"/>
+<path d="M0 352 L270 262" stroke="#fff" stroke-width="3" stroke-dasharray="14 12" fill="none"/>
+<g>
+<rect x="270" y="226" width="5" height="80" fill="#9aa3ad"/>
+<path d="M272 176 L306 232 L238 232 Z" fill="#fff" stroke="#e63946" stroke-width="7" stroke-linejoin="round"/>
+<g fill="#2a2a2a">
+<ellipse cx="264" cy="220.5" rx="13" ry="5.5"/><circle cx="278.5" cy="214.5" r="5"/><path d="M274.5 212 L275.8 205 L278.6 210.5Z M279.5 210.5 L282.3 205 L283.5 212.5Z"/><ellipse cx="283" cy="216.5" rx="2.6" ry="2"/><path d="M275 217 l-1.5 5 l5 -2.5z"/><rect x="253.5" y="222.5" width="3" height="6" rx="1"/><rect x="258.5" y="222.5" width="3" height="6" rx="1"/><rect x="268.5" y="222.5" width="3" height="6" rx="1"/><rect x="273.5" y="222.5" width="3" height="6" rx="1"/>
+<path d="M251.5 219 q-3 1 -3.5 4.5" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M275.8 205 v-3.5 M282.3 205 l0.3 -3.5" stroke="#2a2a2a" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+</g>
+</g>
+<g>
+<rect x="34" y="276" width="168" height="62" rx="12" fill="#ffb627"/>
+<rect x="34" y="322" width="168" height="8" fill="#e89a10"/>
+<path d="M186 282 q14 2 16 22 v22 h-16z" fill="#bfe3f7"/>
+<g fill="#bfe3f7"><rect x="46" y="284" width="26" height="22" rx="3"/><rect x="80" y="284" width="26" height="22" rx="3"/><rect x="114" y="284" width="26" height="22" rx="3"/><rect x="148" y="284" width="26" height="22" rx="3"/></g>
+<g fill="#f3c19a"><circle cx="59" cy="300" r="7"/><circle cx="127" cy="300" r="7"/></g>
+<g fill="#c98b5e"><circle cx="93" cy="300" r="7"/><circle cx="161" cy="300" r="7"/></g>
+<g fill="#4a2a14"><path d="M52 298 q7-10 14 0z"/><path d="M120 298 q7-10 14 0z"/></g>
+<g fill="#2a1c14"><path d="M86 298 q7-10 14 0z"/><path d="M154 298 q7-10 14 0z"/></g>
+<g fill="#1b2a41"><circle cx="56.5" cy="301.5" r="1.1"/><circle cx="61.5" cy="301.5" r="1.1"/><circle cx="90.5" cy="301.5" r="1.1"/><circle cx="95.5" cy="301.5" r="1.1"/><circle cx="124.5" cy="301.5" r="1.1"/><circle cx="129.5" cy="301.5" r="1.1"/><circle cx="158.5" cy="301.5" r="1.1"/><circle cx="163.5" cy="301.5" r="1.1"/></g>
+<circle cx="196" cy="326" r="4" fill="#fff6c0"/>
+<circle cx="70" cy="340" r="13" fill="#2f2f2f"/><circle cx="70" cy="340" r="5" fill="#9aa3ad"/>
+<circle cx="168" cy="340" r="13" fill="#2f2f2f"/><circle cx="168" cy="340" r="5" fill="#9aa3ad"/>
+</g>
+<g>
+<ellipse cx="512" cy="346" rx="40" ry="6" fill="#7f9a4a" opacity=".4"/>
+<path d="M540 338 q18 2 28 -10" stroke="#d9a55a" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M566 330.5 q1.5 -1.5 2.5 -3" stroke="#1f1f1f" stroke-width="8" stroke-linecap="round" fill="none"/>
+<ellipse cx="514" cy="304" rx="30" ry="38" fill="#d9a55a"/>
+<ellipse cx="536" cy="326" rx="16" ry="18" fill="#cf9a4e"/>
+<ellipse cx="510" cy="296" rx="14" ry="22" fill="#f1dcae"/>
+<rect x="494" y="308" width="11" height="36" rx="5" fill="#d9a55a"/><rect x="512" y="308" width="11" height="36" rx="5" fill="#d9a55a"/>
+<ellipse cx="499" cy="344" rx="8" ry="4" fill="#cf9a4e"/><ellipse cx="518" cy="344" rx="8" ry="4" fill="#cf9a4e"/>
+<g fill="#5a3a1a"><circle cx="530" cy="290" r="2.4"/><circle cx="538" cy="304" r="2.4"/><circle cx="526" cy="312" r="2"/><circle cx="540" cy="320" r="2.4"/><circle cx="532" cy="330" r="2"/><circle cx="498" cy="318" r="1.8"/><circle cx="500" cy="330" r="1.8"/><circle cx="517" cy="322" r="1.8"/><circle cx="520" cy="334" r="1.8"/><circle cx="494" cy="288" r="2"/></g>
+<path d="M494 226 l-6 -26 l18 14z" fill="#d9a55a"/><path d="M530 226 l6 -26 l-18 14z" fill="#d9a55a"/>
+<path d="M496 222 l-4 -16 l9 10z" fill="#f1dcae"/><path d="M528 222 l4 -16 l-9 10z" fill="#f1dcae"/>
+<path d="M488 201 l-2 -14 l4 12z" fill="#1f1f1f"/><path d="M536 201 l2 -14 l-4 12z" fill="#1f1f1f"/>
+<circle cx="512" cy="242" r="24" fill="#d9a55a"/>
+<path d="M492 238 q-12 14 -10 34 l7 -8 l3 10 l5 -9 q2-12 3-24z" fill="#efe2c4"/>
+<path d="M532 238 q12 14 10 34 l-7 -8 l-3 10 l-5 -9 q-2-12 -3-24z" fill="#efe2c4"/>
+<path d="M489 250 q-2 8 0 14 M535 250 q2 8 0 14" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" fill="none"/>
+<ellipse cx="512" cy="254" rx="12" ry="9" fill="#f6ead0"/>
+<g fill="#5a3a1a"><circle cx="500" cy="230" r="1.6"/><circle cx="512" cy="226" r="1.6"/><circle cx="524" cy="230" r="1.6"/></g>
+<ellipse cx="503" cy="242" rx="4" ry="3.4" fill="#e8b830"/><ellipse cx="521" cy="242" rx="4" ry="3.4" fill="#e8b830"/>
+<ellipse cx="503" cy="242" rx="1.4" ry="3" fill="#1b1b1b"/><ellipse cx="521" cy="242" rx="1.4" ry="3" fill="#1b1b1b"/>
+<path d="M508 250 h8 l-4 4z" fill="#a0584a"/>
+<path d="M512 254 v3 q-3 3 -6 1 M512 257 q3 3 6 1" stroke="#5a3a1a" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+</g>
+<g fill="#4f7d3a"><ellipse cx="470" cy="352" rx="36" ry="16"/><ellipse cx="560" cy="356" rx="34" ry="14"/></g>
+<g>
+<path d="M392 372 q22-26 44 0z" fill="#a8a060"/>
+<ellipse cx="414" cy="368" rx="10" ry="6" fill="#4a3420"/>
+<ellipse cx="380" cy="378" rx="22" ry="4" fill="#7f9a4a" opacity=".4"/>
+<circle cx="396" cy="368" r="4.5" fill="#fff"/>
+<ellipse cx="382" cy="364" rx="15" ry="11" fill="#9c8670"/>
+<ellipse cx="376" cy="374" rx="5" ry="3" fill="#8a745e"/>
+<ellipse cx="368" cy="340" rx="3" ry="11" transform="rotate(-14 368 340)" fill="#9c8670"/>
+<ellipse cx="374" cy="340" rx="3" ry="11" transform="rotate(8 374 340)" fill="#8a745e"/>
+<circle cx="370" cy="356" r="8.5" fill="#9c8670"/>
+<circle cx="366" cy="354" r="1.8" fill="#1b2a41"/>
+<circle cx="362" cy="359" r="1.4" fill="#f28fa8"/>
+</g>
+</svg>

@@ -274,8 +274,12 @@ const normPlain=t=>clean(base(t).replace(/(\d+)\s*h(?![a-z0-9])/g,'$1 hora').rep
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
 /* uma palavra da resposta bate com uma palavra-chave: igual, com a unidade colada (15min), com outro fim (molhado, molhada) ou com erros de ortografia */
 function matchTok(t,k){if(t===k)return true;if(/\d/.test(k))return t.startsWith(k)&&/^[a-z]{1,8}$/.test(t.slice(k.length));if(k.length<=3)return false;if(k.length>=5&&t.startsWith(k.slice(0,k.length-1))&&t.length<=k.length+3)return true;const tol=k.length>=8?2:k.length>=5?1:0;return tol>0&&lev(t,k)<=tol}
-/* expressões de várias palavras: iguais; nas ideias erradas (erros), palavras seguidas com a mesma tolerância ("rastega com as patas") */
-function hasWord(tokens,text,w,fuzzy){const k=norm(w);if(!k)return false;if(k.includes(' ')){if(!fuzzy)return(' '+text+' ').includes(' '+k+' ');const ks=k.split(' ');for(let i=0;i+ks.length<=tokens.length;i++)if(ks.every((x,j)=>matchTok(tokens[i+j],x)))return true;return false}
+/* expressões de várias palavras: iguais; nas ideias erradas (erros), palavras seguidas com a mesma tolerância ("rastega com as patas") e sem negação */
+const NEG=/^(nao|nunca|nem|jamais)$/;
+/* nas ideias erradas, uma expressão com "não", "nunca" ou "nem" nas 4 palavras antes ("não se põe a cabeça para trás") não conta */
+const negada=(tokens,i)=>tokens.slice(Math.max(0,i-4),i).some(t=>NEG.test(t));
+function hasWord(tokens,text,w,fuzzy){const k=norm(w);if(!k)return false;if(fuzzy){const ks=k.split(' ');for(let i=0;i+ks.length<=tokens.length;i++)if(ks.every((x,j)=>matchTok(tokens[i+j],x))&&!negada(tokens,i))return true;return false}
+  if(k.includes(' '))return(' '+text+' ').includes(' '+k+' ');
   return tokens.some(t=>matchTok(t,k))}
 function tri(s){const x='  '+s+' ',m=new Map();for(let i=0;i<x.length-2;i++){const g=x.slice(i,i+3);m.set(g,(m.get(g)||0)+1)}return m}
 function dice(a,b){const A=tri(a),B=tri(b);let n=0,ta=0,tb=0;A.forEach(v=>ta+=v);B.forEach(v=>tb+=v);A.forEach((v,g)=>n+=Math.min(v,B.get(g)||0));return ta+tb?2*n/(ta+tb):0}

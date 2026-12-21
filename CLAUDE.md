@@ -8,7 +8,7 @@ Todo o texto da aplicação é em português de Portugal (pequeno-almoço, autoc
 
 ## Estado atual
 
-O site está publicado no GitHub Pages desde 2026-12-20. Tem 61 histórias: 22 de Português, 24 de Matemática e 15 de Estudo do Meio. As 20 histórias acrescentadas a 2026-12-20 foram escritas por agentes e revistas por uma professora de Português, um professor de Matemática, um revisor de ilustrações e dois validadores do corretor, que testaram mais de 400 respostas inventadas às cegas.
+O site está publicado no GitHub Pages desde 2026-12-20. Tem 76 histórias: 22 de Português, 24 de Matemática e 30 de Estudo do Meio (10 por nível). As 20 histórias acrescentadas a 2026-12-20 foram escritas por agentes e revistas por uma professora de Português, um professor de Matemática, um revisor de ilustrações e dois validadores do corretor, que testaram mais de 400 respostas inventadas às cegas.
 
 - Repositório público: `https://github.com/Eguerraa/lerepensar`, branch `main`.
 - Site: `https://eguerraa.github.io/lerepensar/` (GitHub Pages, branch `main`, pasta `/`). Cada push para `main` publica de novo em cerca de um minuto.
@@ -18,6 +18,8 @@ O site está publicado no GitHub Pages desde 2026-12-20. Tem 61 histórias: 22 d
 Falta fazer:
 
 1. Experimentar num aparelho real o que não se consegue simular aqui (os testes correram em Chromium, sem Safari): no iPhone ou iPad, responder errado com o teclado aberto e ver se o teclado fica aberto e o painel do texto à vista; o teclado do campo das horas (tem de ter "h" e ":"); o gesto de voltar do tablet; "Ouvir a história" com uma voz portuguesa.
+
+O 3.º lote (15 histórias de Estudo do Meio, 2026-12-21: dentes, pele, roda dos alimentos, sono e exercício, primeiros socorros, habitats, animais domésticos, metamorfose, o inverno dos animais, o lince-ibérico, árvores, plantas que comemos, cortiça, o caminho da água na planta, algas) seguiu o mesmo processo. Os factos de saúde foram confirmados no SNS 24, na DGS e no INEM; os do lince no ICNF e na UICN; os da cortiça no Decreto-Lei 169/2001.
 
 O 2.º lote (35 histórias, 2026-12-20) seguiu as Aprendizagens Essenciais do 3.º ano de março de 2026. Nos problemas, a ajuda segue as fases do livro PLIM! Aprendo a Resolver Problemas (o que sabes, o que te perguntam, escolhe uma estratégia, confirma), sem copiar enunciados. As páginas do livro não estão online.
 2. Limpeza: a pasta antiga `~/Dev/ler-e-pensar` (versão Docker abandonada) tem uma chave SSH em `.deploy/` que já não é precisa. Perguntar ao Emanuel antes de apagar. Se a chave `claude-ler-e-pensar` chegou a ser autorizada na máquina Spaceship, deve ser retirada de lá.
@@ -101,7 +103,7 @@ A decisão é sempre imediata, certo ou errado. O Emanuel recusou explicitamente
 1. Normaliza o texto: minúsculas, sem acentos, "+" passa a "mais". As palavras são procuradas em duas versões da resposta: uma com as horas juntas ("1 hora e 15", "17h e 30", "17 e 30" passam a "1h15", "17h30") e outra sem essa junção e com as unidades coladas separadas ("1h" passa a "1 hora", "15min" a "15 minutos"), para não perder "1 hora" nem "15 minutos".
 2. Se a resposta for quase igual à pergunta: errado ("Copiaste a pergunta…").
 3. Para cada conceito, procura qualquer uma das `palavras`. Aceita erros de ortografia (distância de Levenshtein 1 em palavras com 5 a 7 letras, 2 em palavras com 8 ou mais), variações no fim da palavra (molhado, molhada, molhados) e expressões de várias palavras. "<" e ">" passam a "menor que" e "maior que". Palavras com 3 letras ou menos só contam se forem exatamente iguais. Números só contam se forem iguais ou tiverem a unidade colada ("15min", "18h45min", "200m" batem com "15", "18h45", "200"). Este último ponto foi um erro real: uma resposta certa do treino com "15min" deu errado.
-4. Ideias erradas: se a resposta tiver uma expressão de `erros` (lista de `{"palavras": [...], "pista": "..."}`), é errado e aparece "Cuidado!" com a pista. Por exemplo "a cobra rasteja com as patas". Estas expressões aceitam erros de ortografia em cada palavra. Usar só expressões específicas da ideia errada, que não apareçam em respostas certas nem em negações.
+4. Ideias erradas: se a resposta tiver uma expressão de `erros` (lista de `{"palavras": [...], "pista": "..."}`), é errado e aparece "Cuidado!" com a pista. Por exemplo "a cobra rasteja com as patas". Estas expressões aceitam erros de ortografia em cada palavra, e não contam se houver "não", "nunca", "nem" ou "jamais" nas 4 palavras antes ("não se deve pôr a cabeça para trás" está certo). Uma ideia errada que é ela própria negativa escreve-se com a negação dentro da expressão. Usar só expressões específicas da ideia errada, que não apareçam em respostas certas nem em negações.
 5. Se faltar um conceito com `"essencial": true`: errado, com a pista desse conceito.
 6. Certo e completo se encontrar pelo menos `minimo` conceitos, ou se a semelhança com o `model` ou os `exemplos` (Dice de trigramas) for de 0,62 ou mais.
 7. Parcial se tiver os essenciais e pelo menos um conceito, sem chegar ao `minimo`. Conta como certa, com os pontos todos (decisão do Emanuel), e mostra "Está certo! Uma resposta completa seria assim: " seguido do `model`.
@@ -166,16 +168,31 @@ Casos testados: "o tomas tambem ficou todo molhdo" dá certo. "Que o Tomás tamb
 | Estudo do Meio | 1 | revestimento | Penas, pelos e escamas |
 | Estudo do Meio | 1 | locomocao | Quem anda, quem voa, quem nada |
 | Estudo do Meio | 1 | partes | As partes da planta |
+| Estudo do Meio | 1 | dentes | Os dentes de leite |
+| Estudo do Meio | 1 | pele | A pele que nos protege |
+| Estudo do Meio | 1 | habitat | Onde vivem os animais? |
+| Estudo do Meio | 1 | domesticos | Animais domésticos e selvagens |
+| Estudo do Meio | 1 | arvores | As árvores do parque |
 | Estudo do Meio | 2 | respirar | Ar para dentro, ar para fora |
 | Estudo do Meio | 2 | coracao | O coração é uma bomba |
 | Estudo do Meio | 2 | comer | O que comem os animais? |
 | Estudo do Meio | 2 | feijao | O feijão que cresceu no algodão |
 | Estudo do Meio | 2 | precisa | Do que precisa uma planta? |
+| Estudo do Meio | 2 | alimentacao | A roda dos alimentos |
+| Estudo do Meio | 2 | sono | Dormir e mexer |
+| Estudo do Meio | 2 | metamorfose | Da lagarta à borboleta |
+| Estudo do Meio | 2 | comemos | As plantas que comemos |
+| Estudo do Meio | 2 | cortica | O sobreiro e a cortiça |
 | Estudo do Meio | 3 | esqueleto | Ossos, músculos e uma queda |
 | Estudo do Meio | 3 | nascer | Nascer de um ovo ou da barriga da mãe |
 | Estudo do Meio | 3 | cadeia | Quem come quem? |
 | Estudo do Meio | 3 | flor | Da flor ao fruto |
 | Estudo do Meio | 3 | folhas | As folhas fabricam alimento |
+| Estudo do Meio | 3 | socorros | Uma tarde de primeiros socorros |
+| Estudo do Meio | 3 | inverno | Como passam o inverno os animais |
+| Estudo do Meio | 3 | lince | O lince-ibérico |
+| Estudo do Meio | 3 | aguaplanta | O caminho da água na planta |
+| Estudo do Meio | 3 | algas | As algas da praia |
 
 Os professores trocaram de nível `sumos` (para o 2) e `mercado` (para o 3) no 1.º lote, e `chocolates` (para o 3) e `grafico` (para o 2) no 2.º lote.
 
