@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Ler e pensar</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Ler e pensar">
+<meta name="theme-color" content="#bfe6ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f2238" media="(prefers-color-scheme: dark)">
 <meta name="claude:search" content="Jogo de leitura para crianças do 3.º ano: a criança lê uma história ilustrada, ouve-a em voz alta e responde a perguntas de escolha múltipla, números e respostas escritas. Cada resposta é corrigida na hora, com estrelas, dicas e mensagens de parabéns ou de tentar outra vez. Parece um caderno de fichas de interpretação e problemas de matemática transformado em jogo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,6 +120,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .pais section{background:var(--card);border-radius:22px;padding:16px 20px;margin-bottom:18px}.pais h3{font-size:24px;margin-bottom:8px}
 .pais table{width:100%;border-collapse:collapse;font-size:16px}.pais th,.pais td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}.pais th{color:var(--soft);font-size:14px}
 .pais .nota{color:var(--soft);font-size:15px}
+.pais h4{font-size:18px;margin:16px 0 4px}.pais .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .pais td:not(:first-child){white-space:nowrap}
 .pais .dif,.pais .dif ul,.pais .tent{list-style:none;margin:0;padding:0}.pais .dif>li{border-top:1px solid var(--line);padding:12px 0}.pais .dif>li>small,.pais .meta{color:var(--soft);font-size:14px}
 .pais .qq>li{margin:10px 0 0;padding-left:12px;border-left:4px solid var(--line)}.pais .pq{font-weight:700}
@@ -261,7 +268,32 @@ let hist=[],ptVoice=null;
 /* histórias cujo resultado já ficou guardado (ao responder à última pergunta) e nível que abriu em cada uma; o que está a ser lido em voz alta */
 const guardadas=new Set(),subiu={};let lendo=null,fala=null;
 const RKEY='lep-resultados';
-function loadResults(){try{return JSON.parse(localStorage.getItem(RKEY)||'[]')}catch(e){return []}}
+function loadResults(){try{const r=JSON.parse(localStorage.getItem(RKEY)||'[]');return Array.isArray(r)?r:[]}catch(e){return []}}
+
+/* Cópia do progresso: o nome, as estrelas e os resultados (as histórias a meio ficam de fora).
+   juntaCopia junta a cópia ao que já está no aparelho, sem apagar nada: fica a melhor estrela de cada história,
+   os resultados das duas (sem repetidos, os 200 mais recentes) e o nome do aparelho, ou o da cópia se o aparelho não tiver.
+   Devolve null se não for uma cópia do Ler e pensar. Os dados da cópia são limpos antes de entrar (números dentro dos limites, textos curtos). */
+const ID=/^[a-z0-9-]{1,40}$/;
+const inteiro=(v,a,b)=>{v=Math.round(Number(v));return Number.isFinite(v)?Math.min(b,Math.max(a,v)):a};
+const texto=(v,n=2000)=>v==null||typeof v==='object'?'':String(v).slice(0,n);
+function limpaRes(r){if(!r||typeof r!=='object'||!ID.test(r.historia))return null;
+  const o={historia:r.historia,titulo:texto(r.titulo,200),disciplina:texto(r.disciplina,20),nivel:inteiro(r.nivel,0,9),nome:texto(r.nome,40),pontos:inteiro(r.pontos,0,999),max:inteiro(r.max,0,999),quando:inteiro(r.quando,0,8.64e15),estrelas:inteiro(r.estrelas,0,3)};
+  o.respostas=(Array.isArray(r.respostas)?r.respostas:[]).slice(0,50).map(x=>{x=x&&typeof x==='object'?x:{};
+    const y={pergunta:texto(x.pergunta,500),resposta:texto(x.resposta),tentadas:(Array.isArray(x.tentadas)?x.tentadas:[]).slice(0,20).map(t=>texto(t)),tentativas:inteiro(x.tentativas,0,99),pontos:inteiro(x.pontos,0,2),ajuda:inteiro(x.ajuda,0,9),esperado:texto(x.esperado)};
+    if(typeof x.certa==='boolean')y.certa=x.certa;return y});
+  return o}
+function juntaCopia(atual,copia){
+  if(!copia||typeof copia!=='object'||copia.app!=='lerepensar'||!Array.isArray(copia.resultados))return null;
+  const best=new Map();
+  for(const src of [atual.estrelas,copia.estrelas])if(src&&typeof src==='object')for(const[k,v]of Object.entries(src))if(ID.test(k))best.set(k,Math.max(best.get(k)||0,inteiro(v,0,3)));
+  const vistos=new Set(),res=[];
+  for(const r of [...(atual.resultados||[]),...copia.resultados.slice(-1000).map(limpaRes)]){if(!r)continue;const k=r.historia+'|'+r.quando;if(vistos.has(k))continue;vistos.add(k);res.push(r)}
+  res.sort((a,b)=>(a.quando||0)-(b.quando||0));
+  return {nome:atual.nome||texto(copia.nome,40).trim(),estrelas:Object.fromEntries(best),resultados:res.slice(-200)}}
+const copiaDe=()=>({app:'lerepensar',versao:1,feita:new Date().toISOString(),nome:S.name,estrelas:S.best,resultados:loadResults()});
+/* põe no aparelho o progresso junto; o loadHist volta a contar as estrelas pelos resultados e grava o lep-v1 */
+function aplicaCopia(j){S.name=j.nome;S.best=j.estrelas;try{localStorage.setItem(RKEY,JSON.stringify(j.resultados))}catch(e){}loadHist()}
 function saveResult(row){const all=loadResults();all.push(row);try{localStorage.setItem(RKEY,JSON.stringify(all.slice(-200)))}catch(e){}return row}
 
 /* Corretor local das respostas escritas: ideias-chave, sinónimos, tolerância a erros e exemplos */
@@ -403,14 +435,66 @@ function renderPais(){
     return `<ul class="tent">${t.map((v,k)=>{const ok=x.certa&&k===t.length-1;return `<li>${k+1}.ª resposta: <q>${esc(v||'(sem resposta)')}</q> <span class="${ok?'c':'e'}">${ok?'certa':'errada'}</span></li>`}).join('')}</ul>`};
   const falhou=x=>x.certa===false||(x.certa===undefined&&!x.pontos);
   const meta=x=>`<span class="meta">${x.pontos} de 2 pontos${x.ajuda?' · pediu ajuda ('+x.ajuda+(x.ajuda===1?' passo':' passos')+')':''}${falhou(x)&&x.esperado?' · resposta certa: '+esc(x.esperado):''}</span>`;
-  $('#app').innerHTML=`<div class="areah"><button class="ghost" id="menu">Voltar ao início</button><h2 id="titulo" tabindex="-1">Para os pais</h2><p class="nota">Estes resultados ficam só neste browser. Noutro computador ou tablet, os resultados são outros.${nomes.length>1?' Há resultados com os nomes: '+nomes.map(esc).join(', ')+'.':''}</p></div>
+  $('#app').innerHTML=`<div class="areah"><button class="ghost" id="menu">Voltar ao início</button><h2 id="titulo" tabindex="-1">Para os pais</h2><p class="nota">Estes resultados ficam só neste aparelho, ${instalada()?'dentro desta app':'dentro deste browser'}.${nomes.length>1?' Há resultados com os nomes: '+nomes.map(esc).join(', ')+'.':''}</p></div>
   <div class="pais">
+  <section id="copia"><h3>Guardar o progresso</h3>
+  <p class="nota">${instalada()?'O progresso fica só neste aparelho, dentro desta app. Guarda uma cópia de vez em quando, para não o perder se mudares de aparelho.':'O progresso fica só neste aparelho, dentro deste browser. No iPad e no iPhone, o Safari apaga-o se passarem 7 dias de uso do Safari sem abrir este site. Para o proteger, instala a app e guarda uma cópia de vez em quando.'}</p>
+  <h4>Instalar a app</h4>${instalacaoHTML()}
+  <h4>Cópia do progresso</h4>
+  <p>Guarda num ficheiro o nome, as estrelas e os resultados. Para passar o progresso para outro aparelho, ou para a app instalada, recupera lá a cópia. A cópia junta-se ao que já existe e não apaga nada.</p>
+  <p class="botoes"><button class="big" id="guardar">Guardar uma cópia</button><button class="ghost" id="recuperar">Recuperar uma cópia</button><input type="file" id="ficheiro" accept=".json,application/json" hidden></p>
+  <p class="nota" id="copiamsg" role="status">${ultimaCopia()?'Última cópia feita neste aparelho: '+data(ultimaCopia())+'.':'Ainda não foi feita nenhuma cópia neste aparelho.'}</p>
+  </section>
   <section><h3>Resumo</h3><table><thead><tr><th>Disciplina</th><th>Histórias feitas</th><th>Estrelas</th><th>Nível aberto</th></tr></thead><tbody>${resumo}</tbody></table><p class="nota">${res.length} ${res.length===1?'história feita':'histórias feitas'} no total${res.length?', a última em '+data(res[0].quando):''}.</p></section>
   <section><h3>Onde precisou de ajuda</h3>${dif.length?`<ul class="dif">${dif.map(({r,m})=>`<li><b>${esc(r.titulo||r.historia)}</b> <small>${est(r.estrelas||0)} · ${r.pontos} de ${r.max} pontos · ${data(r.quando)}${quem(r)}</small><ul class="qq">${m.map(({x})=>`<li><span class="pq">${esc(x.pergunta)}</span>${tent(x)}${meta(x)}</li>`).join('')}</ul></li>`).join('')}</ul>`:'<p class="nota">Ainda não há perguntas com erros ou ajuda.</p>'}</section>
   <section><h3>Respostas escritas</h3>${txt.length?`<ul class="dif">${txt.slice(0,20).map(({r,x})=>`<li><small>${esc(r.titulo||r.historia)} · ${data(r.quando)}${quem(r)}</small><br><span class="pq">${esc(x.pergunta)}</span>${tent(x)}${meta(x)}</li>`).join('')}</ul>`:'<p class="nota">Ainda não há respostas escritas.</p>'}</section>
   </div>`;
   $('#menu').onclick=()=>{S.view='menu';render();scrollTo(0,0)};
+  $('#guardar').onclick=guardaCopia;
+  $('#recuperar').onclick=()=>$('#ficheiro').click();
+  $('#ficheiro').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)recuperaCopia(f)};
+  const ib=$('#instalar');if(ib)ib.onclick=async()=>{const p=pedidoInstalar;if(!p)return;pedidoInstalar=null;p.prompt();try{await p.userChoice}catch(e){}renderPais()};
 }
+
+/* instalação: o Chrome e o Edge avisam com beforeinstallprompt (guardado para o botão "Instalar a app" e sem aparecer à criança);
+   no iPad e no iPhone só se instala pelo Safari, em Partilhar */
+let pedidoInstalar=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedidoInstalar=e;if(S.view==='pais')renderPais()});
+addEventListener('appinstalled',()=>{pedidoInstalar=null;if(S.view==='pais')renderPais()});
+const instalada=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ehIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+function instalacaoHTML(){
+  if(instalada())return '<p>A app está instalada neste aparelho e funciona sem internet.</p>';
+  if(ehIOS())return '<p>No Safari, toca em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>. Se não o vires, está dentro de <b>Ver mais</b>. No iPhone, o Partilhar pode estar no menu ≡, ao lado do endereço. A app fica com ícone próprio e funciona sem internet.</p><p class="nota">A app instalada começa sem o progresso que está no Safari. Antes de instalar, guarda uma cópia aqui. Depois abre a app, vem a esta página e recupera a cópia.</p>';
+  if(pedidoInstalar)return '<p class="botoes"><button class="ghost" id="instalar">Instalar a app</button></p><p>A app fica com ícone próprio e funciona sem internet.</p>';
+  return '<p>No menu do browser, escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b> (no Safari do Mac: Ficheiro, Adicionar ao Dock). A app fica com ícone próprio e funciona sem internet.</p>';
+}
+const ultimaCopia=()=>{try{return Number(localStorage.getItem('lep-copia'))||0}catch(e){return 0}};
+const msgCopia=t=>{const m=$('#copiamsg');if(m)m.textContent=t};
+/* data e hora no nome do ficheiro: com só a data, a segunda cópia do dia tinha o mesmo nome e os Ficheiros do iPad não a guardavam */
+const agoraNome=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'-'+z(d.getHours())+'h'+z(d.getMinutes())};
+/* "Guardar o progresso" fica no topo da página dos pais: no simulador do iPad (iOS 27.3), com a página descida, o Safari abria o menu de partilhar
+   deslocado para cima, fora do ecrã. Visto a 2026-12-22.
+   No iPad e no iPhone abre o menu de partilhar (Guardar em Ficheiros, iCloud Drive, AirDrop, email);
+   nos outros browsers descarrega o ficheiro. Não usa um link para o ficheiro na app instalada do iPhone, onde a página ficava presa */
+async function guardaCopia(){
+  const nome='ler-e-pensar-'+agoraNome()+'.json';
+  const f=new File([JSON.stringify(copiaDe())],nome,{type:'application/json'});
+  const feito=t=>{try{localStorage.setItem('lep-copia',String(Date.now()))}catch(e){}msgCopia(t)};
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f]});feito('Cópia feita: '+nome+'.')}catch(e){if(e.name!=='AbortError')msgCopia('Não consegui fazer a cópia. Tenta outra vez.')}
+    return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=nome;document.body.append(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+  feito('Cópia guardada nas transferências, com o nome '+nome+'.')}
+async function recuperaCopia(f){
+  let d=null;if(f.size<5e6)try{d=JSON.parse(await f.text())}catch(e){}
+  const j=juntaCopia({nome:S.name,estrelas:S.best,resultados:loadResults()},d);
+  if(!j){msgCopia('Este ficheiro não é uma cópia do Ler e pensar.');return}
+  aplicaCopia(j);renderPais();
+  const t=Date.parse(d.feita),n=Object.values(S.best).filter(v=>v>0).length;
+  msgCopia(`Cópia${Number.isFinite(t)?' de '+new Date(t).toLocaleDateString('pt-PT'):''} recuperada. Agora há ${n} ${n===1?'história':'histórias'} com estrelas e ${j.resultados.length} ${j.resultados.length===1?'resultado':'resultados'}.`);
+  $('#copia').scrollIntoView({block:'start'});$('#recuperar').focus({preventScroll:true})}
 
 function drawHist(){
   const ul=$('#hl');if(!ul)return;
@@ -506,6 +590,24 @@ function moreCue(){const t=$('.reader .txt'),m=$('#more'),rd=$('.reader');if(!t|
   m.onclick=()=>t.scrollBy({top:t.clientHeight*.7,behavior:reduz()?'auto':'smooth'});
   /* numa só coluna o painel tapa o topo do ecrã: o que recebe o foco fica abaixo dele */
   document.documentElement.style.scrollPaddingTop=rd.offsetWidth>innerWidth*.8?rd.offsetHeight+12+'px':''}
+/* iPad e iPhone: ao abrir o teclado, o Safari põe o campo à vista sem contar com o painel do texto (ignora o scroll-padding)
+   e o campo fica escondido debaixo do painel. Visto no simulador do iPad a 2026-12-22. Quando o campo recebe o foco
+   e quando o teclado acaba de abrir, a página desce ou sobe só o necessário para o campo ficar entre o painel e o teclado. */
+function campoVisivel(el){
+  const rd=$('.reader');if(!rd||!el||!el.isConnected||rd.offsetWidth<=innerWidth*.8)return;
+  /* a caixa e o botão Verificar juntos (o formulário); a pergunta também, se couber tudo entre o painel e o teclado */
+  /* depois de uma resposta errada, a mensagem por baixo também conta */
+  const f=el.closest('[data-f]')||el,r=f.getBoundingClientRect(),q=el.closest('.q'),qt=q?q.getBoundingClientRect().top:r.top;
+  const m=q&&q.querySelector('[id^="m-"]'),fim=Math.max(r.bottom,m&&m.offsetHeight?m.getBoundingClientRect().bottom:0);
+  /* no iPhone (iOS 27) a barra flutuante do teclado (setas e ✓) fica por cima da página, dentro da área que o Safari dá como visível:
+     nos ecrãs de toque deixa uma margem do tamanho dela. Visto no simulador a 2026-12-22 */
+  const vv=window.visualViewport,topo=rd.getBoundingClientRect().bottom+8,fundo=(vv?vv.offsetTop+vv.height:innerHeight)-(matchMedia('(pointer: coarse)').matches?60:8),cabe=fundo-topo;
+  const cima=fim-qt<=cabe?qt:r.top;
+  if(fim-cima>cabe||cima<topo)scrollBy(0,cima-topo);else if(fim>fundo)scrollBy(0,fim-fundo)}
+const campo=()=>{const el=document.activeElement;return el&&el.matches&&el.matches('.q input,.q textarea')?el:null};
+/* o teclado demora a abrir e o visualViewport só muda no fim: verifica várias vezes (no simulador do iPhone, só aos 400 ms não chegava) */
+document.addEventListener('focusin',()=>{const el=campo();if(el){campoVisivel(el);for(const t of [250,500,800,1200])setTimeout(()=>{if(campo()===el)campoVisivel(el)},t)}});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{const el=campo();if(el)campoVisivel(el)});
 addEventListener('resize',()=>{if(S.view==='story')moreCue()});
 if(document.fonts)document.fonts.ready.then(()=>{if(S.view==='story')moreCue()});
 function say(t){const s=$('#sr');if(!s)return;s.textContent='';setTimeout(()=>{s.textContent=t},60)}
@@ -594,6 +696,10 @@ function start(){try{const p=JSON.parse(localStorage.getItem('lep-v1')||'null');
 }
 start();
 if('speechSynthesis' in window)speechSynthesis.getVoices();
+/* sem internet: o sw.js guarda a app e as imagens (só em https ou localhost; no IP da rede de casa não há service worker) */
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* na app instalada, pede ao browser para não apagar os dados quando faltar espaço */
+if(instalada()&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 </script>
 </body>

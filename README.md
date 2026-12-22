@@ -9,7 +9,8 @@ Jogo de leitura, problemas de matemática e estudo do meio para o 3.º ano. A cr
 - `index.html`: a aplicação inteira (níveis, pontos, ajuda e corretor).
 - `stories.json`: histórias, perguntas, soluções e passos de ajuda.
 - `img/`: ilustrações de cada história.
-- O progresso e os resultados ficam guardados no browser de cada computador.
+- O progresso e os resultados ficam guardados no browser de cada computador. Na página "Para os pais" dá para guardar uma cópia do progresso num ficheiro e recuperá-la noutro aparelho.
+- `manifest.json`, `sw.js` e `icons/`: a app pode ser instalada no ecrã principal e funciona sem internet.
 
 ## Níveis
 
@@ -40,4 +41,4 @@ python3 -m http.server 8000
 
 e abrir http://localhost:8000.
 
-Testes: `node tests/corretor.js`, `node tests/leitores.js`, `python3 tests/estrutura.py` e `python3 tests/browser.py`.
+Testes: `node tests/corretor.js`, `node tests/leitores.js`, `node tests/copia.js`, `python3 tests/estrutura.py`, `python3 tests/browser.py` e `python3 tests/pwa.py`.

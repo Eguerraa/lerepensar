@@ -46,5 +46,17 @@ for f in sorted(os.listdir(os.path.join(raiz, "img"))):
     svg = open(p).read()
     if 'viewBox="0 0 640 400"' not in svg: e(f"{f}: viewBox diferente de 0 0 640 400")
     if re.search(r"<script|href=\"http", svg): e(f"{f}: script ou referência externa")
+# app instalável: os ficheiros que o sw.js guarda e os ícones do manifest.json têm de existir (senão o service worker não instala)
+sw = open(os.path.join(raiz, "sw.js")).read()
+base = re.search(r"const BASE = \[(.*?)\];", sw, re.S)
+if not base: e("sw.js: não encontrei a lista BASE")
+else:
+    for f in re.findall(r"'([^']+)'", base.group(1)):
+        if f != "./" and not os.path.exists(os.path.join(raiz, f)): e(f"sw.js: falta {f}")
+man = json.load(open(os.path.join(raiz, "manifest.json")))
+for ic in man.get("icons", []):
+    if not os.path.exists(os.path.join(raiz, ic["src"])): e(f"manifest.json: falta {ic['src']}")
+for k in ("name", "short_name", "start_url", "display", "icons"):
+    if k not in man: e(f"manifest.json: falta {k}")
 print("\n".join(erros) or f"OK: {len(st)} histórias e {len(os.listdir(os.path.join(raiz, 'img')))} imagens")
 sys.exit(1 if erros else 0)

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ler e pensar: um livro aberto com uma estrela">
+<rect width="512" height="512" rx="112" fill="#ffe7a3"/>
+<circle cx="256" cy="262" r="170" fill="#ffd84a"/>
+<g fill="#ff8a1f"><path d="M256 84 267.2 112.6 297.8 114.4 274.1 133.9 281.9 163.6 256 147 230.1 163.6 237.9 133.9 214.2 114.4 244.8 112.6Z" stroke="#ff8a1f" stroke-width="8" stroke-linejoin="round"/><path d="M122 132l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/><path d="M392 150l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></g>
+<ellipse cx="256" cy="372" rx="150" ry="12" fill="#000" opacity=".12"/>
+<path d="M256 214q-70 -38 -140 -14v150q70 -24 140 14z" fill="#fff" stroke="#2f7fc1" stroke-width="10" stroke-linejoin="round"/>
+<path d="M256 214q70 -38 140 -14v150q-70 -24 -140 14z" fill="#fff" stroke="#2f7fc1" stroke-width="10" stroke-linejoin="round"/>
+<g stroke="#a9c6e3" stroke-width="7" stroke-linecap="round" fill="none"><path d="M140 232q48 -12 94 6"/><path d="M140 262q48 -12 94 6"/><path d="M140 292q48 -12 94 6"/><path d="M140 322q34 -8 66 4"/><path d="M278 238q46 -18 94 -6"/><path d="M278 268q46 -18 94 -6"/><path d="M278 298q46 -18 94 -6"/></g>
+</svg>
