@@ -10,7 +10,7 @@ Todo o texto da aplicação é em português de Portugal (pequeno-almoço, autoc
 
 ## Estado atual
 
-O site está publicado no GitHub Pages desde 2026-12-20. Desde 2026-12-22 instala-se no ecrã principal, funciona sem internet e grava o progresso online no Supabase, com um código da família. Tem 76 histórias: 22 de Português, 24 de Matemática e 30 de Estudo do Meio (10 por nível). As 20 histórias acrescentadas a 2026-12-20 foram escritas por agentes e revistas por uma professora de Português, um professor de Matemática, um revisor de ilustrações e dois validadores do corretor, que testaram mais de 400 respostas inventadas às cegas.
+O site está publicado no GitHub Pages desde 2026-12-20. Desde 2026-12-22 instala-se no ecrã principal, funciona sem internet e grava o progresso online no Supabase, com um código da família. Tem 88 histórias: 28 de Português, 30 de Matemática e 30 de Estudo do Meio (10 por nível). As 20 histórias acrescentadas a 2026-12-20 foram escritas por agentes e revistas por uma professora de Português, um professor de Matemática, um revisor de ilustrações e dois validadores do corretor, que testaram mais de 400 respostas inventadas às cegas.
 
 - Repositório público: `https://github.com/Eguerraa/lerepensar`, branch `main`.
 - Site: `https://eguerraa.github.io/lerepensar/` (GitHub Pages, branch `main`, pasta `/`). Cada push para `main` publica de novo em cerca de um minuto.
@@ -20,6 +20,8 @@ O site está publicado no GitHub Pages desde 2026-12-20. Desde 2026-12-22 instal
 Falta fazer:
 
 1. Experimentar num aparelho real o que os simuladores não mostram: "Ouvir a história" com uma voz portuguesa e o gesto de deslizar do bordo para voltar (o botão voltar do Safari funciona). A 2026-12-22 a app foi testada no Safari dos simuladores do iPad (A16) e do iPhone 17, com iOS 27.3 em português: o teclado fica aberto depois de uma resposta errada e a caixa de resposta fica entre o painel do texto e o teclado (foi preciso corrigir, ver `campoVisivel`); o campo das horas abre o teclado com letras ("h" e ":" na segunda página); a instalação no ecrã principal, a cópia do progresso e a app sem internet funcionam. No iPhone, com o teclado aberto, a mensagem de "Ainda não" só aparece em parte, porque o painel do texto e o teclado ocupam quase todo o ecrã.
+
+O 4.º lote (12 histórias, 2026-12-22) trouxe gramática em Português (nomes, adjetivos, verbos, sinónimos e antónimos, família de palavras, tipos de frase) e geometria em Matemática (figuras, simetria, perímetro, sólidos, faces e arestas, área em quadrículas), com os tipos de pergunta novos `ordenar` e `ligar`. Mesmo processo: 4 escritores, uma professora de Português, um professor de Matemática, um revisor de ilustrações (tirou das imagens de `simetria` e `arestas` o que dava respostas) e dois validadores do corretor (acerto às cegas de 84 % para 92 % em Português e de 80 % para 92 % em Matemática). Relatórios no scratchpad dessa sessão, pasta `novas4`.
 
 O 3.º lote (15 histórias de Estudo do Meio, 2026-12-21: dentes, pele, roda dos alimentos, sono e exercício, primeiros socorros, habitats, animais domésticos, metamorfose, o inverno dos animais, o lince-ibérico, árvores, plantas que comemos, cortiça, o caminho da água na planta, algas) seguiu o mesmo processo. Os factos de saúde foram confirmados no SNS 24, na DGS e no INEM; os do lince no ICNF e na UICN; os da cortiça no Decreto-Lei 169/2001.
 
@@ -31,7 +33,7 @@ O 2.º lote (35 histórias, 2026-12-20) seguiu as Aprendizagens Essenciais do 3.
 - `index.html`: a aplicação inteira, num ficheiro só (HTML, CSS e JavaScript simples, sem build nem dependências). Fontes Baloo 2 e Nunito do Google Fonts.
 - `stories.json`: histórias, perguntas, soluções, passos de ajuda e dados do corretor.
 - `img/*.svg`: ilustrações estilo livro infantil, 640×400, uma por história, mais `capa.svg` para a página inicial.
-- `tests/`: testes. `node tests/corretor.js` corre os casos de `tests/casos.json` contra o corretor das respostas escritas. `node tests/leitores.js` testa a leitura de números e horas. `python3 tests/estrutura.py` valida o `stories.json` e as imagens. `python3 tests/browser.py` (com o servidor local ligado e Playwright instalado) joga todas as histórias no browser com as respostas certas. `node tests/copia.js` testa a junção da cópia do progresso (também com ficheiros estragados ou com HTML). `python3 tests/nuvem.py` (com o servidor local ligado) testa a gravação online com um Supabase simulado: dois browsers como dois aparelhos, código errado, falha de rede, dados online com HTML, desligar e apagar. `python3 tests/pwa.py` arranca o seu próprio servidor, verifica o manifest, os ícones, o service worker, guardar e recuperar uma cópia, e depois desliga o servidor e abre uma história de cada disciplina sem rede.
+- `tests/`: testes. `node tests/corretor.js` corre os casos de `tests/casos.json` contra o corretor das respostas escritas. `node tests/leitores.js` testa a leitura de números e horas. `python3 tests/estrutura.py` valida o `stories.json` e as imagens. `python3 tests/browser.py` (com o servidor local ligado e Playwright instalado) joga todas as histórias no browser com as respostas certas. `node tests/copia.js` testa a junção da cópia do progresso (também com ficheiros estragados ou com HTML). `python3 tests/treino.py` (com o servidor local ligado) testa o "Treinar o que falhei". `python3 tests/nuvem.py` (com o servidor local ligado) testa a gravação online com um Supabase simulado: dois browsers como dois aparelhos, código errado, falha de rede, dados online com HTML, desligar e apagar. `python3 tests/pwa.py` arranca o seu próprio servidor, verifica o manifest, os ícones, o service worker, guardar e recuperar uma cópia, e depois desliga o servidor e abre uma história de cada disciplina sem rede.
 - `supabase/revisao.sql`: a tabela `lep_revisao` e a função `lep_contestar`, para as respostas que os pais marcam com "Estava certa".
 - `.github/workflows/manter-supabase.yml`: de 3 em 3 dias faz uma leitura ao Supabase (com um código que não existe), para o projeto gratuito não pausar. Se falhar, o GitHub manda email. O GitHub desliga tarefas agendadas de repositórios públicos ao fim de 60 dias sem commits e avisa por email; volta-se a ligar em Actions.
 - `tests/revisao.py` e `tests/avalia.js`: listam as respostas marcadas pelos pais e o que o corretor diz agora; `python3 tests/revisao.py aceite <ids>` (ou `recusada`) marca-as depois de revistas.
@@ -48,6 +50,8 @@ O 2.º lote (35 histórias, 2026-12-20) seguiu as Aprendizagens Essenciais do 3.
 - História: o texto fica sempre legível enquanto a criança faz scroll nas perguntas (pedido do Emanuel). A imagem fica por cima, inteira, e sai com o scroll; o painel do texto fica preso e tem scroll próprio, com a última linha esbatida e a faixa "Continua ↓" quando há mais texto. O botão "Ver a imagem" abre a imagem inteira numa janela (para gráficos e relógios). Até 820 px de largura, o painel fica no topo e "Esconder o texto" encolhe-o. Ao responder, a página é redesenhada sem perder o sítio do texto, o foco volta ao campo se a resposta estiver errada (o teclado do telemóvel não fecha) e a página sobe só o necessário para se ver a mensagem.
 - Cada pergunta tem um altifalante, "Ouvir a pergunta" (lê também as opções das de escolha). Quando a última pergunta fica respondida aparece "Respondeste a todas as perguntas!" e o resultado fica logo guardado, mesmo que a criança saia sem carregar em "Ver o resultado".
 - Resultado: "Próxima história: <título>" (a seguinte da disciplina num nível aberto, primeiro as nunca feitas), "Repetir esta história" e "Escolher outra história".
+- "Treinar o que falhei" (2026-12-22): cartão no menu, só quando há perguntas em que a criança errou ou pediu ajuda na última vez que fez cada história. Abre a história com o texto e só essas perguntas (história virtual `treino`, que não conta para as estrelas nem para os resultados), começando pela falha mais antiga. Acertar à primeira, sem ajuda, tira a pergunta do treino (`lep-treino` guarda quando); se voltar a falhar numa vez posterior, volta. No fim: "Acertaste à primeira X de N" e "Treinar mais".
+- "Verdadeiro ou falso" escreve-se como `mc` com `"o": ["Verdadeiro", "Falso"]`.
 - Histórias a meio: as respostas ficam guardadas e a história continua na primeira pergunta por responder; a página da disciplina mostra "A meio: 2 de 6".
 - Página "Para os pais": no topo, "Guardar o progresso" (como instalar a app e a cópia do progresso); depois, resumo por disciplina, perguntas em que a criança errou ou pediu ajuda (com as respostas tentadas e a certa) e as respostas escritas. Lê o `localStorage` deste browser.
 - Cópia do progresso: "Guardar uma cópia" cria o ficheiro `ler-e-pensar-AAAA-MM-DD-HHhMM.json` com o nome, as estrelas e os resultados (as histórias a meio ficam de fora). No iPad e no iPhone abre o menu de partilhar (Guardar em Ficheiros, iCloud Drive, AirDrop, email); nos outros browsers descarrega o ficheiro. "Recuperar uma cópia" junta a cópia ao que está no aparelho sem apagar nada (`juntaCopia`): fica a melhor estrela de cada história, os resultados das duas sem repetidos (os 200 mais recentes) e o nome do aparelho. Os dados da cópia são limpos antes de entrar. A hora está no nome do ficheiro porque, só com a data, a segunda cópia do dia não ficava guardada nos Ficheiros do iPad.
@@ -89,6 +93,8 @@ Tipos de pergunta (todas têm `t`, `q` e `ajuda`, uma lista de passos):
 | `mc` | `o` (opções), `a` (índice da certa) | escolha |
 | `num` | `a` (número), `unit` | lê o número: "24", "24 cromos", "0,75", "3 500". Se a criança escrever a conta ("6 x 7 = 42", "24 = 4 x 6", "6 semanas são 42 dias"), lê o lado do "=" (ou "dá", "deu", "são", "fica") que não tem conta. Com `unit` em euros, aceita "1 euro e 55 cêntimos", "1€55", "1 e 55" e "155 cêntimos". Por extenso ("três") não lê e pede algarismos sem contar tentativa |
 | `hora` | `a` ("18:45") | aceita "18h45", "18:45", "18 e 45", "18h e 45", "18 horas e 45", "18 e meia", "meio-dia", "10 menos um quarto", "um quarto para as 10", e a conta "17h30 + 1h15 = 18h45". Se não perceber a hora, pede o formato sem contar tentativa |
+| `ordenar` | `o` (3 a 6 frases, já pela ordem certa) | a app baralha-as (sempre da mesma maneira, nunca na ordem certa) e a criança toca nelas pela ordem; errada, diz quantas estavam no sítio certo e recomeça |
+| `ligar` | `pares` (2 a 6 pares `[palavra, par]`) | para cada palavra, a criança escolhe entre todos os valores da direita e carrega em Verificar; errada, diz quantas estavam certas e limpa só as erradas |
 | `txt` | `model`, `conceitos`, `minimo`, `exemplos` | corretor local, ver abaixo |
 
 Pergunta escrita:
@@ -136,6 +142,8 @@ Casos testados: "o tomas tambem ficou todo molhdo" dá certo. "Que o Tomás tamb
 | Português | 1 | poema | A chuva |
 | Português | 1 | bd | No recreio |
 | Português | 1 | postal | Um postal das férias |
+| Português | 1 | nomes | A Catarina vai a Lisboa |
+| Português | 1 | sinonimos | O balão da Kiara |
 | Português | 2 | golfinhos | Os golfinhos |
 | Português | 2 | abelhas | As abelhas |
 | Português | 2 | panquecas | A receita das panquecas |
@@ -145,12 +153,16 @@ Casos testados: "o tomas tambem ficou todo molhdo" dá certo. "Que o Tomás tamb
 | Português | 2 | avo | O meu avô |
 | Português | 2 | galo | A lenda do galo de Barcelos |
 | Português | 2 | macaca | O jogo da macaca |
+| Português | 2 | adjetivos | A gata do cartaz |
+| Português | 2 | familia | O sapato do Hugo |
 | Português | 3 | amendoeiras | A lenda das amendoeiras |
 | Português | 3 | tartaruga | A tartaruga que voltou ao mar |
 | Português | 3 | cigarra | A cigarra e a formiga |
 | Português | 3 | sopa | A sopa de pedra |
 | Português | 3 | pastor | O pastor mentiroso |
 | Português | 3 | diario | O diário da Madalena |
+| Português | 3 | verbos | A raposa da peça de teatro |
+| Português | 3 | frases | Um postal para o avô |
 | Matemática | 1 | cromos | Os cromos da Maria |
 | Matemática | 1 | macas | As maçãs do lanche |
 | Matemática | 1 | mealheiro | O mealheiro do Rui |
@@ -158,6 +170,8 @@ Casos testados: "o tomas tambem ficou todo molhdo" dá certo. "Que o Tomás tamb
 | Matemática | 1 | espetadas | As espetadas de fruta |
 | Matemática | 1 | biblioteca | Os livros da biblioteca |
 | Matemática | 1 | relogio | O relógio da sala |
+| Matemática | 1 | figuras | O robô de papel da Raquel |
+| Matemática | 1 | solidos | Os sólidos da Vera |
 | Matemática | 2 | pizza | A pizza do jantar |
 | Matemática | 2 | festa | A festa de anos |
 | Matemática | 2 | calendario | As férias da Páscoa |
@@ -167,6 +181,8 @@ Casos testados: "o tomas tambem ficou todo molhdo" dá certo. "Que o Tomás tamb
 | Matemática | 2 | caminhada | A caminhada de um quilómetro |
 | Matemática | 2 | colar | O colar de contas |
 | Matemática | 2 | grafico | Os animais da quinta pedagógica |
+| Matemática | 2 | simetria | A borboleta do Nuno |
+| Matemática | 2 | arestas | Palitos e plasticina |
 | Matemática | 3 | treino | O treino de futebol |
 | Matemática | 3 | visita | A visita de estudo |
 | Matemática | 3 | mercado | As compras no mercado |
@@ -175,6 +191,8 @@ Casos testados: "o tomas tambem ficou todo molhdo" dá certo. "Que o Tomás tamb
 | Matemática | 3 | chocolates | Os chocolates repartidos |
 | Matemática | 3 | compras | A lista de compras com 40 euros |
 | Matemática | 3 | azulejos | Os azulejos da parede |
+| Matemática | 3 | perimetro | A fita dourada da Tânia |
+| Matemática | 3 | quadriculas | O cercado das galinhas |
 | Estudo do Meio | 1 | digestao | A viagem da sandes |
 | Estudo do Meio | 1 | sentidos | Os cinco sentidos |
 | Estudo do Meio | 1 | revestimento | Penas, pelos e escamas |

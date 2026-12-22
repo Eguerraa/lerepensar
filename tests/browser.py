@@ -28,6 +28,15 @@ with sync_playwright() as p:
             pg.click(f'[data-go="{s["id"]}"]')
             for i, q in enumerate(s["qs"]):
                 if q["t"] == "mc": pg.click(f'[data-q="{i}"][data-o="{q["a"]}"]'); continue
+                if q["t"] in ("ordenar", "ligar"):
+                    if q["t"] == "ordenar":
+                        for k in range(len(q["o"])): pg.click(f'[data-ord="{i}:{k}"]')
+                    else:
+                        for r, par in enumerate(q["pares"]): pg.evaluate("([s, v]) => [...document.querySelectorAll(s)].find(b => b.dataset.v === v).click()", [f'[data-lig="{i}:{r}"]', par[1]])
+                        pg.click(f'[data-ligok="{i}"]')
+                    if pg.get_attribute(f"#q-{i}", "class").find("ok") < 0:
+                        falhas += 1; print("ERRO", s["id"], f"q{i+1}", q["t"], "->", pg.inner_text(f"#m-{i}"))
+                    continue
                 sel = f'#in-{s["id"]}-{i}'; pg.fill(sel, resposta(q))
                 if q["t"] == "txt": pg.click(f'[data-f="{i}"] button')
                 else: pg.press(sel, "Enter")

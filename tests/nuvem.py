@@ -35,6 +35,12 @@ def joga(pg, s, errada=None):
     pg.goto(URL, wait_until="networkidle"); pg.click(f'[data-area="{s["area"]}"]'); pg.click(f'[data-go="{s["id"]}"]')
     for i, q in enumerate(s["qs"]):
         if q["t"] == "mc": pg.click(f'[data-q="{i}"][data-o="{q["a"]}"]'); continue
+        if q["t"] == "ordenar":
+            for k in range(len(q["o"])): pg.click(f'[data-ord="{i}:{k}"]')
+            continue
+        if q["t"] == "ligar":
+            for r, par in enumerate(q["pares"]): pg.evaluate("([s, v]) => [...document.querySelectorAll(s)].find(b => b.dataset.v === v).click()", [f'[data-lig="{i}:{r}"]', par[1]])
+            pg.click(f'[data-ligok="{i}"]'); continue
         sel = f'#in-{s["id"]}-{i}'
         if errada and q["t"] == "txt":  # primeiro uma resposta que o corretor dá como errada
             pg.fill(sel, errada); pg.click(f'[data-f="{i}"] button'); pg.wait_for_timeout(200)
@@ -88,7 +94,8 @@ with sync_playwright() as p:
     # A abre a app: recebe a história de B
     pa.goto(URL, wait_until="networkidle")
     ok(espera(lambda: lv1[1]["id"] in pa.evaluate("JSON.parse(localStorage.getItem('lep-v1')).best"), pa), "A recebeu a história feita em B ao abrir a app")
-    ok(espera(lambda: "2 de 66" in pa.inner_text('[data-area="portugues"]') or "6 de 66" in pa.inner_text('[data-area="portugues"]'), pa), "o menu de A mostra as estrelas de B: " + " ".join(pa.inner_text('[data-area="portugues"]').split())[-14:])
+    estr = lambda: int((re.search(r"(\d+) de \d+ estrelas", pa.inner_text('[data-area="portugues"]')) or [0, 0])[1])
+    ok(espera(lambda: estr() >= 6, pa), f"o menu de A mostra as estrelas de A e de B ({estr()} estrelas em Português)")
     # sem rede: a app continua a funcionar e avisa os pais; quando volta a rede, grava
     estado["falhar"] = True
     joga(pa, lv1[2]); ok("Parabéns" in pa.inner_text("#dn") or pa.is_visible("#dn"), "sem Supabase, a história acaba normalmente")

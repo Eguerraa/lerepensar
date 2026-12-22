@@ -29,6 +29,13 @@ for s in st:
             if not isinstance(q.get("a"), (int, float)): e(f"{w}: resposta num inválida")
         elif t == "hora":
             if not re.fullmatch(r"\d{1,2}:\d{2}", str(q.get("a"))): e(f"{w}: hora inválida")
+        elif t == "ordenar":
+            o = q.get("o", [])
+            if not (3 <= len(o) <= 6 and all(isinstance(x, str) and x for x in o)) or len(set(o)) != len(o): e(f"{w}: ordenar precisa de 3 a 6 frases diferentes em o")
+        elif t == "ligar":
+            pr = q.get("pares", [])
+            if not 2 <= len(pr) <= 6 or any(not (isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) and y for y in x)) for x in pr): e(f"{w}: ligar precisa de 2 a 6 pares [palavra, par]")
+            elif len({x[0] for x in pr}) != len(pr) or len({x[1] for x in pr}) < 2: e(f"{w}: ligar com palavras repetidas ou com uma só opção")
         elif t == "txt":
             for k in ("model", "conceitos", "minimo", "exemplos"):
                 if k not in q: e(f"{w}: falta {k}")

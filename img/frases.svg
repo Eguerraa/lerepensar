@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Num domingo de chuva, a Sara desenha um postal com um bolo de anos para o avô, sentada à mesa ao lado da mãe, com canetas, cola e folhas coloridas">
+<defs>
+<linearGradient id="parede" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeccf"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient>
+<linearGradient id="chuva" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8b9c"/><stop offset="1" stop-color="#b8c4d1"/></linearGradient>
+</defs>
+<rect width="640" height="400" fill="url(#parede)"/>
+<rect y="300" width="640" height="100" fill="#c98a52"/>
+<rect x="40" y="40" width="190" height="150" rx="6" fill="#fff"/>
+<rect x="50" y="50" width="170" height="130" rx="3" fill="url(#chuva)"/>
+<g fill="#9aa5b1"><ellipse cx="96" cy="74" rx="40" ry="16"/><ellipse cx="128" cy="64" rx="28" ry="16"/><ellipse cx="184" cy="88" rx="34" ry="13"/></g>
+<g stroke="#e8f4ff" stroke-width="3" stroke-linecap="round" fill="none">
+<path d="M66 104 l-6 14"/><path d="M92 110 l-6 14"/><path d="M118 100 l-6 14"/><path d="M146 112 l-6 14"/><path d="M174 104 l-6 14"/><path d="M202 112 l-6 14"/>
+<path d="M78 140 l-6 14"/><path d="M106 148 l-6 14"/><path d="M134 138 l-6 14"/><path d="M162 150 l-6 14"/><path d="M190 140 l-6 14"/>
+</g>
+<path d="M135 50 v130 M50 115 h170" stroke="#fff" stroke-width="6" fill="none"/>
+<rect x="30" y="186" width="210" height="10" rx="4" fill="#e8d4b8"/>
+<g>
+<rect x="470" y="70" width="120" height="90" rx="4" fill="#b5773f"/>
+<rect x="478" y="78" width="104" height="74" rx="2" fill="#a9dcff"/>
+<path d="M478 132 l30 -30 l24 22 l16 -14 l34 22 v20 h-104z" fill="#7cc55a"/>
+<circle cx="562" cy="98" r="10" fill="#ffd84a"/>
+</g>
+<g>
+<rect x="322" y="184" width="14" height="20" fill="#f3c19a"/>
+<path d="M298 208 q31 -14 62 0 l6 56 h-74z" fill="#e63946"/>
+<g fill="#fff" opacity=".8"><circle cx="314" cy="226" r="3"/><circle cx="330" cy="240" r="3"/><circle cx="346" cy="224" r="3"/><circle cx="352" cy="248" r="3"/><circle cx="310" cy="250" r="3"/></g>
+<circle cx="329" cy="160" r="30" fill="#f3c19a"/>
+<path d="M298 162 q-4 -36 31 -38 q35 2 31 38 q-6 -20 -31 -22 q-25 2 -31 22z" fill="#c8732e"/>
+<path d="M299 160 q-10 30 -2 54 q8 -6 10 -18 q-6 -18 -8 -36z" fill="#c8732e"/>
+<path d="M359 160 q10 30 2 54 q-8 -6 -10 -18 q6 -18 8 -36z" fill="#c8732e"/>
+<path d="M300 140 q8 -14 30 -14" stroke="#ffd84a" stroke-width="6" stroke-linecap="round" fill="none"/>
+<circle cx="320" cy="166" r="4" fill="#1b2a41"/><circle cx="339" cy="166" r="4" fill="#1b2a41"/>
+<circle cx="321" cy="167" r="1.3" fill="#fff"/><circle cx="340" cy="167" r="1.3" fill="#fff"/>
+<path d="M322 178 q8 7 16 0" stroke="#b8433f" stroke-width="3" stroke-linecap="round" fill="none"/>
+<circle cx="310" cy="176" r="5" fill="#ff9e9e" opacity=".6"/><circle cx="349" cy="176" r="5" fill="#ff9e9e" opacity=".6"/>
+</g>
+<g>
+<rect x="455" y="152" width="16" height="22" fill="#f6c39a"/>
+<path d="M426 178 q37 -14 74 0 l8 90 h-90z" fill="#2a86c7"/>
+<circle cx="463" cy="126" r="31" fill="#f6c39a"/>
+<path d="M431 128 q-6 -40 32 -42 q38 2 32 42 q-8 -22 -32 -24 q-24 2 -32 24z" fill="#a85a22"/>
+<circle cx="494" cy="104" r="15" fill="#a85a22"/>
+<circle cx="453" cy="130" r="4" fill="#1b2a41"/><circle cx="473" cy="130" r="4" fill="#1b2a41"/>
+<circle cx="454" cy="128.5" r="1.3" fill="#fff"/><circle cx="474" cy="128.5" r="1.3" fill="#fff"/>
+<path d="M454 144 q9 8 18 0" stroke="#8a2f2f" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M430 190 q-26 30 -40 64" stroke="#2a86c7" stroke-width="15" stroke-linecap="round" fill="none"/>
+<circle cx="388" cy="258" r="9" fill="#f6c39a"/>
+<path d="M496 190 q16 34 6 66" stroke="#2a86c7" stroke-width="15" stroke-linecap="round" fill="none"/>
+<circle cx="500" cy="260" r="9" fill="#f6c39a"/>
+</g>
+<rect x="150" y="256" width="420" height="16" rx="5" fill="#9a5e30"/>
+<rect x="160" y="270" width="16" height="96" fill="#87512a"/><rect x="544" y="270" width="16" height="96" fill="#87512a"/>
+<g>
+<g transform="rotate(-4 330 238)">
+<rect x="280" y="210" width="100" height="52" rx="3" fill="#fff"/>
+<rect x="304" y="234" width="52" height="12" rx="3" fill="#ff8fb1"/>
+<rect x="308" y="226" width="44" height="9" rx="3" fill="#ffd1dc"/>
+<path d="M304 240 h52" stroke="#fff" stroke-width="2" fill="none"/>
+<g stroke="#2a86c7" stroke-width="2" fill="none"><path d="M311.0 226 v-6"/><path d="M317.3 226 v-6"/><path d="M323.7 226 v-6"/><path d="M330.0 226 v-6"/><path d="M336.3 226 v-6"/><path d="M342.7 226 v-6"/><path d="M349.0 226 v-6"/></g>
+<g fill="#ffb703"><circle cx="311.0" cy="218.5" r="1.9"/><circle cx="317.3" cy="218.5" r="1.9"/><circle cx="323.7" cy="218.5" r="1.9"/><circle cx="330.0" cy="218.5" r="1.9"/><circle cx="336.3" cy="218.5" r="1.9"/><circle cx="342.7" cy="218.5" r="1.9"/><circle cx="349.0" cy="218.5" r="1.9"/></g>
+<path d="M300 254 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0" stroke="#9b5de5" stroke-width="2" stroke-linecap="round" fill="none"/>
+</g>
+<path d="M298 262 q2 -8 4 -16" stroke="#f3c19a" stroke-width="11" stroke-linecap="round" fill="none"/>
+<path d="M362 262 q-2 -8 -6 -16" stroke="#f3c19a" stroke-width="11" stroke-linecap="round" fill="none"/>
+<path d="M356 246 l16 -20" stroke="#9b5de5" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g><rect x="196" y="244" width="60" height="12" rx="2" fill="#ffd84a" transform="rotate(6 226 250)"/>
+<rect x="206" y="240" width="56" height="12" rx="2" fill="#7cc55a" transform="rotate(-5 234 246)"/>
+<rect x="200" y="236" width="52" height="12" rx="2" fill="#ff8fb1" transform="rotate(3 226 242)"/>
+<g transform="rotate(-8 420 248)"><rect x="400" y="244" width="40" height="6" rx="3" fill="#e63946"/></g>
+<g transform="rotate(4 430 252)"><rect x="408" y="249" width="40" height="6" rx="3" fill="#2a86c7"/></g>
+<g transform="rotate(-2 448 246)"><rect x="428" y="241" width="40" height="6" rx="3" fill="#7cc55a"/></g>
+<rect x="514" y="230" width="16" height="28" rx="4" fill="#ffffff"/><rect x="514" y="226" width="16" height="10" rx="3" fill="#ffb703"/>
+</svg>

@@ -17463,5 +17463,2663 @@
     ]
    }
   ]
+ },
+ {
+  "id": "nomes",
+  "lv": 1,
+  "title": "A Catarina vai a Lisboa",
+  "kind": "Texto",
+  "area": "portugues",
+  "img": "nomes",
+  "text": [
+   "No sábado, a Catarina foi a Lisboa com o pai. Apanharam o comboio de manhã cedo.",
+   "Primeiro, foram ao jardim zoológico. A Catarina viu dois leões, três girafas e um elefante enorme.",
+   "Depois, almoçaram num banco perto do rio Tejo. O pai comeu uma sandes e a Catarina comeu duas laranjas.",
+   "À noite, já em casa, a Catarina desenhou os animais no caderno. \"Foi o melhor sábado do ano!\", disse ela."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Como foram a Catarina e o pai para Lisboa?",
+    "o": [
+     "De autocarro",
+     "De carro",
+     "De comboio"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "Procura a palavra \"Apanharam\". O que é que eles apanharam?"
+    ]
+   },
+   {
+    "t": "ordenar",
+    "q": "Põe o passeio da Catarina pela ordem certa.",
+    "o": [
+     "Apanharam o comboio.",
+     "Viram os animais no jardim zoológico.",
+     "Almoçaram perto do rio Tejo.",
+     "A Catarina desenhou os animais em casa."
+    ],
+    "ajuda": [
+     "Cada parágrafo da história conta uma parte do dia.",
+     "Procura as palavras que dizem quando: \"de manhã cedo\", \"Primeiro\", \"Depois\" e \"À noite\"."
+    ]
+   },
+   {
+    "t": "ligar",
+    "q": "Liga cada palavra: é um nome próprio ou um nome comum?",
+    "pares": [
+     [
+      "Catarina",
+      "nome próprio"
+     ],
+     [
+      "comboio",
+      "nome comum"
+     ],
+     [
+      "Lisboa",
+      "nome próprio"
+     ],
+     [
+      "girafa",
+      "nome comum"
+     ],
+     [
+      "Tejo",
+      "nome próprio"
+     ],
+     [
+      "banco",
+      "nome comum"
+     ]
+    ],
+    "ajuda": [
+     "O nome próprio é o nome de uma pessoa, de um animal, de uma terra ou de um rio. Escreve-se sempre com letra maiúscula.",
+     "O nome comum serve para qualquer coisa do mesmo tipo, como mesa, cão ou flor. Escreve-se com letra minúscula."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "A palavra \"Lisboa\" escreve-se com letra maiúscula. Porquê?",
+    "o": [
+     "Porque é uma palavra comprida.",
+     "Porque é um nome próprio.",
+     "Porque está no princípio da frase."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê a frase \"No sábado, a Catarina foi a Lisboa com o pai.\" Onde está a palavra \"Lisboa\"?",
+     "Há palavras que se escrevem sempre com letra maiúscula, mesmo no meio da frase. Pensa: \"Lisboa\" é o nome de quê?"
+    ]
+   },
+   {
+    "t": "ligar",
+    "q": "Liga cada palavra: está no singular ou no plural?",
+    "pares": [
+     [
+      "leões",
+      "plural"
+     ],
+     [
+      "pai",
+      "singular"
+     ],
+     [
+      "laranjas",
+      "plural"
+     ],
+     [
+      "elefante",
+      "singular"
+     ],
+     [
+      "animais",
+      "plural"
+     ],
+     [
+      "caderno",
+      "singular"
+     ]
+    ],
+    "ajuda": [
+     "Singular quer dizer só um. Plural quer dizer mais do que um.",
+     "Experimenta pôr \"um\" ou \"uma\" antes de cada palavra: \"um gato\", \"uma mesa\". Se não soar bem, experimenta \"uns\" ou \"umas\": \"uns gatos\", \"umas mesas\"."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Que animais viu a Catarina no jardim zoológico? Escreve os três.",
+    "model": "A Catarina viu leões, girafas e um elefante.",
+    "minimo": 3,
+    "conceitos": [
+     {
+      "nome": "leões",
+      "palavras": [
+       "leao",
+       "leoes",
+       "leoa",
+       "leoas",
+       "leaos",
+       "leois",
+       "lioes",
+       "leoes",
+       "leones"
+      ],
+      "pista": "Que animais com juba viu a Catarina?"
+     },
+     {
+      "nome": "girafas",
+      "palavras": [
+       "girafa",
+       "girafas",
+       "jirafa",
+       "jirafas",
+       "girafinha",
+       "girafinhas"
+      ],
+      "pista": "Que animais de pescoço comprido viu a Catarina?"
+     },
+     {
+      "nome": "elefante",
+      "palavras": [
+       "elefante",
+       "elefantes",
+       "elefantinho",
+       "alefante",
+       "elfante"
+      ],
+      "pista": "Que animal enorme viu a Catarina?"
+     }
+    ],
+    "exemplos": [
+     "Leões, girafas e um elefante",
+     "A Catarina viu leões girafas e um elefante enorme",
+     "Ela viu leões e girafas e um elefante"
+    ],
+    "ajuda": [
+     "Lê o segundo parágrafo, que começa com \"Primeiro\".",
+     "Quantos animais diferentes viu a Catarina? Escreve o nome de cada um."
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "macaco",
+       "macacos",
+       "zebra",
+       "zebras",
+       "tigre",
+       "tigres",
+       "urso",
+       "ursos",
+       "hipopotamo",
+       "hipopotamos",
+       "crocodilo",
+       "crocodilos",
+       "pinguim",
+       "pinguins",
+       "rinoceronte",
+       "rinocerontes"
+      ],
+      "pista": "Lê outra vez o segundo parágrafo. Que animais viu a Catarina?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "adjetivos",
+  "lv": 2,
+  "title": "A gata do cartaz",
+  "kind": "Texto",
+  "area": "portugues",
+  "img": "adjetivos",
+  "text": [
+   "Numa manhã de chuva, o Lucas encontrou um gato pequeno à porta do prédio. Era branco, com uma mancha preta na orelha. Estava molhado e assustado.",
+   "O Lucas levou-o para casa. A mãe secou-o com uma toalha macia e deu-lhe um pouco de água.",
+   "\"Temos de encontrar o dono\", disse a mãe. \"Mas primeiro vamos ao veterinário.\"",
+   "O veterinário olhou para o animal e sorriu: \"Afinal, não é um gato. É uma gata!\"",
+   "Em casa, o Lucas fez um cartaz e pendurou-o à porta do prédio: \"Encontrámos uma gata branca, pequena e muito meiga.\"",
+   "No dia seguinte, uma senhora tocou à campainha. Era a dona da gata! Ficou tão feliz que deu um abraço ao Lucas."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Onde encontrou o Lucas o animal?",
+    "o": [
+     "À porta do prédio",
+     "No jardim da escola",
+     "Dentro de uma caixa"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "Procura a palavra \"encontrou\". O que vem a seguir?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O que descobriu o Lucas no veterinário?",
+    "o": [
+     "Que o animal estava doente.",
+     "Que o animal tinha fome.",
+     "Que o animal era uma gata."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o quarto parágrafo.",
+     "O veterinário sorriu e disse uma coisa. Lê as palavras dele com atenção."
+    ]
+   },
+   {
+    "t": "ligar",
+    "q": "Liga cada palavra: é um nome ou um adjetivo?",
+    "pares": [
+     [
+      "toalha",
+      "nome"
+     ],
+     [
+      "macia",
+      "adjetivo"
+     ],
+     [
+      "cartaz",
+      "nome"
+     ],
+     [
+      "meiga",
+      "adjetivo"
+     ],
+     [
+      "prédio",
+      "nome"
+     ],
+     [
+      "pequeno",
+      "adjetivo"
+     ]
+    ],
+    "ajuda": [
+     "O nome diz o que é: uma pessoa, um animal ou uma coisa, como menina, cão ou casa.",
+     "O adjetivo diz como é: bonito, alto, triste.",
+     "Para cada palavra, pergunta: isto é uma coisa, ou diz como é uma coisa?"
+    ]
+   },
+   {
+    "t": "ligar",
+    "q": "Liga cada palavra do masculino à palavra do feminino.",
+    "pares": [
+     [
+      "gato",
+      "gata"
+     ],
+     [
+      "dono",
+      "dona"
+     ],
+     [
+      "avô",
+      "avó"
+     ],
+     [
+      "cão",
+      "cadela"
+     ],
+     [
+      "homem",
+      "mulher"
+     ]
+    ],
+    "ajuda": [
+     "Para cada palavra, pensa: como se diz se for uma senhora, uma menina ou um animal fêmea?",
+     "Atenção: há palavras que mudam por completo no feminino. Não muda só a última letra."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "No cartaz, o Lucas escreveu \"uma gata branca\". Como devia escrever se fosse um gato?",
+    "o": [
+     "um gato branca",
+     "uma gato branco",
+     "um gato branco"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Quando \"gata\" passa para \"gato\", as palavras à volta também mudam.",
+     "Lê cada opção em voz alta. Todas as palavras combinam umas com as outras?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Qual destes adjetivos é igual no masculino e no feminino?",
+    "o": [
+     "molhado",
+     "branco",
+     "pequeno",
+     "feliz"
+    ],
+    "a": 3,
+    "ajuda": [
+     "Experimenta dizer cada palavra com \"o gato está...\" e depois com \"a gata está...\".",
+     "\"O gato está molhado\", \"a gata está molhada\": esta palavra mudou. Faz o mesmo com as outras."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Como era a gata? Escreve uma frase com duas palavras do texto que dizem como ela era.",
+    "model": "A gata era branca, pequena e muito meiga.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "branca",
+      "palavras": [
+       "branca",
+       "branco",
+       "branquinha",
+       "branquinho",
+       "toda branca"
+      ],
+      "pista": "De que cor era a gata?"
+     },
+     {
+      "nome": "com uma mancha preta na orelha",
+      "palavras": [
+       "mancha preta",
+       "orelha preta",
+       "mancha na orelha",
+       "malha preta",
+       "manchinha preta",
+       "uma mancha"
+      ],
+      "pista": "Olha para a orelha da gata. O que tinha ela?"
+     },
+     {
+      "nome": "pequena",
+      "palavras": [
+       "pequena",
+       "pequeno",
+       "pequenina",
+       "pequenino",
+       "pequenita",
+       "pequenito"
+      ],
+      "pista": "A gata era grande ou pequena?"
+     },
+     {
+      "nome": "meiga",
+      "palavras": [
+       "meiga",
+       "meigo",
+       "meiguinha",
+       "meiguinho",
+       "muito meiga"
+      ],
+      "pista": "Lê o cartaz do Lucas. Como era o feitio da gata?"
+     },
+     {
+      "nome": "molhada",
+      "palavras": [
+       "molhada",
+       "molhado",
+       "molhadinha",
+       "encharcada",
+       "toda molhada"
+      ],
+      "pista": "Como estava a gata quando o Lucas a encontrou, à chuva?"
+     },
+     {
+      "nome": "assustada",
+      "palavras": [
+       "assustada",
+       "assustado",
+       "assustadinha",
+       "com medo",
+       "cheia de medo",
+       "medrosa"
+      ],
+      "pista": "A gata estava calma ou com medo, à porta do prédio?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "era preta",
+       "toda preta",
+       "gata preta",
+       "gato preto",
+       "era castanha",
+       "gata castanha",
+       "era cinzenta",
+       "gata cinzenta",
+       "era amarela",
+       "gata amarela"
+      ],
+      "pista": "Lê outra vez o cartaz. De que cor era a gata?"
+     },
+     {
+      "palavras": [
+       "era grande",
+       "gata grande",
+       "gato grande",
+       "era enorme",
+       "gata enorme",
+       "era gorda",
+       "gata gorda"
+      ],
+      "pista": "A gata era grande? Lê outra vez o primeiro parágrafo."
+     }
+    ],
+    "exemplos": [
+     "A gata era branca e pequena",
+     "Era pequena, branca e meiga",
+     "Estava molhada e assustada"
+    ],
+    "ajuda": [
+     "Lê o cartaz que o Lucas fez. Que palavras dizem como era a gata?",
+     "Lê também o primeiro parágrafo. Como estava a gata à chuva?",
+     "Escreve: \"A gata era ... e ...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "verbos",
+  "lv": 3,
+  "title": "A raposa da peça de teatro",
+  "kind": "Texto",
+  "area": "portugues",
+  "img": "verbos",
+  "text": [
+   "Ontem, a Eva ensaiou a peça de teatro da escola. Ela é a raposa e tem muitas falas para dizer. No ensaio, esqueceu-se de uma frase e ficou muito envergonhada.",
+   "Hoje, a Eva está em casa e repete as falas com o avô. O avô faz de coelho e lê o papel dele com uma voz engraçada. Os dois riem-se muito.",
+   "\"E se eu me esquecer outra vez?\", pergunta a Eva.",
+   "\"Respiras fundo e olhas para mim. Eu estarei na primeira fila\", responde o avô.",
+   "Amanhã, a Eva vestirá o fato de raposa e subirá ao palco. A mãe levará a máquina fotográfica e, no fim, a turma toda cantará uma canção.",
+   "A Eva já não tem medo. Agora, sabe as falas de cor."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Porque é que a Eva ficou envergonhada no ensaio?",
+    "o": [
+     "Porque chegou atrasada.",
+     "Porque se esqueceu de uma frase.",
+     "Porque o fato estava rasgado."
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "O que aconteceu no ensaio, logo antes de ela ficar envergonhada?"
+    ]
+   },
+   {
+    "t": "ordenar",
+    "q": "Põe os acontecimentos pela ordem da história.",
+    "o": [
+     "A Eva esqueceu-se de uma frase no ensaio.",
+     "A Eva pergunta ao avô: \"E se eu me esquecer outra vez?\"",
+     "O avô diz que estará na primeira fila.",
+     "A Eva subirá ao palco com o fato de raposa."
+    ],
+    "ajuda": [
+     "Olha para as palavras \"Ontem\", \"Hoje\" e \"Amanhã\" no texto.",
+     "A pergunta da Eva e a resposta do avô acontecem no mesmo dia. Qual vem primeiro: a pergunta ou a resposta?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "\"Agora, sabe as falas de cor.\" O que quer dizer \"saber de cor\"?",
+    "o": [
+     "Saber dizer sem precisar de ler.",
+     "Dizer as falas com muitas cores.",
+     "Ler as falas muito devagar."
+    ],
+    "a": 0,
+    "ajuda": [
+     "Pensa num poema ou numa canção que sabes muito bem. Precisas do papel para a dizer?",
+     "A Eva repetiu as falas muitas vezes com o avô. Como ficou ela a sabê-las?"
+    ]
+   },
+   {
+    "t": "ligar",
+    "q": "Liga cada verbo ao seu tempo: passado, presente ou futuro.",
+    "pares": [
+     [
+      "ensaiou",
+      "passado"
+     ],
+     [
+      "repete",
+      "presente"
+     ],
+     [
+      "vestirá",
+      "futuro"
+     ],
+     [
+      "ficou",
+      "passado"
+     ],
+     [
+      "está",
+      "presente"
+     ],
+     [
+      "cantará",
+      "futuro"
+     ]
+    ],
+    "ajuda": [
+     "Passado: já aconteceu. Presente: acontece agora. Futuro: ainda vai acontecer.",
+     "Experimenta pôr \"ontem\", \"hoje\" ou \"amanhã\" antes do verbo, como em \"Ontem, ela comeu.\" Qual soa bem?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Qual destas palavras é um verbo?",
+    "o": [
+     "palco",
+     "engraçada",
+     "subirá",
+     "raposa"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Um verbo diz o que alguém faz, como correr, ler ou cantar.",
+     "Experimenta pôr \"ela\" antes de cada palavra. Com qual faz sentido?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "\"A Eva repete as falas.\" Esta frase está no presente. Qual destas está no futuro?",
+    "o": [
+     "A Eva repetiu as falas.",
+     "A Eva repetirá as falas.",
+     "A Eva repetia as falas."
+    ],
+    "a": 1,
+    "ajuda": [
+     "O futuro fala de uma coisa que ainda vai acontecer, amanhã ou mais tarde.",
+     "Lê o parágrafo que começa com \"Amanhã\". Repara como acabam os verbos desse parágrafo: vestirá, subirá, levará."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "No fim, a Eva já não tem medo. O que a ajudou? Escreve duas coisas.",
+    "model": "Ensaiou as falas com o avô até as saber de cor. E o avô disse que vai estar na primeira fila, para ela respirar fundo e olhar para ele.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "ensaiou as falas com o avô e já as sabe de cor",
+      "palavras": [
+       "ensaiou",
+       "ensaiar",
+       "ensaiaram",
+       "ensaiava",
+       "ensaiamos",
+       "treinou",
+       "treinar",
+       "treinaram",
+       "treino",
+       "praticou",
+       "praticar",
+       "praticaram",
+       "repetiu",
+       "repetir",
+       "repete",
+       "repetiram",
+       "repetia",
+       "de cor",
+       "sabe as falas",
+       "ja sabe",
+       "decorou",
+       "decorar",
+       "decorado",
+       "aprendeu as falas",
+       "aprendeu o texto",
+       "sabe o texto",
+       "estudou",
+       "estudar",
+       "riram",
+       "riem",
+       "riem se",
+       "riu",
+       "rir",
+       "divertiram",
+       "divertiu"
+      ],
+      "pista": "O que fez a Eva hoje, em casa, com o avô?"
+     },
+     {
+      "nome": "o avô vai estar na primeira fila e ela pode olhar para ele",
+      "palavras": [
+       "primeira fila",
+       "na fila",
+       "olhar para o avo",
+       "olha para o avo",
+       "olhar para ele",
+       "olha para ele",
+       "olhar para mim",
+       "olhas para mim",
+       "avo vai estar",
+       "avo estara",
+       "avo vai la estar",
+       "avo vai ver",
+       "avo vai assistir",
+       "avo prometeu",
+       "conselho",
+       "a frente dela",
+       "ao pe dela",
+       "perto dela",
+       "fila",
+       "ele vai estar",
+       "vai estar la",
+       "estar a ver",
+       "ele vai ver",
+       "avo a olhar",
+       "olhar por ela",
+       "olha por ela",
+       "olhar para ela",
+       "estava la",
+       "esta la",
+       "estar la",
+       "la a ver",
+       "a vai ver",
+       "vai estar a ver",
+       "esta a ver",
+       "avo a ver"
+      ],
+      "pista": "Onde disse o avô que vai estar, no dia da peça?"
+     },
+     {
+      "nome": "respirar fundo",
+      "palavras": [
+       "respirar fundo",
+       "respira fundo",
+       "respiras fundo",
+       "respirou fundo",
+       "respirar",
+       "respira",
+       "respirou",
+       "respiracao"
+      ],
+      "pista": "O que disse o avô que a Eva podia fazer, se se esquecesse?"
+     },
+     {
+      "nome": "o avô ajudou",
+      "palavras": [
+       "avo ajudou",
+       "avo que a ajudou",
+       "foi o avo",
+       "o avo a ajudou",
+       "ajuda do avo",
+       "com a ajuda do avo",
+       "avo ajudou a"
+      ],
+      "pista": "O que fez a Eva hoje, em casa, com o avô?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "mae na primeira fila",
+       "mae vai estar na",
+       "mae estara na",
+       "mae vai ficar na",
+       "mae fica na",
+       "olhar para a mae",
+       "olha para a mae",
+       "coelho na primeira fila",
+       "professora na primeira fila",
+       "mae esta na",
+       "mae na fila",
+       "mae vai estar a ver",
+       "olhar para a professora",
+       "mae vai ver",
+       "mae a ver",
+       "mae esta la",
+       "mae vai estar la",
+       "mae estava la",
+       "mae ia estar"
+      ],
+      "pista": "Quem é que prometeu ficar na primeira fila?"
+     },
+     {
+      "palavras": [
+       "mae ajudou",
+       "foi a mae",
+       "ensaiou com a mae",
+       "treinou com a mae",
+       "repetiu com a mae",
+       "falas com a mae",
+       "ensaiar com a mae"
+      ],
+      "pista": "Com quem ensaiou a Eva em casa? Lê outra vez o segundo parágrafo."
+     }
+    ],
+    "exemplos": [
+     "Treinou as falas e o avô vai estar na primeira fila",
+     "Já sabe as falas de cor e se se esquecer respira fundo",
+     "Repetiu as falas em casa e o avô prometeu ficar a ver"
+    ],
+    "ajuda": [
+     "Lê o segundo parágrafo. O que fez a Eva hoje, com o avô?",
+     "Lê o que o avô respondeu. O que pode ela fazer se tiver medo?",
+     "Escreve: \"Ela ... e o avô ...\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sinonimos",
+  "lv": 1,
+  "title": "O balão da Kiara",
+  "kind": "Texto",
+  "area": "portugues",
+  "img": "sinonimos",
+  "text": [
+   "No domingo, a Kiara foi à feira com o pai. O pai comprou-lhe um balão vermelho, muito grande. A Kiara ficou tão contente!",
+   "De repente, veio um vento forte. A Kiara abriu a mão e o balão fugiu! Subiu, subiu, até ficar pequenino no céu. A Kiara ficou triste e começou a chorar.",
+   "O pai deu-lhe a mão. \"Vamos comprar outro balão\", disse ele. \"Mas agora vou atar o fio ao teu pulso.\" A Kiara limpou as lágrimas e voltou a ficar alegre."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Onde foi a Kiara no domingo?",
+    "o": [
+     "À praia",
+     "À feira",
+     "À escola"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê a primeira frase da história.",
+     "Procura a palavra \"domingo\". Para onde foi a Kiara com o pai?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Porque é que o balão fugiu?",
+    "o": [
+     "Porque o pai o largou",
+     "Porque o fio se partiu",
+     "Porque a Kiara abriu a mão"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê o segundo parágrafo.",
+     "Veio um vento forte. E o que fez a Kiara logo a seguir?"
+    ]
+   },
+   {
+    "t": "ordenar",
+    "q": "Põe os acontecimentos pela ordem em que aconteceram.",
+    "o": [
+     "O pai comprou um balão à Kiara.",
+     "Veio um vento forte.",
+     "O balão subiu até ao céu.",
+     "O pai deu a mão à Kiara."
+    ],
+    "ajuda": [
+     "Lê a história outra vez, do princípio ao fim.",
+     "Começa pelo que aconteceu logo que chegaram à feira.",
+     "Depois pensa: o que veio primeiro, o vento ou o balão a subir?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Sinónimos são palavras que querem dizer o mesmo. \"O balão fugiu.\" Que palavra quer dizer o mesmo que \"fugiu\"?",
+    "o": [
+     "escapou",
+     "rebentou",
+     "caiu"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o segundo parágrafo. O que aconteceu ao balão quando a Kiara abriu a mão?",
+     "Experimenta trocar \"fugiu\" por cada palavra: \"O balão ... e subiu até ao céu.\" Qual quer dizer o mesmo?"
+    ]
+   },
+   {
+    "t": "ligar",
+    "q": "Liga cada palavra ao seu antónimo (a palavra que quer dizer o contrário).",
+    "pares": [
+     [
+      "subir",
+      "descer"
+     ],
+     [
+      "abrir",
+      "fechar"
+     ],
+     [
+      "forte",
+      "fraco"
+     ],
+     [
+      "comprar",
+      "vender"
+     ]
+    ],
+    "ajuda": [
+     "Antónimos são palavras que querem dizer o contrário, como dia e noite, ou entrar e sair.",
+     "Lê cada palavra e pensa no que é o contrário dela. Se precisares, experimenta fazer a ação com o corpo e depois fazer o contrário."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "No fim, a Kiara voltou a ficar \"alegre\". Escreve uma frase sobre a Kiara com outra palavra que quer dizer o mesmo que \"alegre\".",
+    "model": "A Kiara ficou contente outra vez.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "um sinónimo de alegre",
+      "essencial": true,
+      "palavras": [
+       "contente",
+       "contentes",
+       "contentissima",
+       "contentinha",
+       "feliz",
+       "felizes",
+       "felicissima",
+       "satisfeita",
+       "satisfeito",
+       "animada",
+       "animado",
+       "radiante",
+       "bem disposta",
+       "sorridente"
+      ],
+      "pista": "Usa outra palavra, que não seja \"alegre\", mas que queira dizer o mesmo. Vê como ficou a Kiara no primeiro parágrafo."
+     },
+     {
+      "nome": "a frase é sobre a Kiara",
+      "palavras": [
+       "kiara",
+       "quiara",
+       "kiarra",
+       "ela",
+       "menina"
+      ],
+      "pista": "A frase tem de ser sobre a Kiara. Escreve o nome dela."
+     }
+    ],
+    "exemplos": [
+     "A Kiara ficou contente com o balão novo",
+     "A Kiara está muito feliz",
+     "A Kiara ficou feliz outra vez"
+    ],
+    "ajuda": [
+     "Sinónimos são palavras que querem dizer o mesmo, como \"bonito\" e \"lindo\".",
+     "Lê o primeiro parágrafo. Como ficou a Kiara quando o pai lhe comprou o balão?",
+     "Escreve uma frase que comece por \"A Kiara ficou…\" e acaba-a com essa palavra."
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "nao ficou contente",
+       "nao esta contente",
+       "nao estava contente",
+       "nao ficou feliz",
+       "nao esta feliz",
+       "nao estava feliz",
+       "nao ficou satisfeita"
+      ],
+      "pista": "No fim da história, a Kiara está bem-disposta. Escreve uma frase a dizer como ela ficou, com outra palavra que queira dizer o mesmo que \"alegre\"."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "familia",
+  "lv": 2,
+  "title": "O sapato do Hugo",
+  "kind": "Texto",
+  "area": "portugues",
+  "img": "familia",
+  "text": [
+   "No sábado, o Hugo foi jogar à bola para o jardim do bairro. Chutou com tanta força que a sola do sapato se descolou!",
+   "O avô levou-o logo à sapataria da rua, onde se vendem e se arranjam sapatos. O sapateiro olhou para o sapato e sorriu. \"Isto arranja-se num instante\", disse.",
+   "Enquanto esperava, o Hugo viu prateleiras cheias de botas, sandálias e sapatinhos de bebé. O sapateiro colou a sola, coseu-a com uma agulha grossa e pôs graxa para o sapato brilhar.",
+   "Depois, foram à padaria ao lado. Lá dentro, o padeiro estava a tirar pão quente do forno. O avô comprou dois pães para o lanche."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Porque é que o sapato do Hugo se estragou?",
+    "o": [
+     "Pisou uma poça de água",
+     "Chutou com muita força",
+     "O cão do vizinho roeu-o"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o primeiro parágrafo.",
+     "O que estava o Hugo a fazer no jardim? O que aconteceu à sola do sapato?"
+    ]
+   },
+   {
+    "t": "ordenar",
+    "q": "Põe os acontecimentos pela ordem em que aconteceram.",
+    "o": [
+     "O Hugo jogou à bola no jardim.",
+     "O avô levou o Hugo à sapataria.",
+     "O sapateiro arranjou o sapato.",
+     "O avô comprou pão na padaria."
+    ],
+    "ajuda": [
+     "Cada parágrafo conta uma parte da história. Lê-os pela ordem.",
+     "Pensa: o sapato tinha de estar estragado antes de irem à sapataria.",
+     "Procura a palavra \"Depois\" no último parágrafo. O que fizeram depois?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Palavras da mesma família têm uma parte igual e falam da mesma coisa. Qual destas palavras NÃO é da família de \"sapato\"?",
+    "o": [
+     "sapateiro",
+     "sapatinho",
+     "sapo",
+     "sapataria"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê cada palavra e pergunta: esta palavra tem a ver com sapatos?",
+     "Atenção: não chega começar pelas mesmas letras. As palavras da mesma família também falam da mesma coisa."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O sapateiro é a pessoa que arranja sapatos. E a sapataria, o que é?",
+    "o": [
+     "A loja do sapateiro",
+     "Um sapato pequenino",
+     "O senhor que faz sapatos"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê o segundo parágrafo. Para onde levou o avô o Hugo?",
+     "Pensa em padaria, livraria e papelaria. São pessoas, coisas ou lojas?"
+    ]
+   },
+   {
+    "t": "ligar",
+    "q": "Liga cada palavra a outra palavra da mesma família.",
+    "pares": [
+     [
+      "sapateiro",
+      "sapato"
+     ],
+     [
+      "florista",
+      "flor"
+     ],
+     [
+      "jardineiro",
+      "jardim"
+     ],
+     [
+      "livraria",
+      "livro"
+     ]
+    ],
+    "ajuda": [
+     "Palavras da mesma família têm um pedaço igual e falam da mesma coisa.",
+     "Por exemplo, dentro de \"leiteiro\" está a palavra \"leite\". O leiteiro vende leite.",
+     "Faz o mesmo com cada palavra: que palavra mais pequena está lá dentro?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "O sapateiro arranja sapatos e trabalha na sapataria. E o padeiro? Diz o que ele faz e onde trabalha.",
+    "model": "O padeiro faz pão e trabalha na padaria.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "faz pão",
+      "palavras": [
+       "pao",
+       "paes",
+       "paezinhos",
+       "faz o pao",
+       "coze",
+       "coze o pao",
+       "forno",
+       "fornos",
+       "amassa",
+       "massa do pao",
+       "papo secos",
+       "carcacas",
+       "broa",
+       "broas"
+      ],
+      "pista": "O padeiro é da família de uma palavra do último parágrafo. O que faz ele?"
+     },
+     {
+      "nome": "trabalha na padaria",
+      "palavras": [
+       "padaria",
+       "padarias"
+      ],
+      "pista": "Onde trabalha o padeiro? Procura no último parágrafo a loja onde o avô e o Hugo foram depois."
+     }
+    ],
+    "exemplos": [
+     "O padeiro faz pão na padaria",
+     "Faz pão quente e trabalha na padaria",
+     "Trabalha numa padaria e coze o pão no forno"
+    ],
+    "ajuda": [
+     "Lê outra vez o último parágrafo.",
+     "\"Padeiro\" é da família de \"pão\". Que coisa faz o padeiro?",
+     "Procura outra palavra da família de \"pão\" que seja o nome de uma loja. Escreve as duas ideias numa frase."
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "na pastelaria",
+       "numa pastelaria",
+       "faz bolos",
+       "faz pasteis",
+       "e pasteleiro",
+       "faz pizzas",
+       "na pizzaria",
+       "padeiro trabalha na sapataria",
+       "padeiro esta na sapataria",
+       "ele trabalha na sapataria",
+       "pao e trabalha na sapataria",
+       "pao na sapataria",
+       "padeiro faz sapatos",
+       "padeiro arranja sapatos",
+       "ele faz sapatos",
+       "ele arranja sapatos"
+      ],
+      "pista": "O padeiro é da família de \"pão\". O que faz ele e onde trabalha? Lê o último parágrafo."
+     },
+     {
+      "palavras": [
+       "comprou dois paes para o lanche",
+       "comprou paes para o lanche",
+       "comprou pao para o lanche"
+      ],
+      "pista": "Isso foi o que fez o avô. E o padeiro? O que faz ele e onde trabalha?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "frases",
+  "lv": 3,
+  "title": "Um postal para o avô",
+  "kind": "Texto",
+  "area": "portugues",
+  "img": "frases",
+  "text": [
+   "Era domingo e chovia muito. A Sara estava aborrecida, a olhar pela janela.",
+   "\"Que dia tão cinzento!\", suspirou ela.",
+   "A mãe sentou-se ao lado dela. \"Sabes que dia é amanhã?\", perguntou.",
+   "A Sara pensou um bocadinho e deu um salto. \"É o aniversário do avô!\"",
+   "\"Tenho uma ideia\", disse a mãe. \"Faz um postal para ele. Vai buscar as canetas, a cola e as folhas coloridas.\"",
+   "A Sara desenhou um bolo com muitas velas e escreveu por baixo: \"Parabéns, avô! Gosto muito de ti.\"",
+   "No dia seguinte, o avô abriu o postal e ficou com os olhos a brilhar. \"Fizeste isto sozinha?\", perguntou ele.",
+   "\"A mãe só me ajudou a recortar\", respondeu a Sara, com um sorriso."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Porque é que a Sara deu um salto?",
+    "o": [
+     "Porque viu o avô a chegar",
+     "Porque se lembrou dos anos do avô",
+     "Porque a chuva parou de repente"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê o que a mãe pergunta à Sara.",
+     "Lê o que a Sara diz logo depois de dar o salto. De que se lembrou ela?"
+    ]
+   },
+   {
+    "t": "ordenar",
+    "q": "Põe os acontecimentos pela ordem em que aconteceram.",
+    "o": [
+     "A Sara olhava pela janela, aborrecida.",
+     "A mãe perguntou que dia era amanhã.",
+     "A Sara fez um postal para o avô.",
+     "O avô abriu o postal."
+    ],
+    "ajuda": [
+     "Lê a história outra vez, do princípio ao fim.",
+     "O que estava a Sara a fazer quando a história começa?",
+     "O avô só podia abrir o postal depois de alguém o fazer."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "O avô ficou \"com os olhos a brilhar\". O que quer isto dizer?",
+    "o": [
+     "Que estava cheio de sono",
+     "Que lhe doíam os olhos",
+     "Que ficou muito feliz"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Esta frase não quer dizer que os olhos tinham uma luz. É uma maneira de falar.",
+     "O avô recebeu um postal feito pela neta. Como achas que ele se sentiu?"
+    ]
+   },
+   {
+    "t": "ligar",
+    "q": "Liga cada frase ao seu tipo.",
+    "pares": [
+     [
+      "Que dia tão cinzento!",
+      "exclamativa"
+     ],
+     [
+      "Sabes que dia é amanhã?",
+      "interrogativa"
+     ],
+     [
+      "Vai buscar as canetas.",
+      "imperativa"
+     ],
+     [
+      "Era domingo e chovia muito.",
+      "declarativa"
+     ]
+    ],
+    "ajuda": [
+     "A frase interrogativa faz uma pergunta. A exclamativa mostra um sentimento, como espanto ou alegria.",
+     "A frase imperativa dá uma ordem ou um pedido. A declarativa conta ou informa uma coisa.",
+     "Olha também para o sinal no fim de cada frase."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "A Sara quer perguntar ao avô se ele gostou do postal. Como deve escrever?",
+    "o": [
+     "Gostaste do postal?",
+     "Gostaste do postal.",
+     "Gostaste do postal!"
+    ],
+    "a": 0,
+    "ajuda": [
+     "As três frases têm as mesmas palavras. Só muda o sinal no fim.",
+     "A Sara quer fazer uma pergunta. Que sinal se põe no fim de uma pergunta?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Na frase \"Vai buscar as canetas, a cola e as folhas coloridas.\", para que serve a vírgula?",
+    "o": [
+     "Para fazer uma pergunta",
+     "Para separar as coisas da lista",
+     "Para acabar a frase"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê a frase em voz alta e faz uma pausa pequena na vírgula.",
+     "Quantas coisas tem a Sara de ir buscar? O que está antes e depois da vírgula?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "A mãe disse à Sara: \"Faz um postal para ele.\" Que tipo de frase é esta? Explica porquê.",
+    "model": "É uma frase imperativa, porque a mãe dá uma ordem à Sara: diz-lhe para fazer um postal.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "é imperativa",
+      "palavras": [
+       "imperativa",
+       "imperativo",
+       "imperativas"
+      ],
+      "pista": "Há quatro tipos de frase: declarativa, interrogativa, exclamativa e imperativa. Qual deles serve para dar uma ordem ou fazer um pedido?"
+     },
+     {
+      "nome": "dá uma ordem ou um pedido",
+      "palavras": [
+       "ordem",
+       "ordens",
+       "ordena",
+       "ordenar",
+       "manda",
+       "mandar",
+       "mandou",
+       "pede",
+       "pediu",
+       "pedir",
+       "pedido",
+       "conselho",
+       "instrucao",
+       "instrucoes",
+       "diz para",
+       "diz o que",
+       "disse para",
+       "para fazer",
+       "que faca",
+       "quer que",
+       "sugere",
+       "sugeriu",
+       "sugestao",
+       "manda fazer",
+       "mandar fazer"
+      ],
+      "pista": "Explica porquê: o que quer a mãe que a Sara faça?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "faz uma pergunta",
+       "e uma pergunta",
+       "porque pergunta",
+       "esta a perguntar",
+       "ponto de interrogacao"
+      ],
+      "pista": "Esta frase não faz uma pergunta. O que quer a mãe que a Sara faça?"
+     },
+     {
+      "palavras": [
+       "conta uma coisa",
+       "esta a contar",
+       "porque conta",
+       "porque informa",
+       "da uma informacao",
+       "diz uma coisa"
+      ],
+      "pista": "A mãe não está a contar nada. O que quer a mãe que a Sara faça?"
+     },
+     {
+      "palavras": [
+       "e declarativa",
+       "frase declarativa",
+       "e interrogativa",
+       "frase interrogativa",
+       "e exclamativa",
+       "frase exclamativa"
+      ],
+      "pista": "Vê outra vez: a mãe não conta, não pergunta nem se espanta. Quer que a Sara faça uma coisa. Que tipo de frase serve para isso?"
+     }
+    ],
+    "exemplos": [
+     "É imperativa porque a mãe manda a Sara fazer um postal",
+     "É uma frase imperativa porque a mãe dá uma ordem à Sara",
+     "Imperativa porque a mãe pede para ela fazer uma coisa"
+    ],
+    "ajuda": [
+     "Lê a frase da mãe outra vez. Ela está a contar uma coisa, a perguntar ou a pedir à Sara que faça uma coisa?",
+     "Lembra-te dos quatro tipos de frase: declarativa, interrogativa, exclamativa e imperativa.",
+     "Escreve o tipo de frase e depois \"porque…\" com o que a mãe quer que a Sara faça."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "figuras",
+  "lv": 1,
+  "title": "O robô de papel da Raquel",
+  "kind": "Problema",
+  "area": "matematica",
+  "img": "figuras",
+  "text": [
+   "A Raquel recortou figuras de papel para fazer um robô e colou-as numa folha grande.",
+   "A cabeça do robô é um quadrado azul. Os dois olhos são círculos amarelos. Em cima da cabeça, a Raquel colou um chapéu com a forma de um triângulo verde.",
+   "O corpo é um retângulo vermelho, mais comprido do que largo. Os dois braços e as duas pernas são retângulos cor de laranja."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Que parte do robô tem a forma de um triângulo?",
+    "o": [
+     "A cabeça",
+     "O chapéu",
+     "O corpo",
+     "Os olhos"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê outra vez o segundo parágrafo.",
+     "Procura a palavra triângulo. De que parte do robô fala essa frase?"
+    ]
+   },
+   {
+    "t": "ligar",
+    "q": "Liga cada figura ao número de lados que tem.",
+    "pares": [
+     [
+      "Triângulo",
+      "3 lados"
+     ],
+     [
+      "Quadrado",
+      "4 lados"
+     ],
+     [
+      "Retângulo",
+      "4 lados"
+     ],
+     [
+      "Círculo",
+      "Não tem lados"
+     ]
+    ],
+    "ajuda": [
+     "Pega numa folha e desenha cada figura.",
+     "Um lado é uma linha direita. Passa o dedo por cada linha direita e conta: um, dois, três…",
+     "Procura linhas direitas em todas as figuras. Há alguma figura toda redonda?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos vértices tem o chapéu do robô?",
+    "a": 3,
+    "unit": "vértices",
+    "ajuda": [
+     "Que forma tem o chapéu?",
+     "Os vértices são os bicos da figura, onde dois lados se encontram.",
+     "Desenha a figura na folha e pinta cada bico com uma bolinha. Conta as bolinhas."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas figuras de papel usou a Raquel para fazer o robô todo?",
+    "a": 9,
+    "unit": "figuras",
+    "ajuda": [
+     "Escreve na folha as partes do robô, umas por baixo das outras: cabeça, olhos, chapéu, corpo, braços, pernas.",
+     "Ao lado de cada parte, escreve quantas figuras tem. Atenção: há dois olhos, dois braços e duas pernas.",
+     "Soma os números todos."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos vértices têm, juntos, a cabeça e o chapéu do robô?",
+    "a": 7,
+    "unit": "vértices",
+    "ajuda": [
+     "A cabeça é um quadrado. Desenha-o e conta os bicos.",
+     "O chapéu é um triângulo. Desenha-o e conta os bicos.",
+     "Junta os dois números."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "A cabeça e o corpo do robô têm os dois 4 lados. O que é diferente entre o quadrado da cabeça e o retângulo do corpo? Fala dos lados.",
+    "model": "No quadrado, os 4 lados são todos iguais. No retângulo, há 2 lados compridos e 2 lados curtos.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "o quadrado tem os lados todos iguais",
+      "palavras": [
+       "iguais",
+       "igual",
+       "iguaizinhos",
+       "igualzinhos",
+       "mesmo tamanho",
+       "mesma medida",
+       "mesmo comprimento",
+       "mesma largura",
+       "tamanho igual",
+       "medida igual",
+       "todos do mesmo"
+      ],
+      "pista": "Olha para os lados do quadrado. Como são uns em relação aos outros?"
+     },
+     {
+      "nome": "o retângulo tem 2 lados compridos e 2 lados curtos",
+      "palavras": [
+       "compridos",
+       "comprido",
+       "comprida",
+       "compridas",
+       "curtos",
+       "curto",
+       "curtas",
+       "largo",
+       "largos",
+       "estreito",
+       "estreitos",
+       "comprimento",
+       "lados grandes",
+       "lados pequenos",
+       "2 grandes",
+       "dois grandes",
+       "2 pequenos",
+       "dois pequenos",
+       "lados maiores",
+       "lados menores",
+       "2 maiores",
+       "dois maiores",
+       "2 menores",
+       "dois menores",
+       "maiores e",
+       "menores e",
+       "mais altos",
+       "lados diferentes",
+       "tamanhos diferentes",
+       "medidas diferentes",
+       "nao sao todos iguais",
+       "nao sao iguais",
+       "nem todos",
+       "nao tem os lados todos iguais",
+       "nao tem os lados iguais",
+       "nao tem lados iguais",
+       "dois tamanhos",
+       "2 tamanhos"
+      ],
+      "pista": "E o retângulo do corpo? Os lados têm todos o mesmo tamanho?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "retangulo tem os lados todos iguais",
+       "retangulo tem todos os lados iguais",
+       "retangulo tem os 4 lados iguais",
+       "retangulo tem 4 lados iguais",
+       "retangulo tem os lados iguais",
+       "retangulo tem lados iguais",
+       "retangulo tem os lados do mesmo tamanho",
+       "quadrado tem lados diferentes",
+       "quadrado tem os lados diferentes",
+       "quadrado tem 2 lados compridos",
+       "quadrado tem dois lados compridos",
+       "quadrado tem lados compridos",
+       "quadrado e mais comprido",
+       "quadrado nao tem os lados todos iguais",
+       "quadrado nao tem os lados iguais",
+       "quadrado nao tem lados iguais"
+      ],
+      "pista": "Troca bem as figuras! Qual delas tem os lados todos do mesmo tamanho: o quadrado ou o retângulo?"
+     },
+     {
+      "palavras": [
+       "sao iguais os dois",
+       "sao os dois iguais",
+       "os dois sao iguais",
+       "retangulo sao iguais",
+       "retangulo e igual",
+       "nao ha diferenca",
+       "nao tem diferenca",
+       "nao e diferente",
+       "nada de diferente",
+       "e tudo igual nos dois"
+      ],
+      "pista": "Têm os dois 4 lados, mas não são iguais. Compara o tamanho dos lados de cada figura."
+     },
+     {
+      "palavras": [
+       "quadrado tem 3 lados",
+       "quadrado tem tres lados",
+       "retangulo tem 3 lados",
+       "retangulo tem tres lados",
+       "quadrado tem 5 lados",
+       "retangulo tem 5 lados",
+       "retangulo tem 6 lados"
+      ],
+      "pista": "Conta outra vez: a cabeça e o corpo têm os dois 4 lados. O que muda é o tamanho dos lados."
+     }
+    ],
+    "exemplos": [
+     "O quadrado tem os lados todos iguais e o retângulo tem 2 lados compridos e 2 curtos",
+     "No quadrado os lados são do mesmo tamanho e no retângulo uns são mais compridos",
+     "O retangulo tem dois lados grandes e dois pequenos e o quadrado tem os 4 iguais"
+    ],
+    "ajuda": [
+     "Desenha um quadrado e um retângulo na folha, um ao lado do outro.",
+     "Olha para os lados do quadrado. Têm o mesmo tamanho?",
+     "Agora olha para os lados do retângulo. Há lados mais compridos do que outros?",
+     "Escreve: \"No quadrado… No retângulo…\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "simetria",
+  "lv": 2,
+  "title": "A borboleta do Nuno",
+  "kind": "Problema",
+  "area": "matematica",
+  "img": "simetria",
+  "text": [
+   "O Nuno dobrou uma folha ao meio e abriu-a outra vez. A dobra ficou marcada como uma linha direita, de cima a baixo.",
+   "Só de um lado da dobra, o Nuno pintou meia borboleta: uma asa grande azul com 3 pintas amarelas e, por baixo, uma asa pequena verde. Com a tinta ainda molhada, fechou a folha, carregou com a mão e abriu-a.",
+   "Do outro lado da dobra apareceu a outra metade, igualzinha, como num espelho. A professora explicou: \"A dobra é o eixo de simetria. Divide a borboleta em duas partes iguais, que ficam uma em cima da outra quando dobras a folha.\"",
+   "No fim, o Nuno escreveu o nome dele em maiúsculas: NUNO. A professora mostrou mais duas letras, A e S, e perguntou quais têm eixo de simetria."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Qual é o eixo de simetria da borboleta do Nuno?",
+    "o": [
+     "A linha da dobra",
+     "A asa grande azul",
+     "As pintas amarelas",
+     "A borda da folha"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Lê outra vez o que a professora explicou.",
+     "Procura na explicação da professora a palavra eixo. O que diz ela antes dessa palavra?"
+    ]
+   },
+   {
+    "t": "ordenar",
+    "q": "Põe por ordem o que o Nuno fez para pintar a borboleta.",
+    "o": [
+     "Dobrou a folha ao meio",
+     "Pintou meia borboleta de um lado da dobra",
+     "Fechou a folha e carregou com a mão",
+     "Abriu a folha e viu a borboleta inteira"
+    ],
+    "ajuda": [
+     "Lê outra vez os três primeiros parágrafos.",
+     "Pensa: o Nuno pintou só de um lado da dobra. A dobra já existia quando ele pintou?",
+     "A tinta passa para o outro lado quando a folha está fechada. Só depois se vê a borboleta inteira."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas pintas amarelas tem a borboleta inteira, depois de o Nuno abrir a folha?",
+    "a": 6,
+    "unit": "pintas",
+    "ajuda": [
+     "Quantas pintas pintou o Nuno na asa grande?",
+     "Quando ele fechou a folha, a tinta passou para o outro lado. A outra asa grande ficou igual, como num espelho.",
+     "Junta as pintas das duas asas grandes."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas asas tem a borboleta inteira?",
+    "a": 4,
+    "unit": "asas",
+    "ajuda": [
+     "Quantas asas pintou o Nuno de um lado da dobra?",
+     "Do outro lado apareceu a outra metade, igualzinha.",
+     "Desenha as asas na folha, dos dois lados de uma linha, e conta-as."
+    ]
+   },
+   {
+    "t": "ligar",
+    "q": "Liga cada letra: tem ou não tem eixo de simetria?",
+    "pares": [
+     [
+      "U",
+      "Tem eixo de simetria"
+     ],
+     [
+      "N",
+      "Não tem eixo de simetria"
+     ],
+     [
+      "A",
+      "Tem eixo de simetria"
+     ],
+     [
+      "S",
+      "Não tem eixo de simetria"
+     ],
+     [
+      "O",
+      "Tem eixo de simetria"
+     ]
+    ],
+    "ajuda": [
+     "Pega numa folha e escreve cada letra bem grande, em maiúsculas.",
+     "Imagina uma dobra que corta a letra ao meio, de cima a baixo ou da esquerda para a direita.",
+     "As duas partes ficam uma em cima da outra? Se ficarem, a letra tem eixo de simetria. Experimenta as duas dobras em cada letra."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Onde fica o eixo de simetria da borboleta? E como são as duas partes que ele separa? Explica.",
+    "model": "O eixo de simetria fica na dobra, no meio da borboleta. As duas partes são iguais, como num espelho.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "fica na dobra, no meio da borboleta",
+      "palavras": [
+       "dobra",
+       "dobrou",
+       "dobrei",
+       "dobrada",
+       "dobrado",
+       "dobrar",
+       "dobras",
+       "no meio",
+       "ao meio",
+       "a meio",
+       "do meio",
+       "pelo meio",
+       "meio da borboleta",
+       "meio da folha",
+       "centro",
+       "entre as asas",
+       "entre as duas asas",
+       "linha direita",
+       "de cima a baixo",
+       "de cima para baixo"
+      ],
+      "pista": "Onde fica o eixo? Lembra-te do que o Nuno fez à folha antes de pintar."
+     },
+     {
+      "nome": "as duas partes são iguais, como num espelho",
+      "palavras": [
+       "iguais",
+       "igual",
+       "igualzinha",
+       "igualzinhas",
+       "iguaizinhas",
+       "iguaizinhos",
+       "espelho",
+       "simetricas",
+       "simetrica",
+       "mesma coisa",
+       "uma em cima da outra",
+       "ficam por cima",
+       "encaixam",
+       "mesmo tamanho",
+       "mesma forma"
+      ],
+      "pista": "E as duas partes da borboleta? Como são uma em relação à outra?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "fica na asa",
+       "fica nas asas",
+       "fica na asa azul",
+       "eixo e a asa",
+       "eixo sao as asas",
+       "eixo e as pintas",
+       "eixo sao as pintas",
+       "fica nas pintas",
+       "na borda",
+       "na ponta da folha",
+       "no canto",
+       "a volta da borboleta",
+       "a roda da borboleta",
+       "contorno"
+      ],
+      "pista": "O eixo de simetria não é uma asa nem a volta da borboleta. É uma linha que divide a borboleta em duas partes. Onde fica?"
+     },
+     {
+      "palavras": [
+       "partes diferentes",
+       "partes sao diferentes",
+       "metades diferentes",
+       "metades sao diferentes",
+       "lados sao diferentes",
+       "uma parte e maior",
+       "uma e maior que a outra",
+       "uma e maior do que a outra",
+       "partes nao sao iguais",
+       "metades nao sao iguais",
+       "lados nao sao iguais"
+      ],
+      "pista": "Quando o Nuno dobra a folha, as duas partes ficam uma em cima da outra. Então como são?"
+     }
+    ],
+    "exemplos": [
+     "O eixo fica na dobra da folha e as duas partes são iguais como num espelho",
+     "O eixo é a linha do meio e os dois lados são iguais como num espelho",
+     "Está no meio da borboleta onde o Nuno dobrou a folha e as partes ficam iguais"
+    ],
+    "ajuda": [
+     "Lê outra vez o que a professora explicou.",
+     "Onde fica a linha que o Nuno marcou quando dobrou a folha?",
+     "Olha para os dois lados da borboleta. Como são?",
+     "Escreve: \"O eixo fica… As duas partes são…\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "perimetro",
+  "lv": 3,
+  "title": "A fita dourada da Tânia",
+  "kind": "Problema",
+  "area": "matematica",
+  "img": "perimetro",
+  "text": [
+   "A Tânia vai enfeitar o placard da sala com três figuras de cartolina. Quer colar uma fita dourada à volta de cada figura, por cima de todos os lados. A professora lembrou: \"A medida da volta toda de uma figura chama-se perímetro.\"",
+   "A primeira figura é um quadrado com 9 centímetros de lado. A segunda é um retângulo com 12 centímetros de comprimento e 5 centímetros de largura. A terceira é um triângulo com os três lados iguais, cada um com 10 centímetros.",
+   "A Tânia tem um rolo com 120 centímetros de fita. Antes de cortar, faz as contas para saber se a fita chega para as três figuras."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Que conta dá o perímetro do quadrado?",
+    "o": [
+     "9 + 9 + 9",
+     "9 + 9 + 9 + 9",
+     "9 × 9",
+     "9 + 9 + 9 + 9 + 9"
+    ],
+    "a": 1,
+    "ajuda": [
+     "O perímetro é a medida da volta toda. Quantos lados tem um quadrado?",
+     "No quadrado, os lados medem todos o mesmo. Quanto mede cada lado?",
+     "Desenha o quadrado e escreve 9 em cada lado. Qual das contas junta tudo o que escreveste?"
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Qual é o perímetro do retângulo?",
+    "a": 34,
+    "unit": "centímetros",
+    "ajuda": [
+     "Pega numa folha e desenha um retângulo. Escreve 12 nos dois lados compridos e 5 nos dois lados curtos.",
+     "Os lados que estão em frente um do outro medem o mesmo.",
+     "Soma os 4 lados, um de cada vez. Podes começar por 12 + 12 e depois 5 + 5."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Qual é o perímetro do triângulo?",
+    "a": 30,
+    "unit": "centímetros",
+    "ajuda": [
+     "Quantos lados tem um triângulo?",
+     "Neste triângulo, os lados medem todos 10 centímetros.",
+     "Soma 10 uma vez por cada lado, ou conta de 10 em 10."
+    ]
+   },
+   {
+    "t": "ordenar",
+    "q": "Põe as figuras por ordem, da que tem o perímetro mais pequeno para a que tem o perímetro maior.",
+    "o": [
+     "O triângulo",
+     "O retângulo",
+     "O quadrado"
+    ],
+    "ajuda": [
+     "Escreve na folha o perímetro de cada figura. Para o quadrado, faz a conta da primeira pergunta.",
+     "Compara os três números. Qual é o mais pequeno? E o maior?",
+     "Atenção: a figura com o lado mais comprido não é sempre a que tem o perímetro maior."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos centímetros de fita são precisos para as três figuras?",
+    "a": 100,
+    "unit": "centímetros",
+    "ajuda": [
+     "Escreve os três perímetros, uns por baixo dos outros.",
+     "Soma-os. Podes juntar primeiro dois deles e depois o terceiro.",
+     "Confirma: o resultado tem de ser maior do que cada um dos perímetros."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "A Tânia usa a fita nas três figuras. Quantos centímetros de fita sobram no rolo?",
+    "a": 20,
+    "unit": "centímetros",
+    "ajuda": [
+     "Quanta fita tem o rolo? E quanta fita vai gastar?",
+     "Faz a conta de menos, ou conta para a frente desde a fita que gasta até à fita do rolo.",
+     "Confirma: a fita que gasta mais a que sobra tem de dar a fita do rolo."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "A fita do rolo chega para as três figuras? Explica com as contas que fizeste.",
+    "model": "Sim, chega. As três figuras precisam de 36 + 34 + 30 = 100 centímetros de fita. O rolo tem 120, por isso ainda sobram 20 centímetros.",
+    "minimo": 3,
+    "conceitos": [
+     {
+      "nome": "a fita chega",
+      "essencial": true,
+      "palavras": [
+       "chega",
+       "chegam",
+       "chegou",
+       "chegar",
+       "chegava",
+       "sim",
+       "sobra",
+       "sobram",
+       "sobrou",
+       "sobrar",
+       "sobrava",
+       "ainda fica",
+       "ainda ficam",
+       "fica fita",
+       "ficam 20",
+       "suficiente",
+       "da para",
+       "dar para",
+       "deu para",
+       "dava para",
+       "tem mais fita",
+       "mais fita do que",
+       "mais do que precisa",
+       "mais que precisa",
+       "mais do que o que precisa"
+      ],
+      "pista": "Responde primeiro à pergunta: a fita chega ou não chega?"
+     },
+     {
+      "nome": "fez as contas: o total (100 cm), o que sobra (20 cm) ou comparou com os 120 cm do rolo",
+      "essencial": true,
+      "palavras": [
+       "100",
+       "cem",
+       "1 metro",
+       "um metro",
+       "1m",
+       "36 mais 34",
+       "34 mais 36",
+       "36 mais 30",
+       "30 mais 36",
+       "34 mais 30",
+       "30 mais 34",
+       "36 34 30",
+       "36 34 e 30",
+       "30 34 36",
+       "30 34 e 36",
+       "34 36 30",
+       "34 36 e 30",
+       "70 mais 30",
+       "64 mais 36",
+       "66 mais 34",
+       "120",
+       "cento e vinte",
+       "20",
+       "vinte"
+      ],
+      "pista": "Explica com as contas. Quantos centímetros de fita precisam as três figuras juntas?"
+     },
+     {
+      "nome": "somou os três perímetros (100 cm)",
+      "essencial": false,
+      "palavras": [
+       "100",
+       "cem",
+       "1 metro",
+       "um metro",
+       "1m",
+       "36 mais 34",
+       "34 mais 36",
+       "36 mais 30",
+       "30 mais 36",
+       "34 mais 30",
+       "30 mais 34",
+       "36 34 30",
+       "36 34 e 30",
+       "30 34 36",
+       "30 34 e 36",
+       "34 36 30",
+       "34 36 e 30",
+       "70 mais 30",
+       "64 mais 36",
+       "66 mais 34",
+       "sobra 20",
+       "sobram 20",
+       "sobrou 20",
+       "sobram vinte",
+       "sobra vinte",
+       "ficam 20",
+       "ficam vinte",
+       "fica 20"
+      ],
+      "pista": "Quantos centímetros de fita precisam as três figuras juntas?"
+     },
+     {
+      "nome": "comparou com os 120 cm do rolo (sobram 20)",
+      "palavras": [
+       "20",
+       "vinte",
+       "menos",
+       "tirei",
+       "tirar",
+       "menor que 120",
+       "maior que 100"
+      ],
+      "pista": "E o rolo? Compara a fita que precisas com os 120 centímetros do rolo."
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "nao chega",
+       "nao chegam",
+       "nao chegava",
+       "nao da",
+       "nao dava",
+       "nao e suficiente",
+       "nao sobra",
+       "falta fita",
+       "faltam",
+       "fica a faltar",
+       "precisa de mais fita",
+       "precisava de mais fita"
+      ],
+      "pista": "Compara a fita que as três figuras precisam com a fita do rolo. Qual é o número maior?"
+     }
+    ],
+    "exemplos": [
+     "Sim chega porque 36 + 34 + 30 = 100 e 120 - 100 = 20 sobram 20 cm",
+     "Chega porque as figuras precisam de 100 centímetros e o rolo tem 120",
+     "Sim, somei os perímetros e deu 100 e ainda sobram 20 centímetros do rolo"
+    ],
+    "ajuda": [
+     "Volta às tuas contas: quanta fita precisam as três figuras juntas?",
+     "Quanta fita tem o rolo? Qual dos dois números é maior?",
+     "Escreve: \"Sim (ou não), porque as figuras precisam de … e o rolo tem …\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "solidos",
+  "lv": 1,
+  "title": "Os sólidos da Vera",
+  "kind": "Problema",
+  "area": "matematica",
+  "img": "solidos",
+  "text": [
+   "A professora da Vera mostrou à turma seis sólidos de madeira.",
+   "O cubo tem 6 faces quadradas. O paralelepípedo também tem 6 faces, mas são retângulos. A pirâmide tem uma base quadrada e 4 faces em triângulo. A esfera é toda redonda, sem faces planas. O cilindro tem duas bases redondas e planas. O cone tem uma base redonda e plana e, em cima, um bico. Esse bico chama-se vértice.",
+   "Os sólidos com uma parte curva conseguem rolar. Os que só têm faces planas não rolam.",
+   "Em casa, a Vera encontrou um dado, uma bola de ténis, uma lata de ervilhas, um chapéu de festa e uma caixa de cereais."
+  ],
+  "qs": [
+   {
+    "t": "ligar",
+    "q": "Liga cada objeto da Vera ao sólido com que se parece.",
+    "pares": [
+     [
+      "Dado",
+      "Cubo"
+     ],
+     [
+      "Bola de ténis",
+      "Esfera"
+     ],
+     [
+      "Lata de ervilhas",
+      "Cilindro"
+     ],
+     [
+      "Caixa de cereais",
+      "Paralelepípedo"
+     ]
+    ],
+    "ajuda": [
+     "Pensa em cada objeto, um de cada vez. Imagina-o em cima da mesa.",
+     "Lê outra vez o segundo parágrafo. Procura o sólido que tem a mesma forma.",
+     "As faces do objeto são quadrados ou retângulos? Ou tem partes redondas?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que sólido tem uma base quadrada e 4 faces em triângulo?",
+    "o": [
+     "O cubo",
+     "O cone",
+     "A pirâmide",
+     "O cilindro"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Lê outra vez o segundo parágrafo, devagar.",
+     "Procura a frase que fala de triângulos."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Verdadeiro ou falso? O cubo e o paralelepípedo têm o mesmo número de faces.",
+    "o": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "a": 0,
+    "ajuda": [
+     "Procura no texto quantas faces tem o cubo.",
+     "Agora procura quantas faces tem o paralelepípedo. Os dois números são iguais?"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Que sólido não tem nenhuma face plana?",
+    "o": [
+     "O cilindro",
+     "A esfera",
+     "O cone"
+    ],
+    "a": 1,
+    "ajuda": [
+     "O cilindro e o cone têm bases. Lê no texto como são essas bases.",
+     "Procura o sólido que é todo redondo, como uma bola."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos objetos da Vera conseguem rolar?",
+    "a": 3,
+    "unit": "objetos",
+    "ajuda": [
+     "Lê a regra no texto: os sólidos com uma parte curva rolam e os que só têm faces planas não rolam.",
+     "Escreve numa folha os 5 objetos da Vera, um por linha.",
+     "Ao lado de cada um, escreve \"rola\" se tiver uma parte curva, ou \"não rola\" se só tiver faces planas. Depois conta."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "O chapéu de festa da Vera parece-se com que sólido? Explica porquê.",
+    "model": "Parece-se com o cone, porque tem uma base redonda e um bico.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "é parecido com o cone",
+      "essencial": true,
+      "palavras": [
+       "cone",
+       "cones",
+       "kone",
+       "conne",
+       "conico",
+       "conica"
+      ],
+      "pista": "Qual dos sólidos tem uma base redonda e um bico?"
+     },
+     {
+      "nome": "porquê: base redonda, bico ou parte curva",
+      "palavras": [
+       "bico",
+       "bicos",
+       "bicudo",
+       "bicuda",
+       "ponta",
+       "pontas",
+       "pontiagudo",
+       "pontiaguda",
+       "picudo",
+       "agucado",
+       "vertice",
+       "base redonda",
+       "redondo",
+       "redonda",
+       "redondinho",
+       "circulo",
+       "circular",
+       "roda",
+       "em baixo e redondo",
+       "em baixo e redonda",
+       "largo em baixo",
+       "fino em cima",
+       "estreito em cima",
+       "curva",
+       "curvo",
+       "parte curva",
+       "rola",
+       "rolar",
+       "rolam",
+       "afiado",
+       "afiada",
+       "triangulo",
+       "vertices",
+       "vertise",
+       "vertisse",
+       "verttice"
+      ],
+      "pista": "Porquê? Como é o chapéu em baixo? E em cima?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "parece uma piramide",
+       "parece a piramide",
+       "parece se com a piramide",
+       "parece se com uma piramide",
+       "parecido com a piramide",
+       "parecido com uma piramide",
+       "e uma piramide"
+      ],
+      "pista": "A pirâmide tem a base quadrada. Como é a parte de baixo do chapéu?"
+     },
+     {
+      "palavras": [
+       "quadrado em baixo",
+       "quadrada em baixo",
+       "base quadrada",
+       "base e quadrada",
+       "tem faces quadradas"
+      ],
+      "pista": "Olha bem para a parte de baixo do chapéu. É quadrada ou redonda?"
+     }
+    ],
+    "exemplos": [
+     "Parece um cone porque é redondo em baixo e tem um bico em cima",
+     "É parecido com o cone porque tem uma base redonda e um bico",
+     "O cone porque tem uma ponta e é redondo"
+    ],
+    "ajuda": [
+     "Imagina o chapéu de festa. Como é a parte de baixo? E a parte de cima?",
+     "Lê outra vez o segundo parágrafo e procura o sólido com essa forma.",
+     "Escreve: \"Parece-se com … porque tem …\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arestas",
+  "lv": 2,
+  "title": "Palitos e plasticina",
+  "kind": "Problema",
+  "area": "matematica",
+  "img": "arestas",
+  "text": [
+   "O Samuel está a fazer sólidos com palitos e bolinhas de plasticina. A caixa dele tem 30 palitos. Cada palito é uma aresta. Cada bolinha é um vértice, o bico onde os palitos se juntam. As faces são as partes planas do sólido.",
+   "Primeiro, fez um cubo com 12 palitos e 8 bolinhas. O cubo tem 6 faces quadradas.",
+   "Depois, fez uma pirâmide quadrangular. Em baixo, fez um quadrado com 4 palitos e 4 bolinhas. Por cima, pôs mais uma bolinha e ligou-a a cada canto do quadrado com um palito. As faces são o quadrado de baixo e 4 triângulos.",
+   "Agora quer fazer um prisma triangular: dois triângulos iguais, um em baixo e outro em cima, ligados por 3 palitos em pé. As faces do prisma são os 2 triângulos e 3 retângulos."
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Nos sólidos do Samuel, o que é cada bolinha de plasticina?",
+    "o": [
+     "Uma aresta",
+     "Um vértice",
+     "Uma face"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lê outra vez as primeiras frases do texto.",
+     "Procura a frase que fala das bolinhas."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantos palitos usou o Samuel na pirâmide quadrangular?",
+    "a": 8,
+    "unit": "palitos",
+    "ajuda": [
+     "O que sabes? Em baixo, o quadrado tem 4 palitos.",
+     "A bolinha de cima está ligada a cada canto do quadrado com um palito. Quantos cantos tem um quadrado?",
+     "Junta os palitos de baixo com os palitos que sobem até à bolinha de cima."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "De quantas bolinhas precisa o Samuel para o prisma triangular?",
+    "a": 6,
+    "unit": "bolinhas",
+    "ajuda": [
+     "Desenha numa folha dois triângulos, um em cima do outro.",
+     "Põe uma bolinha em cada canto de cada triângulo.",
+     "Os palitos em pé ligam bolinhas que já desenhaste. Conta as bolinhas todas."
+    ]
+   },
+   {
+    "t": "ligar",
+    "q": "Liga cada sólido ao seu número de faces.",
+    "pares": [
+     [
+      "Cubo",
+      "6 faces"
+     ],
+     [
+      "Pirâmide quadrangular",
+      "5 faces"
+     ],
+     [
+      "Prisma triangular",
+      "5 faces"
+     ]
+    ],
+    "ajuda": [
+     "O número de faces do cubo está escrito no texto.",
+     "Na pirâmide, junta o quadrado de baixo com os triângulos.",
+     "No prisma, junta os triângulos com os retângulos."
+    ]
+   },
+   {
+    "t": "ordenar",
+    "q": "Põe os sólidos por ordem, do que tem menos arestas (palitos) para o que tem mais.",
+    "o": [
+     "Pirâmide quadrangular",
+     "Prisma triangular",
+     "Cubo"
+    ],
+    "ajuda": [
+     "O que sabes? O texto diz quantos palitos tem o cubo.",
+     "Os palitos da pirâmide já os contaste numa pergunta anterior.",
+     "No prisma, conta os palitos dos dois triângulos e junta os palitos em pé. Depois compara os três números."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Os 30 palitos da caixa chegam para fazer os três sólidos?",
+    "o": [
+     "Não, falta 1 palito.",
+     "Sim, chegam certinhos.",
+     "Sim, e sobra 1 palito."
+    ],
+    "a": 2,
+    "ajuda": [
+     "Escreve numa folha quantos palitos tem cada sólido: o cubo, a pirâmide e o prisma.",
+     "Soma os três números.",
+     "Compara o resultado com os 30 palitos da caixa."
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "Explica como descobriste quantos palitos são precisos para o prisma triangular. Que conta fizeste?",
+    "model": "Cada triângulo tem 3 palitos, por isso os dois triângulos têm 6. Depois juntei os 3 palitos em pé: 3 + 3 + 3 = 9 palitos.",
+    "minimo": 3,
+    "conceitos": [
+     {
+      "nome": "contou os palitos dos dois triângulos (3 + 3, ou 6)",
+      "essencial": true,
+      "palavras": [
+       "2 triangulos",
+       "dois triangulos",
+       "os triangulos",
+       "cada triangulo",
+       "triangulos tem",
+       "triangulo tem",
+       "dos triangulos",
+       "nos triangulos",
+       "triangulo de cima",
+       "triangulo de baixo",
+       "triangulos iguais",
+       "3 mais 3",
+       "tres mais tres",
+       "6",
+       "seis",
+       "3 x 3",
+       "3x3",
+       "3 vezes 3",
+       "tres vezes 3",
+       "tres vezes tres",
+       "3 3 3",
+       "2 x 3",
+       "2x3",
+       "3 x 2",
+       "3x2",
+       "2 vezes 3",
+       "duas vezes 3",
+       "dobro de 3",
+       "dobro do 3",
+       "3 em cima",
+       "3 em baixo",
+       "em cima e em baixo",
+       "em baixo e em cima",
+       "3 de cada",
+       "3 palitos cada",
+       "tabuada do 3",
+       "contei os palitos",
+       "contei todos os palitos",
+       "contei um a um",
+       "contei no desenho",
+       "contei na imagem",
+       "contei na figura",
+       "contei os paus"
+      ],
+      "pista": "Que conta fizeste? Começa pelos palitos dos dois triângulos."
+     },
+     {
+      "nome": "juntou os 3 palitos em pé",
+      "essencial": true,
+      "palavras": [
+       "em pe",
+       "de pe",
+       "pe",
+       "ligam",
+       "ligar",
+       "ligados",
+       "ligando",
+       "ligava",
+       "a ligar",
+       "verticais",
+       "vertical",
+       "de lado",
+       "dos lados",
+       "nos lados",
+       "laterais",
+       "meio",
+       "3 mais 3 mais 3",
+       "3 3 3",
+       "6 mais 3",
+       "3 mais 6",
+       "3 x 3",
+       "3x3",
+       "3 vezes 3",
+       "tres vezes 3",
+       "tres vezes tres",
+       "3 grupos",
+       "tres grupos",
+       "mais 3 palitos",
+       "mais tres palitos",
+       "e mais 3",
+       "e mais tres",
+       "mais os 3",
+       "mais os tres",
+       "outros 3",
+       "outros tres",
+       "tabuada do 3",
+       "contei os palitos",
+       "contei todos os palitos",
+       "contei um a um",
+       "contei no desenho",
+       "contei na imagem",
+       "contei na figura",
+       "contei os paus"
+      ],
+      "pista": "E os palitos em pé, que ligam os dois triângulos? Juntaste-os?"
+     },
+     {
+      "nome": "o resultado: 9 palitos",
+      "palavras": [
+       "9",
+       "nove"
+      ],
+      "pista": "Quanto deu a conta?"
+     }
+    ],
+    "exemplos": [
+     "Fiz 3 + 3 + 3 = 9 palitos, 3 de cada triângulo e 3 em pé",
+     "Os dois triângulos têm 6 palitos e mais 3 em pé dá 9",
+     "Fiz 3 x 3 = 9 porque são 2 triângulos e os palitos em pé",
+     "Contei os palitos no desenho um a um e deu 9"
+    ],
+    "ajuda": [
+     "Desenha o prisma numa folha: dois triângulos e os palitos em pé que os ligam.",
+     "Quantos palitos tem cada triângulo? E quantos palitos há em pé?",
+     "Escreve: \"Fiz … e deu … palitos.\""
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "3 mais 3 mais 3 mais 3",
+       "4 x 3",
+       "3 x 4",
+       "4x3",
+       "3x4",
+       "4 vezes 3",
+       "3 vezes 4",
+       "deu 12",
+       "da 12",
+       "sao 12"
+      ],
+      "pista": "O prisma não tem 12 palitos. Conta os palitos dos dois triângulos e os palitos em pé."
+     },
+     {
+      "palavras": [
+       "mais 3 10",
+       "mais 3 8",
+       "mais 3 11",
+       "3 x 3 10",
+       "3x3 10",
+       "x 3 10",
+       "deu 10",
+       "da 10",
+       "sao 10 palitos",
+       "deu 8",
+       "da 8",
+       "sao 8 palitos",
+       "deu 11",
+       "da 11",
+       "contei os palitos e sao 6",
+       "contei os palitos e deu 6",
+       "contei os palitos e da 6"
+      ],
+      "pista": "Confirma a conta. Quantos palitos tem cada triângulo? E quantos palitos estão em pé?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quadriculas",
+  "lv": 3,
+  "title": "O cercado das galinhas",
+  "kind": "Problema",
+  "area": "matematica",
+  "img": "quadriculas",
+  "text": [
+   "O avô do Ivo tem 16 metros de rede para fazer um cercado para as galinhas. O Ivo desenhou três ideias numa folha quadriculada. Cada quadrícula é um quadrado com 1 metro de lado.",
+   "O cercado A é um retângulo com 6 quadrículas de comprido e 2 de largo. O cercado B é um quadrado com 4 quadrículas de lado. O cercado C é um retângulo com 5 quadrículas de comprido e 3 de largo.",
+   "A área de um cercado é o número de quadrículas que ficam lá dentro. O perímetro é a medida da volta toda, onde se põe a rede."
+  ],
+  "qs": [
+   {
+    "t": "num",
+    "q": "Qual é a área do cercado A? Quantas quadrículas tem lá dentro?",
+    "a": 12,
+    "unit": "quadrículas",
+    "ajuda": [
+     "Pega numa folha quadriculada e desenha o cercado A: 6 quadrículas de comprido e 2 de largo.",
+     "Ficas com 2 filas de quadrículas. Quantas quadrículas tem cada fila?",
+     "Conta as quadrículas todas, ou soma as filas."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Qual é o perímetro do cercado C, em metros?",
+    "a": 16,
+    "unit": "metros",
+    "ajuda": [
+     "Desenha o cercado C: 5 quadrículas de comprido e 3 de largo. Cada lado de uma quadrícula mede 1 metro.",
+     "Um retângulo tem 4 lados. Os lados que estão em frente um do outro medem o mesmo.",
+     "Soma os 4 lados, um de cada vez."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Os 16 metros de rede do avô chegam para que cercados?",
+    "o": [
+     "Só para o cercado B",
+     "Só para os cercados A e C",
+     "Para os três cercados"
+    ],
+    "a": 2,
+    "ajuda": [
+     "Descobre o perímetro de cada cercado: soma os 4 lados.",
+     "Escreve os três perímetros numa folha.",
+     "A rede chega quando o perímetro é 16 metros ou menos."
+    ]
+   },
+   {
+    "t": "ordenar",
+    "q": "Põe os cercados por ordem, do que tem menor área para o que tem maior área.",
+    "o": [
+     "Cercado A (6 de comprido e 2 de largo)",
+     "Cercado C (5 de comprido e 3 de largo)",
+     "Cercado B (4 de comprido e 4 de largo)"
+    ],
+    "ajuda": [
+     "A área é o número de quadrículas lá dentro. A do cercado A já a descobriste.",
+     "Desenha os cercados B e C numa folha quadriculada e conta as quadrículas de cada um.",
+     "Também podes contar por filas: o cercado C tem 3 filas de 5 quadrículas. Depois compara os três números."
+    ]
+   },
+   {
+    "t": "num",
+    "q": "Quantas quadrículas tem o cercado B a mais do que o cercado A?",
+    "a": 4,
+    "unit": "quadrículas",
+    "ajuda": [
+     "O que sabes? Já descobriste a área do cercado A.",
+     "Descobre a área do cercado B: 4 filas de 4 quadrículas.",
+     "Faz a conta de menos, ou conta para a frente desde a área do A até à área do B."
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Verdadeiro ou falso? Os três cercados gastam a mesma rede. Por isso, têm todos a mesma área.",
+    "o": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "a": 1,
+    "ajuda": [
+     "Lembra-te dos perímetros dos três cercados. Descobriste-os numa pergunta anterior.",
+     "Agora lembra-te das áreas. São todas iguais?"
+    ]
+   },
+   {
+    "t": "txt",
+    "q": "O avô escolheu o cercado B. Porque é que é o melhor para as galinhas? Explica com as áreas dos cercados.",
+    "model": "Os três cercados gastam os 16 metros de rede, mas o B tem a maior área: 16 quadrículas. O A só tem 12 e o C tem 15. No B, as galinhas têm mais espaço.",
+    "minimo": 2,
+    "conceitos": [
+     {
+      "nome": "o B tem mais área, mais quadrículas ou mais espaço",
+      "essencial": true,
+      "palavras": [
+       "maior area",
+       "mais area",
+       "area maior",
+       "area e maior",
+       "area e a maior",
+       "area mais grande",
+       "mais espaco",
+       "maior espaco",
+       "espaco maior",
+       "espacoso",
+       "mais lugar",
+       "mais sitio",
+       "mais largo",
+       "mais quadriculas",
+       "mais quadrados",
+       "mais quadradinhos",
+       "mais quadrinhos",
+       "mais quadriculas la dentro",
+       "maior",
+       "mais grande",
+       "grande",
+       "cabem mais",
+       "cabe mais",
+       "mais galinhas",
+       "andar mais",
+       "correr mais",
+       "mexer mais",
+       "16 quadriculas",
+       "16 quadrados",
+       "16 quadradinhos",
+       "area de 16",
+       "area 16",
+       "area e 16",
+       "area do b e 16",
+       "b tem 16",
+       "b 16",
+       "b com 16",
+       "dezasseis quadriculas"
+      ],
+      "pista": "Qual dos cercados tem mais quadrículas lá dentro? Compara as áreas."
+     },
+     {
+      "nome": "disse as áreas (16 no B, 12 no A, 15 no C) ou comparou o B com os outros",
+      "palavras": [
+       "16",
+       "dezasseis",
+       "12",
+       "doze",
+       "15",
+       "quinze",
+       "que o a",
+       "que o c",
+       "do que o a",
+       "do que o c",
+       "que a do a",
+       "que a do c",
+       "do a e do c",
+       "que os outros",
+       "do que os outros",
+       "outros tem menos",
+       "outros sao mais pequenos",
+       "outros sao menores"
+      ],
+      "pista": "Quantas quadrículas tem cada cercado?"
+     },
+     {
+      "nome": "os três gastam a mesma rede (o mesmo perímetro)",
+      "palavras": [
+       "mesma rede",
+       "mesmo perimetro",
+       "perimetro igual",
+       "perimetros iguais",
+       "igual perimetro",
+       "mesmos metros",
+       "mesma volta",
+       "16 metros",
+       "todos tem 16",
+       "os tres tem 16",
+       "igual de rede",
+       "mesma quantidade de rede",
+       "rede chega",
+       "chega a rede",
+       "rede da para",
+       "gasta o mesmo",
+       "gastam o mesmo",
+       "usam a mesma",
+       "usa a mesma",
+       "gastam a mesma",
+       "gasta a mesma"
+      ],
+      "pista": "E a rede? Quantos metros de rede gasta cada cercado?"
+     }
+    ],
+    "erros": [
+     {
+      "palavras": [
+       "maior perimetro",
+       "perimetro maior",
+       "perimetro e maior",
+       "mais perimetro",
+       "mais rede",
+       "menos rede",
+       "menor perimetro",
+       "perimetro menor",
+       "perimetro e menor",
+       "menos perimetro",
+       "perimetro do b e maior",
+       "perimetro do b e o maior",
+       "perimetro do cercado b e maior"
+      ],
+      "pista": "Os três cercados gastam os mesmos 16 metros de rede. O que muda é a área: quantas quadrículas tem cada um?"
+     },
+     {
+      "palavras": [
+       "o a e o maior",
+       "o c e o maior",
+       "o a e maior",
+       "o a tem mais quadriculas",
+       "o a tem mais espaco",
+       "o c tem mais espaco",
+       "o a tem mais area",
+       "o a tem a maior area",
+       "o c tem a maior area"
+      ],
+      "pista": "Conta outra vez as quadrículas de cada cercado. Qual tem mais?"
+     }
+    ],
+    "exemplos": [
+     "Porque o B tem 16 quadrículas e os outros têm menos, as galinhas têm mais espaço",
+     "O B tem a maior área, 16, o A tem 12 e o C tem 15",
+     "Gastam todos a mesma rede mas o B tem mais quadrículas"
+    ],
+    "ajuda": [
+     "Lembra-te das áreas dos três cercados. Qual é a maior?",
+     "E a rede? Os três cercados gastam quantos metros?",
+     "Escreve: \"O cercado B é o melhor porque …\""
+    ]
+   }
+  ]
  }
 ]

@@ -114,6 +114,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .cont{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:var(--card);border:4px solid var(--c);border-radius:24px;padding:12px;margin:0 0 22px}
 .cont img{width:150px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:16px;flex:0 0 auto;display:block} /* height:auto: o atributo height="400" ganhava ao aspect-ratio e esticava a imagem */
 .cont .b{flex:1}.cont small{display:block;font-weight:800;color:var(--c-txt)}.cont h3{font-size:24px;margin:2px 0 4px}.cont .q2{color:var(--soft);font-weight:700}
+.cont.treino{border-style:dashed;padding:14px 16px}
 .cont .go{flex:0 0 auto;background:var(--c-btn);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800}
 @media(max-width:560px){.cont{flex-wrap:wrap;gap:10px 12px;padding:10px}.cont img{width:96px}.cont .b{flex:1 1 calc(100% - 112px)}.cont h3{font-size:20px}.cont .go{width:100%;text-align:center}}
 .paislink{text-align:center;margin:18px 0 4px}.paislink button{background:none;color:var(--soft);text-decoration:underline;font-weight:700}
@@ -171,6 +172,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .q.ok .opt:disabled:not(.good):not(.bad),.q.miss .opt:disabled:not(.good):not(.bad){opacity:.55}
 .opt.bad{background:light-dark(#fde8e8,#4a2228);border-color:var(--no);text-decoration:line-through;opacity:.7}
 .opt.good{background:light-dark(#e2f6ea,#1d4a33);border-color:var(--ok)}
+/* ordenar: tocar nas frases pela ordem; ligar: para cada palavra, escolher o par */
+.ord .opt{display:flex;gap:10px;align-items:center}.ord .opt b{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:15px}
+.ord .opt.pos b{background:var(--c-btn);color:#fff}.ord .opt.pos{border-color:var(--c-btn)}
+.lig{display:grid;gap:12px}.lig .par{display:grid;gap:6px}.lig .par>span{font-weight:800}.lig .ch{display:flex;flex-wrap:wrap;gap:8px}
+.lig .ch .opt{min-height:44px;padding:6px 14px}.lig .ch .opt.sel{border-color:var(--c-btn);background:light-dark(#fff1e6,#4a3320);box-shadow:inset 0 0 0 1px var(--c-btn)}
+.lig .par.mal{border-left:4px solid var(--no);padding-left:10px}.lig .par.mal>span{color:light-dark(#8f1e1e,#ffb0b0)}
+.acoes .big:disabled{opacity:.45;cursor:default}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row input{width:150px;font-size:22px;font-weight:800;padding:8px 12px;border-radius:14px;border:2px solid var(--field);background:light-dark(#f7fbff,#102740);min-height:52px;text-align:center}
 .unit{font-weight:800;color:var(--soft)}
@@ -259,7 +268,7 @@ const areaOf=s=>s.area||(s.kind==='Problema'?'matematica':'portugues');
 const areaById=id=>AREAS.find(a=>a.id===id)||AREAS[0];
 const inArea=a=>STORIES.filter(s=>areaOf(s)===a);
 function unlocked(n,a){if(n<=1)return true;return inArea(a).filter(s=>s.lv===n-1).every(s=>(S.best[s.id]||0)>=2)}
-const tagClass=st=>areaOf(st)==='estudo'?'e':st.kind==='Problema'?'m':'';
+const tagClass=st=>areaOf(st)==='estudo'?'e':areaOf(st)==='matematica'?'m':'';
 function lvName(n){return (LEVELS.find(l=>l.n===n)||{name:'Extra'}).name}
 
 const PRAISE=['Muito bem','Excelente','Boa','Fantástico','Isso mesmo','És um campeão','Perfeito'];
@@ -386,7 +395,7 @@ function gradeText(q,resposta){
 
 const isDone=(st,a)=>!!st&&st.qs.every((q,i)=>(a||{})[i]?.done);
 /* guarda o nome, as estrelas, as respostas das histórias que ficaram a meio e a última história aberta */
-function snap(){const meio={};for(const[id,a]of Object.entries(S.ans)){const st=storyById(id);if(st&&a&&Object.keys(a).length&&!isDone(st,a))meio[id]=a}
+function snap(){const meio={};for(const[id,a]of Object.entries(S.ans)){if(id==='_treino')continue;const st=storyById(id);if(st&&a&&Object.keys(a).length&&!isDone(st,a))meio[id]=a}
   try{localStorage.setItem('lep-v1',JSON.stringify({name:S.name,best:S.best,ans:meio,last:S.last}))}catch(e){}}
 /* abre uma história: se ficou a meio, continua; se já estava acabada (ou fresh), começa de novo */
 function openStory(id,fresh){const st=storyById(id);if(!st)return;S.sid=id;S.area=areaOf(st);const a=S.ans[id];
@@ -403,13 +412,30 @@ const meio=id=>{const st=storyById(id),a=S.ans[id];return !!(st&&a&&Object.value
 const nFeitas=st=>st.qs.filter((q,i)=>(S.ans[st.id]||{})[i]?.done).length;
 /* cartão do menu: a última história aberta, se ficou a meio; senão outra que tenha ficado a meio (não se perde quando a criança abre outra);
    senão a próxima sugerida na última disciplina */
-function contCard(){const l=S.last&&storyById(S.last.sid),ids=Object.keys(S.ans).filter(meio);
+function contCard(){const l=S.last&&storyById(S.last.sid),ids=Object.keys(S.ans).filter(id=>id!=='_treino'&&meio(id));
   const m=l&&meio(l.id)?l:storyById(ids[ids.length-1]);if(m)return{st:m,meio:true,feitas:nFeitas(m)};
   if(!l)return null;const a=S.ans[l.id];
   if(!isDone(l,a)&&!(S.best[l.id]>0))return{st:l,meio:false}; /* abriu e saiu sem responder: sugere a mesma */
   const n=nextIn(areaOf(l),l);return n?{st:n,meio:false}:null}
+/* Treinar o que falhei (2026-12-22): as perguntas em que a criança errou ou pediu ajuda na última vez que fez cada história.
+   Um treino é uma história só com essas perguntas (id '_treino'): não conta para as estrelas nem para os resultados.
+   Acertar à primeira, sem ajuda, tira a pergunta do treino (lep-treino guarda quando); se voltar a falhar numa vez posterior, volta. */
+const TKEY='lep-treino';let TREINO=null;
+function treinadas(){try{const t=JSON.parse(localStorage.getItem(TKEY)||'{}');return t&&typeof t==='object'?t:{}}catch(e){return {}}}
+function porTreinar(){const feitas=treinadas(),ult=new Map();
+  loadResults().forEach(r=>{if(r&&r.historia&&(!ult.has(r.historia)||(r.quando||0)>(ult.get(r.historia).quando||0)))ult.set(r.historia,r)});
+  const out=[];for(const r of ult.values()){const st=STORIES.find(s=>s.id===r.historia);if(!st)continue;const f=feitas[st.id]||{};
+    const idx=(r.respostas||[]).map((x,i)=>i).filter(i=>{const x=r.respostas[i];return st.qs[i]&&x&&st.qs[i].q===x.pergunta&&((x.pontos||0)<2||x.ajuda)&&!((f[i]||0)>(r.quando||0))});
+    if(idx.length)out.push({st,idx,quando:r.quando||0})}
+  return out.sort((a,b)=>a.quando-b.quando)} /* primeiro as falhas mais antigas */
+const nTreino=l=>l.reduce((s,x)=>s+x.idx.length,0);
+function treinar(){const l=porTreinar();if(!l.length)return;const {st,idx}=l[0];
+  TREINO={id:'_treino',orig:st.id,idx,lv:st.lv,title:st.title,kind:'Treino',area:areaOf(st),img:st.img,text:st.text,qs:idx.map(i=>st.qs[i])};
+  S.ans._treino={};guardadas.delete('_treino');S.sid='_treino';S.area=TREINO.area;S.view='story';render();scrollTo(0,0)}
+function marcaTreino(st){const a=S.ans._treino||{},t=treinadas(),o=t[st.orig]=t[st.orig]||{};
+  st.idx.forEach((orig,i)=>{const x=a[i];if(x&&x.done&&x.pts===2)o[orig]=Date.now()});try{localStorage.setItem(TKEY,JSON.stringify(t))}catch(e){}}
 function total(){return Object.values(S.best).reduce((a,b)=>a+b,0)}
-function storyById(id){return STORIES.find(s=>s.id===id)}
+function storyById(id){return id==='_treino'?TREINO:STORIES.find(s=>s.id===id)}
 function nm(){return S.name?', '+S.name:''}
 /* conta só as perguntas que a história tem hoje: respostas guardadas de perguntas que saíram do stories.json não contam (davam "12 de 10 pontos" e partiam o resultado) */
 function starsFor(st){const a=S.ans[st.id]||{};const max=st.qs.length*2;const pts=st.qs.reduce((s,q,i)=>s+(a[i]?.pts||0),0);return {pts,max,stars:Math.min(3,Math.round(pts/max*3))}}
@@ -442,11 +468,13 @@ function nameForm(){return `<form class="namebox" id="nf"><label for="nome" clas
 function renderMenu(){
   $('#app').innerHTML=`<section class="hero"><div><h2 id="titulo" tabindex="-1">O que queres treinar hoje${esc(nm())}?</h2><p>Escolhe uma disciplina e ganha estrelas em cada história.</p><details class="como"><summary>Como funciona?</summary><p>Cada resposta certa à primeira vale 2 pontos, à segunda vale 1. Se precisares de ajuda, há pistas passo a passo. No fim de cada história ganhas até 3 estrelas e, com 2 estrelas em todas as histórias de um nível, sobes de nível.</p></details>${nameForm()}</div><div class="art"><img src="img/capa.svg" alt="" width="640" height="400"></div></section>
   ${(c=>c?`<button class="cont" id="cont" data-cor="${areaOf(c.st)}"><img src="img/${esc(c.st.img||'capa')}.svg" alt="" width="640" height="400"><span class="b"><small>${c.meio?'Continua de onde ficaste':'Próxima história de '+esc(areaById(areaOf(c.st)).name)}</small><h3>${esc(c.st.title)}</h3><span class="q2">${c.meio?c.feitas+' de '+c.st.qs.length+' perguntas feitas':esc(c.st.kind)+' · Nível '+(c.st.lv||1)}</span></span><span class="go" aria-hidden="true">${c.meio?'Continuar':'Começar'}</span></button>`:'')(contCard())}
+  ${(l=>l.length?`<button class="cont treino" id="treinar"><span class="b"><small>Treinar o que falhei</small><h3>${nTreino(l)} ${nTreino(l)===1?'pergunta':'perguntas'} para treinar</h3><span class="q2">Começa por: ${esc(l[0].st.title)}</span></span><span class="go" aria-hidden="true">Treinar</span></button>`:'')(porTreinar())}
   <div class="areas">${AREAS.map(ar=>{const l=inArea(ar.id),max=l.length*3,got=l.reduce((t,st)=>t+(S.best[st.id]||0),0);const lvs=[...new Set(l.map(st=>st.lv||4))].sort();const top=lvs.filter(n=>unlocked(n,ar.id)).pop();
     return `<button class="area" data-area="${ar.id}" data-cor="${ar.id}" ${l.length?'':'disabled'}><div class="pic"><img src="img/${esc(ar.img)}.svg" alt="" width="640" height="400">${l.length?'':'<span class="soon" aria-hidden="true">Em breve</span>'}</div><div class="b"><h3>${esc(ar.name)}</h3><p>${esc(ar.txt)}</p>${l.length?`<div class="prog"><span>${l.length} histórias · Nível ${top} · ${esc(lvName(top))}</span><span><span class="star" aria-hidden="true">★</span> ${got} de ${max} estrelas</span></div><div class="barra"><i style="width:${max?Math.round(got/max*100):0}%"></i></div>`:'<div class="prog"><span>Em breve</span></div>'}</div></button>`}).join('')}</div>
   <section class="hist" id="hist"><h3>Últimas histórias feitas</h3><ul id="hl"></ul></section>
   <p class="paislink"><button id="pais" type="button">Para os pais</button></p>`;
   if($('#cont')){const c=contCard();$('#cont').onclick=()=>openStory(c.st.id)}
+  if($('#treinar'))$('#treinar').onclick=treinar;
   $('#pais').onclick=()=>{S.view='pais';render();scrollTo(0,0);sincroniza()};
   $('#nf').onsubmit=e=>{e.preventDefault();S.name=$('#nome').value.trim().slice(0,30);snap();loadHist();const g=$('#nf button');if(g)g.focus();say(S.name?'Olá, '+S.name+'! O teu nome ficou guardado.':'Nome apagado.')};
   document.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{S.area=b.dataset.area;S.view='area';snap();render();scrollTo(0,0)});
@@ -481,7 +509,7 @@ function renderPais(){
   /* nas perguntas de escrever (texto, número, horas), cada resposta errada tem "Estava certa": os pais corrigem o corretor (estavaCerta) */
   const tent=(x,r,i)=>{const t=x.tentadas&&x.tentadas.length?x.tentadas:null;
     if(!t)return `<ul class="tent"><li>Última resposta: <q>${esc(x.resposta||'(sem resposta)')}</q> · ${x.tentativas} ${x.tentativas===1?'tentativa':'tentativas'}</li></ul>`;
-    const q=qOf(r,i),pode=q&&q.t!=='mc'&&x.corrigida===undefined;
+    const q=qOf(r,i),pode=q&&['txt','num','hora'].includes(q.t)&&x.corrigida===undefined;
     return `<ul class="tent">${t.map((v,k)=>{const corr=x.corrigida===k,ok=corr||(x.certa&&k===t.length-1);
       return `<li>${k+1}.ª resposta: <q>${esc(v||'(sem resposta)')}</q> <span class="${ok?'c':'e'}">${corr?'certa (corrigida por ti)':ok?'certa':'errada'}</span>${!ok&&pode&&v?` <button class="certa" data-certa="${r.quando}|${esc(r.historia)}|${i}|${k}">Estava certa</button>`:''}</li>`}).join('')}</ul>`};
   const falhou=x=>x.certa===false||(x.certa===undefined&&!x.pontos);
@@ -638,11 +666,20 @@ function helpHTML(q,i,a,done){
   const more=!done&&n<steps.length;
   return `${n?`<ol class="steps">${shown}</ol>`:''}${more?`<button class="hint" data-h="${i}">${n?'Mostrar o passo seguinte':'Preciso de ajuda'}</button>`:''}${!done&&n===0?'<span class="hnote">Com ajuda, a resposta certa vale 1 ponto.</span>':''}`;
 }
+const semente=t=>{let h=2166136261;for(const c of String(t))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function baralha(n,chave){const ix=[...Array(n).keys()];let h=semente(chave);for(let k=n-1;k>0;k--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const j=h%(k+1);[ix[k],ix[j]]=[ix[j],ix[k]]}
+  if(n>1&&ix.every((v,k)=>v===k))ix.push(ix.shift());return ix}
+const opcoesLigar=q=>{const u=[...new Set(q.pares.map(p=>p[1]))];return baralha(u.length,'l'+q.q).map(k=>u[k])};
 function qHTML(q,i,st){
   const a=(S.ans[st.id]||{})[i]||{};
   const done=a.done;
   let body='';
   if(q.t==='mc')body=`<div class="opts">${q.o.map((o,k)=>`<button class="opt ${(a.wrong||[]).includes(k)?'bad':''} ${done&&k===q.a?'good':''}" data-q="${i}" data-o="${k}" ${done||(a.wrong||[]).includes(k)?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
+  else if(q.t==='ordenar'){const sel=done?q.o.map((_,k)=>k):(a.sel||[]);
+    body=`<p class="hnote">Toca nas frases pela ordem certa.</p><div class="opts ord">${baralha(q.o.length,st.id+i).map(k=>{const p=sel.indexOf(k);
+      return `<button class="opt ${p>=0?'pos':''} ${done&&a.msgc==='ok'?'good':''}" data-ord="${i}:${k}" ${done||p>=0?'disabled':''}><b>${p>=0?p+1:''}</b><span>${esc(q.o[k])}</span></button>`}).join('')}</div>${!done&&sel.length?`<div class="acoes"><button class="ghost" data-rec="${i}">Recomeçar</button></div>`:''}`}
+  else if(q.t==='ligar'){const ops=opcoesLigar(q),lig=done?Object.fromEntries(q.pares.map((p,r)=>[r,p[1]])):(a.lig||{}),mal=a.mal||[],todos=q.pares.every((_,r)=>lig[r]!==undefined);
+    body=`<div class="lig">${q.pares.map((p,r)=>`<div class="par ${!done&&mal.includes(r)?'mal':''}"><span>${esc(p[0])}</span><div class="ch">${ops.map(o=>`<button class="opt ${lig[r]===o?'sel':''} ${done&&lig[r]===o?'good':''}" data-lig="${i}:${r}" data-v="${esc(o)}" aria-pressed="${lig[r]===o}" ${done?'disabled':''}>${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>${done?'':`<div class="acoes"><button class="big" data-ligok="${i}" ${todos?'':'disabled'}>Verificar</button></div>`}`}
   /* hora: teclado normal (o teclado só de números não tem "h" nem ":"), sem correção automática */
   else if(q.t==='num'||q.t==='hora')body=`<form class="row" data-f="${i}"><input id="in-${st.id}-${i}" aria-labelledby="qt-${i}" inputmode="${q.t==='num'?'decimal':'text'}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${q.t==='hora'?'ex: 15h20':'?'}" ${done?'disabled':''} value="${esc(a.val||'')}" autocomplete="off"><span class="unit">${esc(q.unit||'')}</span><button class="big" ${done?'disabled':''}>Verificar</button></form>`;
   else body=`<form data-f="${i}"><textarea id="in-${st.id}-${i}" aria-labelledby="qt-${i}" placeholder="Escreve aqui a tua resposta com uma frase completa." ${done?'disabled':''}>${esc(a.val||'')}</textarea><div class="row" style="margin-top:8px"><button class="big" ${done?'disabled':''}>Verificar</button></div></form>`;
@@ -657,17 +694,21 @@ function renderStory(){
   const {pts,max}=starsFor(st);
   const allDone=st.qs.every((q,i)=>(S.ans[st.id]||{})[i]?.done);
   const img=`img/${esc(st.img||'capa')}.svg`;
-  $('#app').innerHTML=`<div class="bar"><button class="ghost" id="back">Voltar às histórias</button></div>
+  $('#app').innerHTML=`<div class="bar"><button class="ghost" id="back">${st.id==='_treino'?'Voltar ao início':'Voltar às histórias'}</button></div>
   <div class="story"><div class="lado"><div class="pic"><img src="${img}" alt="" width="640" height="400"></div><section class="reader ${S.mini?'min':''}" aria-labelledby="titulo"><div class="txt"><span class="tag ${tagClass(st)}">${esc(st.kind)}</span><div class="cab"><h2 id="titulo" tabindex="-1">${esc(st.title)}</h2><div class="bar"><button class="ghost" id="ouvir" hidden>${OUVIR}</button><button class="ghost" id="verimg" aria-haspopup="dialog" aria-label="Ver a imagem"><span class="lg">Ver a imagem</span><span class="sm">Imagem</span></button><button class="ghost" id="mini" aria-expanded="${S.mini?'false':'true'}">${S.mini?'Mostrar o texto':'Esconder o texto'}</button></div></div>${st.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div><button class="more" id="more" type="button" hidden tabindex="-1" aria-hidden="true">Continua ↓</button></section></div>
   <section class="qs"><p class="ptsq"><span><span class="star" aria-hidden="true">★</span> ${pts} de ${max} pontos</span><span class="barra" aria-hidden="true"><i style="width:${max?Math.round(pts/max*100):0}%"></i></span></p>${st.qs.map((q,i)=>qHTML(q,i,st)).join('')}${allDone?`<div class="todas" id="todas">Respondeste a todas as perguntas! Vê quantas estrelas ganhaste.</div><button class="big" id="fin">Ver o resultado</button>`:'<p class="foot">Se não souberes, carrega em "Preciso de ajuda" e vai passo a passo.</p>'}</section></div>
   <dialog class="ver" id="ver" aria-label="Imagem da história"><img src="${img}" alt="Imagem da história ${esc(st.title)}" width="640" height="400"><form method="dialog" class="row"><button class="big">Fechar</button></form></dialog>`;
-  $('#back').onclick=()=>{S.area=areaOf(st);S.view='area';snap();render()};
+  $('#back').onclick=()=>{if(st.id==='_treino')S.view='menu';else{S.area=areaOf(st);S.view='area'}snap();render()};
   if($('#fin'))$('#fin').onclick=finish;
   $('#mini').onclick=()=>{S.mini=!S.mini;renderKeep(-1)};
   $('#verimg').onclick=()=>$('#ver').showModal();$('#ver').onclick=e=>{if(e.target.id==='ver')$('#ver').close()};
   setupTTS(st);moreCue();
   document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>ouvirPergunta(st,+b.dataset.say));
   document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>checkMC(st,+b.dataset.q,+b.dataset.o));
+  document.querySelectorAll('[data-ord]').forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.ord.split(':').map(Number);checkOrd(st,i,k)});
+  document.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rec,a=rec(st,i);a.sel=[];a.msg='';snap();renderKeep(i)});
+  document.querySelectorAll('[data-lig]').forEach(b=>b.onclick=()=>{const [i,r]=b.dataset.lig.split(':').map(Number),a=rec(st,i);a.lig={...(a.lig||{}),[r]:b.dataset.v};a.mal=(a.mal||[]).filter(x=>x!==r);snap();renderKeep(i)});
+  document.querySelectorAll('[data-ligok]').forEach(b=>b.onclick=()=>checkLig(st,+b.dataset.ligok));
   document.querySelectorAll('[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=+f.dataset.f;const v=$(`#in-${st.id}-${i}`).value;st.qs[i].t==='txt'?checkTxt(st,i,v):checkVal(st,i,v)});
   document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;const a=rec(st,i);a.help=(a.help||0)+1;snap();renderKeep(i,'help')});
 }
@@ -678,7 +719,7 @@ function rec(st,i){S.ans[st.id]=S.ans[st.id]||{};return S.ans[st.id][i]=S.ans[st
 function tenta(st,i,a,certa){const q=st.qs[i];(a.tent=a.tent||[]).push(q.t==='mc'?q.o[certa?q.a:a.wrong[a.wrong.length-1]]:String(a.val??''))}
 function right(st,i,extra,parcial){const a=rec(st,i);tenta(st,i,a,true);a.tries++;a.done=true;a.pts=a.tries===1?2:a.tries===2?1:0;if(a.help&&a.pts>1)a.pts=1;a.msg=a.pts?(extra||pick(PRAISE)+nm()+'!'):(parcial?extra:'É essa a resposta certa.')+' Para a próxima já sabes!';a.msgc='ok';fecha(st);snap();renderKeep(i)}
 function wrong(st,i,m){const a=rec(st,i);tenta(st,i,a,false);a.tries++;if(a.tries>=3){a.done=true;a.pts=0;a.msg=(st.qs[i].t==='txt'?'Uma boa resposta seria: ':'A resposta certa é: ')+answerText(st.qs[i])+(st.qs[i].t==='txt'?'':'.')+' Para a próxima já sabes!';a.msgc='no'}else{a.msg=m||pick(RETRY);a.msgc='no'}fecha(st);snap();renderKeep(i)}
-function answerText(q){return q.t==='txt'?q.model:q.t==='mc'?q.o[q.a]:q.t==='hora'?q.a.replace(':','h'):(/euro/.test(q.unit||'')&&!Number.isInteger(q.a)?q.a.toFixed(2):String(q.a)).replace('.',',')+' '+(q.unit||'')}
+function answerText(q){return q.t==='ordenar'?q.o.join(' → '):q.t==='ligar'?q.pares.map(p=>p[0]+': '+p[1]).join('; '):q.t==='txt'?q.model:q.t==='mc'?q.o[q.a]:q.t==='hora'?q.a.replace(':','h'):(/euro/.test(q.unit||'')&&!Number.isInteger(q.a)?q.a.toFixed(2):String(q.a)).replace('.',',')+' '+(q.unit||'')}
 function renderKeep(i,how){const y=scrollY,tx=$('.reader .txt'),t=tx?tx.scrollTop:0,ae=document.activeElement,fid=ae&&ae!==document.body?ae.id:'';
   renderStory();scrollTo(0,y);const nt=$('.reader .txt');if(nt)nt.scrollTop=t;moreCue(); /* mantém o sítio do texto que a criança estava a ler */
   if(i<0){const f=fid&&document.getElementById(fid);if(f)f.focus({preventScroll:true});return}
@@ -733,6 +774,16 @@ addEventListener('resize',()=>{if(S.view==='story')moreCue()});
 if(document.fonts)document.fonts.ready.then(()=>{if(S.view==='story')moreCue()});
 function say(t){const s=$('#sr');if(!s)return;s.textContent='';setTimeout(()=>{s.textContent=t},60)}
 
+/* ordenar: cada toque junta a frase à ordem da criança; com todas escolhidas, verifica. Errada: diz quantas estavam no sítio certo e recomeça */
+function checkOrd(st,i,k){const q=st.qs[i],a=rec(st,i);a.sel=[...(a.sel||[]),k];if(a.sel.length<q.o.length){a.msg='';snap();return renderKeep(i)}
+  a.val=a.sel.map(x=>q.o[x]).join(' → ');const certas=a.sel.filter((x,p)=>x===p).length,sel=a.sel;a.sel=[];
+  return certas===q.o.length?right(st,i):wrong(st,i,`Tens ${certas} de ${q.o.length} no sítio certo. Toca outra vez pela ordem certa.`)}
+/* ligar: verifica todos os pares; os errados ficam marcados e a criança só muda esses */
+function checkLig(st,i){const q=st.qs[i],a=rec(st,i),lig=a.lig||{};a.val=q.pares.map((p,r)=>p[0]+': '+(lig[r]||'')).join('; ');
+  a.mal=q.pares.map((p,r)=>lig[r]===p[1]?-1:r).filter(r=>r>=0);
+  if(!a.mal.length)return right(st,i);
+  const n=q.pares.length-a.mal.length;a.lig=Object.fromEntries(Object.entries(lig).filter(([r])=>!a.mal.includes(+r)));
+  return wrong(st,i,`Tens ${n} de ${q.pares.length} certas. Muda as que ficaram vazias.`)}
 function checkMC(st,i,k){const q=st.qs[i];const a=rec(st,i);if(k===q.a)return right(st,i);a.wrong.push(k);wrong(st,i)}
 /* Se a criança escreve a conta ("6 x 7 = 42", "24 = 4 x 6", "6 semanas são 42 dias", "17h30 + 1h15 dá 18h45"), conta o lado do "=" (ou "dá", "deu", "são", "fica") que não tem conta */
 const lastPart=t=>{const p=String(t).split(/=|\b(?:d[aá]|deu|s[aã]o|ficam?|d[aã]o)(?=\s|$)|igual a/i).filter(x=>/\d/.test(x));if(p.length<2)return String(t);
@@ -776,7 +827,7 @@ function botoesVoz(){const h=$('#ouvir');if(h)h.innerHTML=lendo==='h'?'Parar':OU
   document.querySelectorAll('[data-say]').forEach(x=>{const on=lendo===+x.dataset.say;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
 /* lê a pergunta em voz alta (e as opções, nas de escolha); carregar outra vez pára */
 function ouvirPergunta(st,i){const q=st.qs[i];if(lendo===i)return calar();
-  falar(q.q+(q.t==='mc'?' '+q.o.map((o,k)=>'Opção '+(k+1)+': '+o+'.').join(' '):''),i)}
+  falar(q.q+(q.t==='mc'?' '+q.o.map((o,k)=>'Opção '+(k+1)+': '+o+'.').join(' '):q.t==='ordenar'?' '+baralha(q.o.length,st.id+i).map(k=>q.o[k]+'.').join(' '):q.t==='ligar'?' '+q.pares.map(p=>p[0]+'.').join(' ')+' Escolhe entre: '+opcoesLigar(q).join(', ')+'.':''),i)}
 function setupTTS(st){
   const b=$('#ouvir');if(!b||!('speechSynthesis' in window))return;b.hidden=false;botoesVoz();
   b.onclick=()=>lendo==='h'?calar():falar(st.title+'. '+st.text.join(' '),'h');
@@ -784,7 +835,7 @@ function setupTTS(st){
 
 /* o resultado fica guardado logo que a última pergunta fica respondida, antes de "Ver o resultado":
    se a criança voltar atrás, recarregar ou fechar a página nesse momento, as estrelas não se perdem */
-function fecha(st){const a=S.ans[st.id];if(guardadas.has(st.id)||!isDone(st,a))return;guardadas.add(st.id);
+function fecha(st){if(st.id==='_treino')return marcaTreino(st);const a=S.ans[st.id];if(guardadas.has(st.id)||!isDone(st,a))return;guardadas.add(st.id);
   const {pts,max,stars}=starsFor(st),ar=areaOf(st),nxt=(st.lv||4)+1,was=unlocked(nxt,ar);
   S.best[st.id]=Math.max(S.best[st.id]||0,stars);
   subiu[st.id]=(!was&&unlocked(nxt,ar)&&inArea(ar).some(s=>s.lv===nxt))?nxt:0;
@@ -792,13 +843,16 @@ function fecha(st){const a=S.ans[st.id];if(guardadas.has(st.id)||!isDone(st,a))r
   const row={historia:st.id,titulo:st.title,disciplina:ar,nivel:st.lv||0,nome:S.name||'',pontos:pts,max,respostas:st.qs.map((q,i)=>{const x=a[i]||{},t=x.tent||[];
     return {pergunta:q.q,resposta:t.length?t[t.length-1]:String(x.val??(q.t==='mc'&&x.done?q.o[q.a]:'')),tentadas:t,certa:x.msgc==='ok',tentativas:x.tries||0,pontos:x.pts||0,ajuda:x.help||0,esperado:q.t==='txt'?q.model:answerText(q)}})};
   row.quando=Date.now();row.estrelas=stars;hist.unshift(saveResult(row));sincroniza()}
+function renderTreinoFeito(st){const a=S.ans._treino||{},n=st.qs.length,ok=st.qs.filter((q,i)=>a[i]&&a[i].pts===2).length,falta=nTreino(porTreinar());
+  $('#app').innerHTML=`<section class="done" id="dn"><h2 id="titulo" tabindex="-1">${ok===n?'Muito bem'+esc(nm())+'!':'Boa'+esc(nm())+'!'}</h2><p>Acertaste à primeira ${ok} de ${n} ${n===1?'pergunta':'perguntas'} de "${esc(st.title)}".</p><p>${ok===n?'Estas já não voltam ao treino.':'As que ainda custaram voltam num próximo treino.'}</p><div class="row" style="justify-content:center;margin-top:14px">${falta?`<button class="big" id="mais">Treinar mais (${falta} ${falta===1?'pergunta':'perguntas'})</button>`:''}<button class="ghost" id="home">Voltar ao início</button></div></section>`;
+  if($('#mais'))$('#mais').onclick=treinar;$('#home').onclick=()=>{S.view='menu';render();scrollTo(0,0)}}
 function finish(){
   const st=storyById(S.sid);fecha(st);S.area=areaOf(st);S.levelUp=subiu[st.id]||0;delete subiu[st.id];
   S.view='done';snap();render();scrollTo(0,0); /* o resultado abre sempre no topo */
 }
 
 function renderDone(){
-  const st=storyById(S.sid);const {pts,max,stars}=starsFor(st);
+  const st=storyById(S.sid);if(st&&st.id==='_treino')return renderTreinoFeito(st);const {pts,max,stars}=starsFor(st);
   /* com nível novo, a próxima é a primeira do nível que abriu */
   const nx=S.levelUp?inArea(areaOf(st)).find(s=>s.lv===S.levelUp)||nextIn(areaOf(st),st):nextIn(areaOf(st),st);
   const title=stars===3?'Parabéns'+nm()+'!':stars===2?'Muito bem'+nm()+'!':stars===1?'Boa tentativa'+nm()+'!':'Vamos tentar outra vez'+nm()+'?';
