@@ -332,6 +332,7 @@ async function umaGravacao(){
     const local={nome:S.name,estrelas:S.best,resultados:loadResults()};
     const j=online?juntaCopia(local,online):null;
     if(j&&marca(j)!==marca(local)){aplicaCopia(j);if(S.view==='pais')renderPais()}
+    if(nuvem().codigo!==cod)return; /* desligado ou apagado entretanto: não volta a gravar */
     await rpc('lep_guardar',{codigo:cod,dados:copiaDe()});
     if(nuvem().codigo===cod)poeNuvem({...nuvem(),ultima:Date.now(),erro:0});
   }catch(e){if(nuvem().codigo===cod)poeNuvem({...nuvem(),erro:Date.now()})}
@@ -528,7 +529,7 @@ function nuvemHTML(){const n=nuvem();
   <p class="botoes"><button class="big" id="nv-criar">Criar um código</button><button class="ghost" id="nv-tenho">Já tenho um código</button></p>
   <form id="nv-form" class="botoes" hidden><label for="nv-cod">Código da família</label><input id="nv-cod" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24"><button class="big" type="submit">Ligar</button></form>
   <p class="nota" id="nvmsg" role="status"></p>`}
-function msgNuvem(t){const m=$('#nvmsg');if(m)m.textContent=t||(nuvem().codigo?estadoNuvem():'')}
+function msgNuvem(t){const m=$('#nvmsg');if(m&&(t||nuvem().codigo))m.textContent=t||estadoNuvem()}
 function ligaNuvem(){
   const b=id=>$('#'+id),depois=t=>{renderPais();msgNuvem(t);const m=$('#nvmsg');if(m)m.scrollIntoView({block:'nearest'})};
   if(b('nv-criar'))b('nv-criar').onclick=async()=>{poeNuvem({codigo:novoCodigo()});msgNuvem('A gravar…');await sincroniza();
@@ -548,8 +549,10 @@ function ligaNuvem(){
     poeNuvem(null);depois('Gravação online desligada neste aparelho. O código era '+c+'.')};
   if(b('nv-apagar'))b('nv-apagar').onclick=async()=>{const cod=nuvem().codigo;
     if(!cod||!confirm('Apagar o progresso guardado online com este código? Fica só o que está neste aparelho e a gravação online fica desligada. Se outro aparelho ainda estiver ligado com este código, volta a gravar a partir de lá: desliga-o também.'))return;
-    msgNuvem('A apagar…');try{await rpc('lep_apagar',{codigo:cod});poeNuvem(null);depois('Progresso online apagado. Neste aparelho fica tudo como estava.')}
-    catch(e){msgNuvem('Não consegui apagar. Vê se há internet e tenta outra vez.')}};
+    /* desliga primeiro e espera pela gravação que estiver a meio, para ela não voltar a criar o que se apaga (visto no site a 2026-12-22) */
+    msgNuvem('A apagar…');const antes=nuvem();poeNuvem(null);if(aGravar)await aGravar.catch(()=>{});
+    try{await rpc('lep_apagar',{codigo:cod});depois('Progresso online apagado. Neste aparelho fica tudo como estava.')}
+    catch(e){poeNuvem(antes);msgNuvem('Não consegui apagar. Vê se há internet e tenta outra vez.')}};
 }
 const ultimaCopia=()=>{try{return Number(localStorage.getItem('lep-copia'))||0}catch(e){return 0}};
 const msgCopia=t=>{const m=$('#copiamsg');if(m)m.textContent=t};

@@ -9,7 +9,8 @@ st = json.load(open(os.path.join(raiz, "stories.json")))
 html = open(os.path.join(raiz, "index.html")).read()
 NURL = re.search(r"const NUVEM=\{url:'([^']*)',chave:'([^']*)'\}", html)
 assert NURL and NURL.group(1), "NUVEM sem url no index.html"
-loja, estado, chaves = {}, {"falhar": False, "pedidos": 0}, set()
+loja, estado, chaves = {}, {"falhar": False, "pedidos": 0, "segura": False}, set()
+pendentes = []  # gravações retidas, para simular uma gravação lenta
 def rpc(route, request):
     estado["pedidos"] += 1; chaves.add(request.headers.get("apikey"))
     if estado["falhar"]: return route.fulfill(status=503, body="")
@@ -20,6 +21,7 @@ def rpc(route, request):
     if fn == "lep_guardar":
         d = corpo.get("dados")
         if not h or not isinstance(d, dict) or d.get("app") != "lerepensar": return route.fulfill(status=400, body="{}")
+        if estado["segura"]: pendentes.append((route, h, d)); return
         loja[h] = d; return resp("2026-12-22T10:00:00+00:00")
     if fn == "lep_apagar": return resp(loja.pop(h, None) is not None)
     return route.fulfill(status=404, body="{}")
@@ -102,8 +104,15 @@ with sync_playwright() as p:
     # desligar em B, apagar em A
     pb.goto(URL, wait_until="networkidle"); pb.click("#pais"); pb.click("#nv-desligar")
     pb.wait_for_selector("#nv-criar"); ok(pb.evaluate("localStorage.getItem('lep-nuvem')") is None and h in loja, "desligar em B tira o código de B e não apaga nada online")
-    pa.click("#nv-apagar"); pa.wait_for_selector("#nv-criar")
-    ok(h not in loja and pa.evaluate("localStorage.getItem('lep-nuvem')") is None, "apagar tira o progresso online e desliga A")
+    # apagar com uma gravação a meio: a gravação acaba depois e não pode voltar a criar o que se apagou (erro visto no site)
+    estado["segura"] = True; pa.goto(URL, wait_until="networkidle"); pa.click("#pais")
+    ok(espera(lambda: len(pendentes) > 0, pa), "gravação lenta a meio")
+    pa.click("#nv-apagar"); pa.wait_for_timeout(300)
+    estado["segura"] = False
+    for r, hh, d in pendentes: loja[hh] = d; r.fulfill(status=200, content_type="application/json", body=json.dumps("2026-12-22T10:00:00+00:00"))
+    pendentes.clear(); pa.wait_for_selector("#nv-criar"); pa.wait_for_timeout(500)
+    ok(h not in loja and pa.evaluate("localStorage.getItem('lep-nuvem')") is None, "apagar com uma gravação a meio tira o progresso online e desliga A")
+    ok("apagado" in pa.inner_text("#nvmsg"), "a mensagem diz que apagou: " + pa.inner_text("#nvmsg"))
     ok(lv1[1]["id"] in pa.evaluate("JSON.parse(localStorage.getItem('lep-v1')).best"), "depois de apagar online, o progresso de A continua no aparelho")
     b.close()
 if erros: falhas += 1; print("Erros na página:", erros)
