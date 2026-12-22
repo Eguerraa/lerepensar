@@ -120,7 +120,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .pais section{background:var(--card);border-radius:22px;padding:16px 20px;margin-bottom:18px}.pais h3{font-size:24px;margin-bottom:8px}
 .pais table{width:100%;border-collapse:collapse;font-size:16px}.pais th,.pais td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}.pais th{color:var(--soft);font-size:14px}
 .pais .nota{color:var(--soft);font-size:15px}
-.pais h4{font-size:18px;margin:16px 0 4px}.pais .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.pais h4{font-size:18px;margin:16px 0 4px}.pais .codigo{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;white-space:nowrap}
+.pais form.botoes{align-items:center}.pais form.botoes[hidden]{display:none}.pais #nv-cod{font:inherit;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;padding:10px 12px;border:2px solid var(--field);border-radius:12px;background:var(--card);min-width:15em;max-width:100%}.pais .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .pais td:not(:first-child){white-space:nowrap}
 .pais .dif,.pais .dif ul,.pais .tent{list-style:none;margin:0;padding:0}.pais .dif>li{border-top:1px solid var(--line);padding:12px 0}.pais .dif>li>small,.pais .meta{color:var(--soft);font-size:14px}
 .pais .qq>li{margin:10px 0 0;padding-left:12px;border-left:4px solid var(--line)}.pais .pq{font-weight:700}
@@ -294,6 +295,48 @@ function juntaCopia(atual,copia){
 const copiaDe=()=>({app:'lerepensar',versao:1,feita:new Date().toISOString(),nome:S.name,estrelas:S.best,resultados:loadResults()});
 /* põe no aparelho o progresso junto; o loadHist volta a contar as estrelas pelos resultados e grava o lep-v1 */
 function aplicaCopia(j){S.name=j.nome;S.best=j.estrelas;try{localStorage.setItem(RKEY,JSON.stringify(j.resultados))}catch(e){}loadHist()}
+
+/* Gravação online no Supabase (decisão do Emanuel, 2026-12-22). A chave é a publicável, feita para estar no site:
+   a tabela está fechada e só as funções lep_ler, lep_guardar e lep_apagar lhe mexem, com o código da família (supabase/progresso.sql).
+   O progresso continua no aparelho e a app funciona sem internet; online fica a mesma cópia do ficheiro (copiaDe).
+   lep-nuvem guarda o código, a última gravação (ultima) e a última falha (erro). url vazio desliga tudo. */
+const NUVEM={url:'https://wibgxwnkinwhtxjyuwlp.supabase.co',chave:'sb_publishable_rvsXBOCcClOBUGqth5B8ng_BTNrxdWB'};
+const LETRAS='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',NKEY='lep-nuvem';
+function nuvem(){try{const n=JSON.parse(localStorage.getItem(NKEY)||'null');return n&&typeof n==='object'?n:{}}catch(e){return {}}}
+function poeNuvem(n){try{n?localStorage.setItem(NKEY,JSON.stringify(n)):localStorage.removeItem(NKEY)}catch(e){}}
+const limpaCodigo=t=>String(t||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+const codigoValido=c=>c.length===16&&[...c].every(x=>LETRAS.includes(x));
+const mostraCodigo=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+/* 16 letras e algarismos sem os que se confundem (0, O, 1, I): 32 símbolos, 80 bits */
+function novoCodigo(){const b=new Uint8Array(16);crypto.getRandomValues(b);return [...b].map(x=>LETRAS[x%32]).join('')}
+async function rpc(fn,corpo){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
+  try{const h={'Content-Type':'application/json',apikey:NUVEM.chave};if(NUVEM.chave.startsWith('eyJ'))h.Authorization='Bearer '+NUVEM.chave;
+    const r=await fetch(NUVEM.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(corpo),signal:c.signal});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const txt=await r.text();return txt?JSON.parse(txt):null}
+  finally{clearTimeout(t)}}
+const marca=x=>JSON.stringify([x.nome,Object.entries(x.estrelas||{}).filter(e=>e[1]>0).sort(),(x.resultados||[]).map(r=>r.historia+'|'+r.quando)]);
+/* lê o que está online, junta ao que está no aparelho (juntaCopia, a mesma da cópia em ficheiro) e grava o resultado.
+   Se for chamada durante uma gravação, volta a correr no fim, para não perder o resultado que acabou de chegar. */
+let aGravar=null,outraVez=false;
+function sincroniza(){
+  if(!NUVEM.url||!nuvem().codigo)return Promise.resolve();
+  if(aGravar){outraVez=true;return aGravar}
+  aGravar=(async()=>{do{outraVez=false;await umaGravacao()}while(outraVez)})().finally(()=>{aGravar=null});
+  return aGravar}
+async function umaGravacao(){
+  const cod=nuvem().codigo;if(!cod)return;
+  try{
+    const online=await rpc('lep_ler',{codigo:cod});
+    const local={nome:S.name,estrelas:S.best,resultados:loadResults()};
+    const j=online?juntaCopia(local,online):null;
+    if(j&&marca(j)!==marca(local)){aplicaCopia(j);if(S.view==='pais')renderPais()}
+    await rpc('lep_guardar',{codigo:cod,dados:copiaDe()});
+    if(nuvem().codigo===cod)poeNuvem({...nuvem(),ultima:Date.now(),erro:0});
+  }catch(e){if(nuvem().codigo===cod)poeNuvem({...nuvem(),erro:Date.now()})}
+  msgNuvem()}
+addEventListener('online',()=>{if(nuvem().erro)sincroniza()});
 function saveResult(row){const all=loadResults();all.push(row);try{localStorage.setItem(RKEY,JSON.stringify(all.slice(-200)))}catch(e){}return row}
 
 /* Corretor local das respostas escritas: ideias-chave, sinónimos, tolerância a erros e exemplos */
@@ -399,7 +442,7 @@ function renderMenu(){
   <section class="hist" id="hist"><h3>Últimas histórias feitas</h3><ul id="hl"></ul></section>
   <p class="paislink"><button id="pais" type="button">Para os pais</button></p>`;
   if($('#cont')){const c=contCard();$('#cont').onclick=()=>openStory(c.st.id)}
-  $('#pais').onclick=()=>{S.view='pais';render();scrollTo(0,0)};
+  $('#pais').onclick=()=>{S.view='pais';render();scrollTo(0,0);sincroniza()};
   $('#nf').onsubmit=e=>{e.preventDefault();S.name=$('#nome').value.trim().slice(0,30);snap();loadHist();const g=$('#nf button');if(g)g.focus();say(S.name?'Olá, '+S.name+'! O teu nome ficou guardado.':'Nome apagado.')};
   document.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{S.area=b.dataset.area;S.view='area';snap();render();scrollTo(0,0)});
   drawHist();
@@ -438,9 +481,10 @@ function renderPais(){
   $('#app').innerHTML=`<div class="areah"><button class="ghost" id="menu">Voltar ao início</button><h2 id="titulo" tabindex="-1">Para os pais</h2><p class="nota">Estes resultados ficam só neste aparelho, ${instalada()?'dentro desta app':'dentro deste browser'}.${nomes.length>1?' Há resultados com os nomes: '+nomes.map(esc).join(', ')+'.':''}</p></div>
   <div class="pais">
   <section id="copia"><h3>Guardar o progresso</h3>
-  <p class="nota">${instalada()?'O progresso fica só neste aparelho, dentro desta app. Guarda uma cópia de vez em quando, para não o perder se mudares de aparelho.':'O progresso fica só neste aparelho, dentro deste browser. No iPad e no iPhone, o Safari apaga-o se passarem 7 dias de uso do Safari sem abrir este site. Para o proteger, instala a app e guarda uma cópia de vez em quando.'}</p>
+  <p class="nota">${NUVEM.url&&nuvem().codigo?'O progresso fica neste aparelho e online, com o código da família. Se este aparelho o perder, volta quando a app abrir com internet.':instalada()?'O progresso fica só neste aparelho, dentro desta app. Para não o perder, liga a gravação online ou guarda uma cópia de vez em quando.':'O progresso fica só neste aparelho, dentro deste browser. No iPad e no iPhone, o Safari apaga-o se passarem 7 dias de uso do Safari sem abrir este site. Para o proteger, liga a gravação online, ou instala a app e guarda uma cópia de vez em quando.'}</p>
+  ${NUVEM.url?'<h4>Gravar online</h4>'+nuvemHTML():''}
   <h4>Instalar a app</h4>${instalacaoHTML()}
-  <h4>Cópia do progresso</h4>
+  <h4>Cópia num ficheiro</h4>
   <p>Guarda num ficheiro o nome, as estrelas e os resultados. Para passar o progresso para outro aparelho, ou para a app instalada, recupera lá a cópia. A cópia junta-se ao que já existe e não apaga nada.</p>
   <p class="botoes"><button class="big" id="guardar">Guardar uma cópia</button><button class="ghost" id="recuperar">Recuperar uma cópia</button><input type="file" id="ficheiro" accept=".json,application/json" hidden></p>
   <p class="nota" id="copiamsg" role="status">${ultimaCopia()?'Última cópia feita neste aparelho: '+data(ultimaCopia())+'.':'Ainda não foi feita nenhuma cópia neste aparelho.'}</p>
@@ -451,6 +495,7 @@ function renderPais(){
   </div>`;
   $('#menu').onclick=()=>{S.view='menu';render();scrollTo(0,0)};
   $('#guardar').onclick=guardaCopia;
+  if(NUVEM.url)ligaNuvem();
   $('#recuperar').onclick=()=>$('#ficheiro').click();
   $('#ficheiro').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)recuperaCopia(f)};
   const ib=$('#instalar');if(ib)ib.onclick=async()=>{const p=pedidoInstalar;if(!p)return;pedidoInstalar=null;p.prompt();try{await p.userChoice}catch(e){}renderPais()};
@@ -468,6 +513,43 @@ function instalacaoHTML(){
   if(ehIOS())return '<p>No Safari, toca em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>. Se não o vires, está dentro de <b>Ver mais</b>. No iPhone, o Partilhar pode estar no menu ≡, ao lado do endereço. A app fica com ícone próprio e funciona sem internet.</p><p class="nota">A app instalada começa sem o progresso que está no Safari. Antes de instalar, guarda uma cópia aqui. Depois abre a app, vem a esta página e recupera a cópia.</p>';
   if(pedidoInstalar)return '<p class="botoes"><button class="ghost" id="instalar">Instalar a app</button></p><p>A app fica com ícone próprio e funciona sem internet.</p>';
   return '<p>No menu do browser, escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b> (no Safari do Mac: Ficheiro, Adicionar ao Dock). A app fica com ícone próprio e funciona sem internet.</p>';
+}
+/* página dos pais: gravação online */
+const quandoTexto=t=>new Date(t).toLocaleDateString('pt-PT')+' às '+new Date(t).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
+function estadoNuvem(){const n=nuvem();
+  if(n.erro&&(!n.ultima||n.erro>n.ultima))return 'Não consegui gravar online'+(n.ultima?' desde '+quandoTexto(n.ultima):'')+'. Sem internet ou o serviço não respondeu. Tento outra vez na próxima história.';
+  return n.ultima?'Última gravação online: '+quandoTexto(n.ultima)+'.':'Ainda não gravou.'}
+function nuvemHTML(){const n=nuvem();
+  if(n.codigo)return `<p>Ligada com o código da família <b class="codigo">${esc(mostraCodigo(n.codigo))}</b>. O progresso é gravado depois de cada história e junta-se em todos os aparelhos com este código.</p>
+  <p class="nota">Guarda o código num sítio seguro, por exemplo numa nota ou numa fotografia. Para ligar outro aparelho, abre lá esta página, carrega em "Já tenho um código" e escreve-o. Quem tiver o código vê o progresso.</p>
+  <p class="botoes"><button class="big" id="nv-agora">Gravar agora</button><button class="ghost" id="nv-copiar">Copiar o código</button><button class="ghost" id="nv-desligar">Desligar neste aparelho</button><button class="ghost" id="nv-apagar">Apagar o progresso online</button></p>
+  <p class="nota" id="nvmsg" role="status">${esc(estadoNuvem())}</p>`;
+  return `<p>Grava o progresso na internet depois de cada história e junta-o em todos os aparelhos com o mesmo código da família. Ficam guardados o nome, as estrelas e as respostas.</p>
+  <p class="botoes"><button class="big" id="nv-criar">Criar um código</button><button class="ghost" id="nv-tenho">Já tenho um código</button></p>
+  <form id="nv-form" class="botoes" hidden><label for="nv-cod">Código da família</label><input id="nv-cod" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24"><button class="big" type="submit">Ligar</button></form>
+  <p class="nota" id="nvmsg" role="status"></p>`}
+function msgNuvem(t){const m=$('#nvmsg');if(m)m.textContent=t||(nuvem().codigo?estadoNuvem():'')}
+function ligaNuvem(){
+  const b=id=>$('#'+id),depois=t=>{renderPais();msgNuvem(t);const m=$('#nvmsg');if(m)m.scrollIntoView({block:'nearest'})};
+  if(b('nv-criar'))b('nv-criar').onclick=async()=>{poeNuvem({codigo:novoCodigo()});msgNuvem('A gravar…');await sincroniza();
+    depois(nuvem().ultima?'Código criado e progresso gravado online. Guarda o código num sítio seguro.':estadoNuvem())};
+  if(b('nv-tenho'))b('nv-tenho').onclick=()=>{b('nv-form').hidden=false;b('nv-cod').focus()};
+  if(b('nv-form'))b('nv-form').onsubmit=async e=>{e.preventDefault();const c=limpaCodigo(b('nv-cod').value);
+    if(!codigoValido(c)){msgNuvem('Esse código não está certo. Tem 16 letras e algarismos, por exemplo K7QM-9TXR-2WHC-PV4N.');return}
+    msgNuvem('A procurar…');let online;
+    try{online=await rpc('lep_ler',{codigo:c})}catch(err){msgNuvem('Não consegui ligar. Vê se há internet e tenta outra vez.');return}
+    if(!online){msgNuvem('Não encontrei esse código. Confirma se está bem escrito.');return}
+    poeNuvem({codigo:c});await sincroniza();depois('Ligado! O progresso dos outros aparelhos já está aqui.')};
+  if(b('nv-agora'))b('nv-agora').onclick=async()=>{msgNuvem('A gravar…');await sincroniza();msgNuvem()};
+  if(b('nv-copiar'))b('nv-copiar').onclick=async()=>{const t=mostraCodigo(nuvem().codigo||'');
+    try{await navigator.clipboard.writeText(t);msgNuvem('Código copiado: '+t+'.')}catch(e){msgNuvem('O código é '+t+'.')}};
+  if(b('nv-desligar'))b('nv-desligar').onclick=()=>{const c=mostraCodigo(nuvem().codigo||'');
+    if(!confirm('Desligar a gravação online neste aparelho? O progresso continua online. Para voltar a ligar, precisas do código '+c+'.'))return;
+    poeNuvem(null);depois('Gravação online desligada neste aparelho. O código era '+c+'.')};
+  if(b('nv-apagar'))b('nv-apagar').onclick=async()=>{const cod=nuvem().codigo;
+    if(!cod||!confirm('Apagar o progresso guardado online com este código? Fica só o que está neste aparelho e a gravação online fica desligada. Se outro aparelho ainda estiver ligado com este código, volta a gravar a partir de lá: desliga-o também.'))return;
+    msgNuvem('A apagar…');try{await rpc('lep_apagar',{codigo:cod});poeNuvem(null);depois('Progresso online apagado. Neste aparelho fica tudo como estava.')}
+    catch(e){msgNuvem('Não consegui apagar. Vê se há internet e tenta outra vez.')}};
 }
 const ultimaCopia=()=>{try{return Number(localStorage.getItem('lep-copia'))||0}catch(e){return 0}};
 const msgCopia=t=>{const m=$('#copiamsg');if(m)m.textContent=t};
@@ -670,7 +752,7 @@ function fecha(st){const a=S.ans[st.id];if(guardadas.has(st.id)||!isDone(st,a))r
   /* tentadas: todas as respostas dadas, por ordem; certa: se acabou com a resposta certa (ou se a certa teve de ser mostrada) */
   const row={historia:st.id,titulo:st.title,disciplina:ar,nivel:st.lv||0,nome:S.name||'',pontos:pts,max,respostas:st.qs.map((q,i)=>{const x=a[i]||{},t=x.tent||[];
     return {pergunta:q.q,resposta:t.length?t[t.length-1]:String(x.val??(q.t==='mc'&&x.done?q.o[q.a]:'')),tentadas:t,certa:x.msgc==='ok',tentativas:x.tries||0,pontos:x.pts||0,ajuda:x.help||0,esperado:q.t==='txt'?q.model:answerText(q)}})};
-  row.quando=Date.now();row.estrelas=stars;hist.unshift(saveResult(row))}
+  row.quando=Date.now();row.estrelas=stars;hist.unshift(saveResult(row));sincroniza()}
 function finish(){
   const st=storyById(S.sid);fecha(st);S.area=areaOf(st);S.levelUp=subiu[st.id]||0;delete subiu[st.id];
   S.view='done';snap();render();scrollTo(0,0); /* o resultado abre sempre no topo */
@@ -692,7 +774,7 @@ function renderDone(){
 
 function start(){try{const p=JSON.parse(localStorage.getItem('lep-v1')||'null');if(p){S.name=p.name||'';S.best=p.best||{};S.ans=p.ans&&typeof p.ans==='object'?p.ans:{};S.last=p.last||null}}catch(e){}
   $('#app').innerHTML='<p style="font-weight:800">A carregar as histórias…</p>';
-  fetch('stories.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{STORIES=Array.isArray(d)?d:[];render();loadHist()}).catch(()=>{$('#app').innerHTML='<p style="font-weight:800">Não consegui carregar as histórias. Tenta recarregar a página.</p>'});
+  fetch('stories.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{STORIES=Array.isArray(d)?d:[];render();loadHist();sincroniza()}).catch(()=>{$('#app').innerHTML='<p style="font-weight:800">Não consegui carregar as histórias. Tenta recarregar a página.</p>'});
 }
 start();
 if('speechSynthesis' in window)speechSynthesis.getVoices();
