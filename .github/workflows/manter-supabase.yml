@@ -1,0 +1,18 @@
+# Mantém o projeto do Supabase acordado: no plano gratuito, o Supabase pausa um projeto depois de cerca de uma semana sem uso.
+# De 3 em 3 dias faz uma leitura com um código que não existe (não lê nem grava dados de ninguém).
+# Se a leitura falhar (projeto pausado ou em baixo), a tarefa falha e o GitHub manda um email.
+name: Manter o Supabase acordado
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ler da base de dados
+        run: |
+          curl -sSf -X POST "https://wibgxwnkinwhtxjyuwlp.supabase.co/rest/v1/rpc/lep_ler" \
+            -H "apikey: sb_publishable_rvsXBOCcClOBUGqth5B8ng_BTNrxdWB" \
+            -H "Content-Type: application/json" \
+            -d '{"codigo":"MANTERACORDADO22"}'
