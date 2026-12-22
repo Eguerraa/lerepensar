@@ -11,6 +11,7 @@ NURL = re.search(r"const NUVEM=\{url:'([^']*)',chave:'([^']*)'\}", html)
 assert NURL and NURL.group(1), "NUVEM sem url no index.html"
 loja, estado, chaves = {}, {"falhar": False, "pedidos": 0, "segura": False}, set()
 pendentes = []  # gravações retidas, para simular uma gravação lenta
+revisao = []    # respostas enviadas pelos pais com "Estava certa"
 def rpc(route, request):
     estado["pedidos"] += 1; chaves.add(request.headers.get("apikey"))
     if estado["falhar"]: return route.fulfill(status=503, body="")
@@ -24,16 +25,20 @@ def rpc(route, request):
         if estado["segura"]: pendentes.append((route, h, d)); return
         loja[h] = d; return resp("2026-12-22T10:00:00+00:00")
     if fn == "lep_apagar": return resp(loja.pop(h, None) is not None)
+    if fn == "lep_contestar": revisao.append(corpo); return resp(True)
     return route.fulfill(status=404, body="{}")
 def resposta(q):
     if q["t"] == "hora": return q["a"].replace(":", "h")
     if q["t"] == "num": return str(q["a"]).replace(".", ",") + " " + q.get("unit", "")
     return q["model"]
-def joga(pg, s):
+def joga(pg, s, errada=None):
     pg.goto(URL, wait_until="networkidle"); pg.click(f'[data-area="{s["area"]}"]'); pg.click(f'[data-go="{s["id"]}"]')
     for i, q in enumerate(s["qs"]):
         if q["t"] == "mc": pg.click(f'[data-q="{i}"][data-o="{q["a"]}"]'); continue
-        sel = f'#in-{s["id"]}-{i}'; pg.fill(sel, resposta(q))
+        sel = f'#in-{s["id"]}-{i}'
+        if errada and q["t"] == "txt":  # primeiro uma resposta que o corretor dá como errada
+            pg.fill(sel, errada); pg.click(f'[data-f="{i}"] button'); pg.wait_for_timeout(200)
+        pg.fill(sel, resposta(q))
         if q["t"] == "txt": pg.click(f'[data-f="{i}"] button')
         else: pg.press(sel, "Enter")
     pg.click("#fin")
@@ -89,25 +94,43 @@ with sync_playwright() as p:
     joga(pa, lv1[2]); ok("Parabéns" in pa.inner_text("#dn") or pa.is_visible("#dn"), "sem Supabase, a história acaba normalmente")
     pa.goto(URL, wait_until="networkidle"); pa.click("#pais")
     pa.wait_for_function("document.querySelector('#nvmsg').textContent.includes('Não consegui gravar')")
+    # "Estava certa" sem internet: conta logo como certa e a resposta fica guardada para enviar
+    joga(pa, lv1[4], errada="não sei bem mas foi assim"); pa.goto(URL, wait_until="networkidle"); pa.click("#pais")
+    antes = pa.evaluate(f"JSON.parse(localStorage.getItem('lep-resultados')).filter(r => r.historia == '{lv1[4]['id']}').pop()")
+    pa.click("button.certa >> nth=0"); pa.wait_for_selector("text=certa (corrigida por ti)")
+    depois = pa.evaluate(f"JSON.parse(localStorage.getItem('lep-resultados')).filter(r => r.historia == '{lv1[4]['id']}').pop()")
+    xq = [x for x in depois["respostas"] if x.get("corrigida") == 0][0]
+    ok(xq["pontos"] == 2 and depois["pontos"] == antes["pontos"] + 2 - [x for x in antes["respostas"] if x["pergunta"] == xq["pergunta"]][0]["pontos"], f"Estava certa à 1.ª tentativa dá 2 pontos ({antes['pontos']} para {depois['pontos']} pontos)")
+    ok(pa.evaluate("JSON.parse(localStorage.getItem('lep-contestar')).length") == 1 and not revisao, "sem internet, a resposta fica à espera para enviar")
+    ok(pa.locator(f"button.certa").count() < 99 and "corrigida por ti" in pa.inner_text(".pais"), "a página mostra a resposta como certa, corrigida pelos pais")
     ok(True, "a página dos pais avisa que não conseguiu gravar")
     estado["falhar"] = False; pa.evaluate("dispatchEvent(new Event('online'))")
     pa.wait_for_function("document.querySelector('#nvmsg').textContent.includes('Última gravação')")
-    ok(len(loja[hashlib.sha256(cod.replace("-", "").encode()).hexdigest()]["resultados"]) == 3, "quando a rede volta, grava o que faltava")
+    ok(len(loja[hashlib.sha256(cod.replace("-", "").encode()).hexdigest()]["resultados"]) == 4, "quando a rede volta, grava o que faltava")
+    ok(espera(lambda: len(revisao) == 1, pa) and revisao[0]["resposta"] == "não sei bem mas foi assim" and revisao[0]["historia"] == lv1[4]["id"] and set(revisao[0]) == {"historia", "pergunta", "texto_pergunta", "resposta"},
+       "quando a rede volta, a resposta segue para rever, sem nome nem código")
+    ok(pa.evaluate("JSON.parse(localStorage.getItem('lep-contestar')).length") == 0, "a fila de respostas para rever fica vazia")
+    online = loja[hashlib.sha256(cod.replace("-", "").encode()).hexdigest()]
+    ok(any(x.get("corrigida") == 0 for r in online["resultados"] for x in r["respostas"]), "a correção dos pais também vai online")
+    # B ainda tem a versão antiga desse resultado? Ao juntar, fica a corrigida (mais pontos)
+    pb.goto(URL, wait_until="networkidle"); pb.click("#pais"); pb.wait_for_timeout(1500)
+    rb = pb.evaluate(f"JSON.parse(localStorage.getItem('lep-resultados')).filter(r => r.historia == '{lv1[4]['id']}').pop()")
+    ok(rb and any(x.get("corrigida") == 0 for x in rb["respostas"]), "o outro aparelho recebe a resposta corrigida")
     # dados online estragados ou com HTML não entram na página
     h = hashlib.sha256(cod.replace("-", "").encode()).hexdigest()
     loja[h] = {"app": "lerepensar", "nome": "<b>x</b>", "estrelas": {lv1[3]["id"]: 99, "__proto__": 3},
                "resultados": [{"historia": lv1[3]["id"], "quando": 1766400009000, "estrelas": 99, "titulo": "<img src=x onerror=window.mau=1>",
                                "respostas": [{"pergunta": "<img src=x onerror=window.mau=1>", "resposta": "<script>window.mau=1</script>", "certa": False, "tentadas": ["<img src=x onerror=window.mau=1>"]}]}]}
-    pa.click("#nv-agora"); pa.wait_for_function("document.querySelector('#nvmsg').textContent.includes('Última gravação')"); pa.wait_for_timeout(300)
+    pa.click("#mais summary"); pa.click("#nv-agora"); pa.wait_for_function("document.querySelector('#nvmsg').textContent.includes('Última gravação')"); pa.wait_for_timeout(300)
     ok(not pa.evaluate("window.mau") and pa.evaluate("document.querySelectorAll('.pais img, .pais script').length") == 0, "dados online com HTML não correm na página")
     ok(pa.evaluate("JSON.parse(localStorage.getItem('lep-v1')).best")[lv1[3]["id"]] == 3 and pa.evaluate("JSON.parse(localStorage.getItem('lep-v1')).name") == "Rita", "estrelas limitadas a 3 e o nome do aparelho fica")
     # desligar em B, apagar em A
-    pb.goto(URL, wait_until="networkidle"); pb.click("#pais"); pb.click("#nv-desligar")
+    pb.goto(URL, wait_until="networkidle"); pb.click("#pais"); pb.click("#mais summary"); pb.click("#nv-desligar")
     pb.wait_for_selector("#nv-criar"); ok(pb.evaluate("localStorage.getItem('lep-nuvem')") is None and h in loja, "desligar em B tira o código de B e não apaga nada online")
     # apagar com uma gravação a meio: a gravação acaba depois e não pode voltar a criar o que se apagou (erro visto no site)
     estado["segura"] = True; pa.goto(URL, wait_until="networkidle"); pa.click("#pais")
     ok(espera(lambda: len(pendentes) > 0, pa), "gravação lenta a meio")
-    pa.click("#nv-apagar"); pa.wait_for_timeout(300)
+    pa.click("#mais summary"); pa.click("#nv-apagar"); pa.wait_for_timeout(300)
     estado["segura"] = False
     for r, hh, d in pendentes: loja[hh] = d; r.fulfill(status=200, content_type="application/json", body=json.dumps("2026-12-22T10:00:00+00:00"))
     pendentes.clear(); pa.wait_for_selector("#nv-criar"); pa.wait_for_timeout(500)

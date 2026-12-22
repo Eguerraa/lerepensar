@@ -120,7 +120,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .pais section{background:var(--card);border-radius:22px;padding:16px 20px;margin-bottom:18px}.pais h3{font-size:24px;margin-bottom:8px}
 .pais table{width:100%;border-collapse:collapse;font-size:16px}.pais th,.pais td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}.pais th{color:var(--soft);font-size:14px}
 .pais .nota{color:var(--soft);font-size:15px}
-.pais h4{font-size:18px;margin:16px 0 4px}.pais .codigo{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;white-space:nowrap}
+.pais h4{font-size:18px;margin:16px 0 4px}.pais details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.pais summary{cursor:pointer;font-weight:800;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.pais button.certa{min-height:36px;padding:4px 12px;margin-left:6px;border-radius:10px;font-size:14px;background:var(--card);border:2px solid var(--line)}
+.pais .codigo{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;white-space:nowrap}
 .pais form.botoes{align-items:center}.pais form.botoes[hidden]{display:none}.pais #nv-cod{font:inherit;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;padding:10px 12px;border:2px solid var(--field);border-radius:12px;background:var(--card);min-width:15em;max-width:100%}.pais .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .pais td:not(:first-child){white-space:nowrap}
 .pais .dif,.pais .dif ul,.pais .tent{list-style:none;margin:0;padding:0}.pais .dif>li{border-top:1px solid var(--line);padding:12px 0}.pais .dif>li>small,.pais .meta{color:var(--soft);font-size:14px}
@@ -282,15 +284,17 @@ function limpaRes(r){if(!r||typeof r!=='object'||!ID.test(r.historia))return nul
   const o={historia:r.historia,titulo:texto(r.titulo,200),disciplina:texto(r.disciplina,20),nivel:inteiro(r.nivel,0,9),nome:texto(r.nome,40),pontos:inteiro(r.pontos,0,999),max:inteiro(r.max,0,999),quando:inteiro(r.quando,0,8.64e15),estrelas:inteiro(r.estrelas,0,3)};
   o.respostas=(Array.isArray(r.respostas)?r.respostas:[]).slice(0,50).map(x=>{x=x&&typeof x==='object'?x:{};
     const y={pergunta:texto(x.pergunta,500),resposta:texto(x.resposta),tentadas:(Array.isArray(x.tentadas)?x.tentadas:[]).slice(0,20).map(t=>texto(t)),tentativas:inteiro(x.tentativas,0,99),pontos:inteiro(x.pontos,0,2),ajuda:inteiro(x.ajuda,0,9),esperado:texto(x.esperado)};
-    if(typeof x.certa==='boolean')y.certa=x.certa;return y});
+    if(typeof x.certa==='boolean')y.certa=x.certa;if(Number.isInteger(x.corrigida)&&x.corrigida>=0&&x.corrigida<20)y.corrigida=x.corrigida;return y});
   return o}
 function juntaCopia(atual,copia){
   if(!copia||typeof copia!=='object'||copia.app!=='lerepensar'||!Array.isArray(copia.resultados))return null;
   const best=new Map();
   for(const src of [atual.estrelas,copia.estrelas])if(src&&typeof src==='object')for(const[k,v]of Object.entries(src))if(ID.test(k))best.set(k,Math.max(best.get(k)||0,inteiro(v,0,3)));
-  const vistos=new Set(),res=[];
-  for(const r of [...(atual.resultados||[]),...copia.resultados.slice(-1000).map(limpaRes)]){if(!r)continue;const k=r.historia+'|'+r.quando;if(vistos.has(k))continue;vistos.add(k);res.push(r)}
-  res.sort((a,b)=>(a.quando||0)-(b.quando||0));
+  /* o mesmo resultado nos dois lados: fica o que tem mais pontos (uma resposta corrigida pelos pais só sobe pontos) */
+  const porChave=new Map();
+  for(const r of [...(atual.resultados||[]),...copia.resultados.slice(-1000).map(limpaRes)]){if(!r)continue;const k=r.historia+'|'+r.quando,v=porChave.get(k);
+    if(!v||(r.pontos||0)>(v.pontos||0))porChave.set(k,r)}
+  const res=[...porChave.values()].sort((a,b)=>(a.quando||0)-(b.quando||0));
   return {nome:atual.nome||texto(copia.nome,40).trim(),estrelas:Object.fromEntries(best),resultados:res.slice(-200)}}
 const copiaDe=()=>({app:'lerepensar',versao:1,feita:new Date().toISOString(),nome:S.name,estrelas:S.best,resultados:loadResults()});
 /* põe no aparelho o progresso junto; o loadHist volta a contar as estrelas pelos resultados e grava o lep-v1 */
@@ -337,7 +341,7 @@ async function umaGravacao(){
     if(nuvem().codigo===cod)poeNuvem({...nuvem(),ultima:Date.now(),erro:0});
   }catch(e){if(nuvem().codigo===cod)poeNuvem({...nuvem(),erro:Date.now()})}
   msgNuvem()}
-addEventListener('online',()=>{if(nuvem().erro)sincroniza()});
+addEventListener('online',()=>{if(nuvem().erro)sincroniza();enviaRever()});
 function saveResult(row){const all=loadResults();all.push(row);try{localStorage.setItem(RKEY,JSON.stringify(all.slice(-200)))}catch(e){}return row}
 
 /* Corretor local das respostas escritas: ideias-chave, sinónimos, tolerância a erros e exemplos */
@@ -466,36 +470,43 @@ function renderPais(){
     return `<tr><td><b>${esc(ar.name)}</b></td><td>${feitas} de ${l.length}</td><td>${got} de ${l.length*3}</td><td>${top} · ${esc(lvName(top))}</td></tr>`}).join('');
   /* última vez que fez cada história: perguntas com erros ou com ajuda */
   const ult=new Map();res.forEach(r=>{if(r.historia&&!ult.has(r.historia))ult.set(r.historia,r)});
-  const dif=[...ult.values()].map(r=>({r,m:(r.respostas||[]).map((x,i)=>({x,i})).filter(o=>o.x.pontos<2||o.x.ajuda)})).filter(o=>o.m.length)
+  const dif=[...ult.values()].map(r=>({r,m:(r.respostas||[]).map((x,i)=>({x,i})).filter(o=>o.x.pontos<2||o.x.ajuda||o.x.corrigida!==undefined)})).filter(o=>o.m.length)
     .sort((a,b)=>(a.r.estrelas||0)-(b.r.estrelas||0)||b.m.length-a.m.length).slice(0,10);
-  const txt=[];res.forEach(r=>(r.respostas||[]).forEach((x,i)=>{const q=qOf(r,i);if(q&&q.t==='txt'&&x.resposta)txt.push({r,x})}));
+  const txt=[];res.forEach(r=>(r.respostas||[]).forEach((x,i)=>{const q=qOf(r,i);if(q&&q.t==='txt'&&x.resposta)txt.push({r,x,i})}));
   const data=t=>t?new Date(t).toLocaleDateString('pt-PT'):'';
   const est=n=>`<span aria-hidden="true">${'★'.repeat(n)}${'☆'.repeat(3-n)}</span><span class="sr">${n} de 3 estrelas</span>`;
   const quem=r=>nomes.length>1&&r.nome?' · '+esc(r.nome):'';
   /* as respostas dadas, por ordem, com "errada" ou "certa" (antes aparecia a opção certa como resposta, mesmo quando a criança tinha errado);
      os resultados antigos só têm a última resposta */
-  const tent=x=>{const t=x.tentadas&&x.tentadas.length?x.tentadas:null;
+  /* nas perguntas de escrever (texto, número, horas), cada resposta errada tem "Estava certa": os pais corrigem o corretor (estavaCerta) */
+  const tent=(x,r,i)=>{const t=x.tentadas&&x.tentadas.length?x.tentadas:null;
     if(!t)return `<ul class="tent"><li>Última resposta: <q>${esc(x.resposta||'(sem resposta)')}</q> · ${x.tentativas} ${x.tentativas===1?'tentativa':'tentativas'}</li></ul>`;
-    return `<ul class="tent">${t.map((v,k)=>{const ok=x.certa&&k===t.length-1;return `<li>${k+1}.ª resposta: <q>${esc(v||'(sem resposta)')}</q> <span class="${ok?'c':'e'}">${ok?'certa':'errada'}</span></li>`}).join('')}</ul>`};
+    const q=qOf(r,i),pode=q&&q.t!=='mc'&&x.corrigida===undefined;
+    return `<ul class="tent">${t.map((v,k)=>{const corr=x.corrigida===k,ok=corr||(x.certa&&k===t.length-1);
+      return `<li>${k+1}.ª resposta: <q>${esc(v||'(sem resposta)')}</q> <span class="${ok?'c':'e'}">${corr?'certa (corrigida por ti)':ok?'certa':'errada'}</span>${!ok&&pode&&v?` <button class="certa" data-certa="${r.quando}|${esc(r.historia)}|${i}|${k}">Estava certa</button>`:''}</li>`}).join('')}</ul>`};
   const falhou=x=>x.certa===false||(x.certa===undefined&&!x.pontos);
   const meta=x=>`<span class="meta">${x.pontos} de 2 pontos${x.ajuda?' · pediu ajuda ('+x.ajuda+(x.ajuda===1?' passo':' passos')+')':''}${falhou(x)&&x.esperado?' · resposta certa: '+esc(x.esperado):''}</span>`;
-  $('#app').innerHTML=`<div class="areah"><button class="ghost" id="menu">Voltar ao início</button><h2 id="titulo" tabindex="-1">Para os pais</h2><p class="nota">Estes resultados ficam só neste aparelho, ${instalada()?'dentro desta app':'dentro deste browser'}.${nomes.length>1?' Há resultados com os nomes: '+nomes.map(esc).join(', ')+'.':''}</p></div>
+  $('#app').innerHTML=`<div class="areah"><button class="ghost" id="menu">Voltar ao início</button><h2 id="titulo" tabindex="-1">Para os pais</h2>${nomes.length>1?'<p class="nota">Há resultados com os nomes: '+nomes.map(esc).join(', ')+'.</p>':''}</div>
   <div class="pais">
   <section id="copia"><h3>Guardar o progresso</h3>
-  <p class="nota">${NUVEM.url&&nuvem().codigo?'O progresso fica neste aparelho e online, com o código da família. Se este aparelho o perder, volta quando a app abrir com internet.':instalada()?'O progresso fica só neste aparelho, dentro desta app. Para não o perder, liga a gravação online ou guarda uma cópia de vez em quando.':'O progresso fica só neste aparelho, dentro deste browser. No iPad e no iPhone, o Safari apaga-o se passarem 7 dias de uso do Safari sem abrir este site. Para o proteger, liga a gravação online, ou instala a app e guarda uma cópia de vez em quando.'}</p>
-  ${NUVEM.url?'<h4>Gravar online</h4>'+nuvemHTML():''}
+  ${NUVEM.url?nuvemHTML():''}
+  <details id="mais"${maisAberto||!NUVEM.url?' open':''}><summary>Mais opções</summary>
+  ${NUVEM.url&&nuvem().codigo?maisNuvemHTML():`<p class="nota">${instalada()?'Sem código, o progresso fica só nesta app.':'Sem código, o progresso fica só neste browser. No iPad e no iPhone, o Safari apaga-o se passarem 7 dias de uso do Safari sem abrir este site.'}</p>`}
   <h4>Instalar a app</h4>${instalacaoHTML()}
   <h4>Cópia num ficheiro</h4>
-  <p>Guarda num ficheiro o nome, as estrelas e os resultados. Para passar o progresso para outro aparelho, ou para a app instalada, recupera lá a cópia. A cópia junta-se ao que já existe e não apaga nada.</p>
+  <p>Guarda num ficheiro o nome, as estrelas e os resultados. Para os passar para outro aparelho, recupera lá a cópia. A cópia junta-se ao que já existe e não apaga nada.</p>
   <p class="botoes"><button class="big" id="guardar">Guardar uma cópia</button><button class="ghost" id="recuperar">Recuperar uma cópia</button><input type="file" id="ficheiro" accept=".json,application/json" hidden></p>
   <p class="nota" id="copiamsg" role="status">${ultimaCopia()?'Última cópia feita neste aparelho: '+data(ultimaCopia())+'.':'Ainda não foi feita nenhuma cópia neste aparelho.'}</p>
+  </details>
   </section>
   <section><h3>Resumo</h3><table><thead><tr><th>Disciplina</th><th>Histórias feitas</th><th>Estrelas</th><th>Nível aberto</th></tr></thead><tbody>${resumo}</tbody></table><p class="nota">${res.length} ${res.length===1?'história feita':'histórias feitas'} no total${res.length?', a última em '+data(res[0].quando):''}.</p></section>
-  <section><h3>Onde precisou de ajuda</h3>${dif.length?`<ul class="dif">${dif.map(({r,m})=>`<li><b>${esc(r.titulo||r.historia)}</b> <small>${est(r.estrelas||0)} · ${r.pontos} de ${r.max} pontos · ${data(r.quando)}${quem(r)}</small><ul class="qq">${m.map(({x})=>`<li><span class="pq">${esc(x.pergunta)}</span>${tent(x)}${meta(x)}</li>`).join('')}</ul></li>`).join('')}</ul>`:'<p class="nota">Ainda não há perguntas com erros ou ajuda.</p>'}</section>
-  <section><h3>Respostas escritas</h3>${txt.length?`<ul class="dif">${txt.slice(0,20).map(({r,x})=>`<li><small>${esc(r.titulo||r.historia)} · ${data(r.quando)}${quem(r)}</small><br><span class="pq">${esc(x.pergunta)}</span>${tent(x)}${meta(x)}</li>`).join('')}</ul>`:'<p class="nota">Ainda não há respostas escritas.</p>'}</section>
+  <section><h3>Onde precisou de ajuda</h3>${dif.length?`<p class="nota">Se a app disse que uma resposta estava errada e não estava, carrega em <b>Estava certa</b>. Passa a contar como certa e ajuda a melhorar a correção.</p><ul class="dif">${dif.map(({r,m})=>`<li><b>${esc(r.titulo||r.historia)}</b> <small>${est(r.estrelas||0)} · ${r.pontos} de ${r.max} pontos · ${data(r.quando)}${quem(r)}</small><ul class="qq">${m.map(({x,i})=>`<li><span class="pq">${esc(x.pergunta)}</span>${tent(x,r,i)}${meta(x)}</li>`).join('')}</ul></li>`).join('')}</ul>`:'<p class="nota">Ainda não há perguntas com erros ou ajuda.</p>'}</section>
+  <section><h3>Respostas escritas</h3>${txt.length?`<ul class="dif">${txt.slice(0,20).map(({r,x,i})=>`<li><small>${esc(r.titulo||r.historia)} · ${data(r.quando)}${quem(r)}</small><br><span class="pq">${esc(x.pergunta)}</span>${tent(x,r,i)}${meta(x)}</li>`).join('')}</ul>`:'<p class="nota">Ainda não há respostas escritas.</p>'}</section>
   </div>`;
   $('#menu').onclick=()=>{S.view='menu';render();scrollTo(0,0)};
   $('#guardar').onclick=guardaCopia;
+  $('#mais').ontoggle=e=>{maisAberto=e.target.open};
+  $('.pais').addEventListener('click',e=>{const b=e.target.closest('[data-certa]');if(b)estavaCerta(...b.dataset.certa.split('|'))});
   if(NUVEM.url)ligaNuvem();
   $('#recuperar').onclick=()=>$('#ficheiro').click();
   $('#ficheiro').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)recuperaCopia(f)};
@@ -520,15 +531,18 @@ const quandoTexto=t=>new Date(t).toLocaleDateString('pt-PT')+' às '+new Date(t)
 function estadoNuvem(){const n=nuvem();
   if(n.erro&&(!n.ultima||n.erro>n.ultima))return 'Não consegui gravar online'+(n.ultima?' desde '+quandoTexto(n.ultima):'')+'. Sem internet ou o serviço não respondeu. Tento outra vez na próxima história.';
   return n.ultima?'Última gravação online: '+quandoTexto(n.ultima)+'.':'Ainda não gravou.'}
+let maisAberto=false;
 function nuvemHTML(){const n=nuvem();
-  if(n.codigo)return `<p>Ligada com o código da família <b class="codigo">${esc(mostraCodigo(n.codigo))}</b>. O progresso é gravado depois de cada história e junta-se em todos os aparelhos com este código.</p>
-  <p class="nota">Guarda o código num sítio seguro, por exemplo numa nota ou numa fotografia. Para ligar outro aparelho, abre lá esta página, carrega em "Já tenho um código" e escreve-o. Quem tiver o código vê o progresso.</p>
-  <p class="botoes"><button class="big" id="nv-agora">Gravar agora</button><button class="ghost" id="nv-copiar">Copiar o código</button><button class="ghost" id="nv-desligar">Desligar neste aparelho</button><button class="ghost" id="nv-apagar">Apagar o progresso online</button></p>
+  if(n.codigo)return `<p>Guardado online com o código da família <b class="codigo">${esc(mostraCodigo(n.codigo))}</b>. Guarda este código: é com ele que se liga outro aparelho.</p>
+  <p class="botoes"><button class="ghost" id="nv-copiar">Copiar o código</button></p>
   <p class="nota" id="nvmsg" role="status">${esc(estadoNuvem())}</p>`;
-  return `<p>Grava o progresso na internet depois de cada história e junta-o em todos os aparelhos com o mesmo código da família. Ficam guardados o nome, as estrelas e as respostas.</p>
+  return `<p>Cria um código da família: o progresso fica guardado online e passa para os outros aparelhos.</p>
   <p class="botoes"><button class="big" id="nv-criar">Criar um código</button><button class="ghost" id="nv-tenho">Já tenho um código</button></p>
   <form id="nv-form" class="botoes" hidden><label for="nv-cod">Código da família</label><input id="nv-cod" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24"><button class="big" type="submit">Ligar</button></form>
   <p class="nota" id="nvmsg" role="status"></p>`}
+function maisNuvemHTML(){return `<h4>Gravação online</h4>
+  <p class="nota">A app grava sozinha depois de cada história. Para ligar outro aparelho, abre lá esta página, carrega em "Já tenho um código" e escreve o código. Quem tiver o código vê o progresso.</p>
+  <p class="botoes"><button class="ghost" id="nv-agora">Gravar agora</button><button class="ghost" id="nv-desligar">Desligar neste aparelho</button><button class="ghost" id="nv-apagar">Apagar o progresso online</button></p>`}
 function msgNuvem(t){const m=$('#nvmsg');if(m&&(t||nuvem().codigo))m.textContent=t||estadoNuvem()}
 function ligaNuvem(){
   const b=id=>$('#'+id),depois=t=>{renderPais();msgNuvem(t);const m=$('#nvmsg');if(m)m.scrollIntoView({block:'nearest'})};
@@ -554,6 +568,28 @@ function ligaNuvem(){
     try{await rpc('lep_apagar',{codigo:cod});depois('Progresso online apagado. Neste aparelho fica tudo como estava.')}
     catch(e){poeNuvem(antes);msgNuvem('Não consegui apagar. Vê se há internet e tenta outra vez.')}};
 }
+/* "Estava certa": a resposta da tentativa k passa a contar como certa, com os pontos dessa tentativa (2 à primeira, 1 à segunda,
+   no máximo 1 com ajuda) e as estrelas refeitas. A resposta vai para o Supabase (lep_contestar, sem nome nem código) para melhorar o corretor;
+   sem internet fica em lep-contestar e segue depois. */
+const CKEY='lep-contestar';
+function filaRever(){try{const f=JSON.parse(localStorage.getItem(CKEY)||'[]');return Array.isArray(f)?f:[]}catch(e){return []}}
+let aEnviar=false;
+async function enviaRever(){if(!NUVEM.url||aEnviar)return;aEnviar=true;
+  try{for(let f=filaRever();f.length;f=filaRever()){const c=f[0];
+    try{await rpc('lep_contestar',c)}catch(e){if(!/HTTP 4/.test(e.message))break} /* um pedido recusado (4xx) não volta a ser tentado */
+    try{localStorage.setItem(CKEY,JSON.stringify(filaRever().slice(1)))}catch(e){break}}}
+  finally{aEnviar=false}}
+function estavaCerta(quando,historia,i,k){
+  i=Number(i);k=Number(k);const all=loadResults(),r=all.find(x=>String(x.quando)===quando&&x.historia===historia),x=r&&r.respostas&&r.respostas[i];
+  if(!x||x.corrigida!==undefined)return;
+  const t=x.tentadas&&x.tentadas.length?x.tentadas:[x.resposta],v=String(t[k]??'');if(!v)return;
+  const base=k===0?2:k===1?1:0;
+  x.corrigida=k;x.certa=true;x.pontos=Math.max(x.pontos||0,x.ajuda?Math.min(1,base):base);
+  r.pontos=r.respostas.reduce((s,y)=>s+(y.pontos||0),0);r.estrelas=Math.min(3,Math.round(r.pontos/(r.max||1)*3));
+  try{localStorage.setItem(RKEY,JSON.stringify(all))}catch(e){}
+  S.best[historia]=Math.max(S.best[historia]||0,r.estrelas);
+  const f=filaRever();f.push({historia,pergunta:i,texto_pergunta:String(x.pergunta||'').slice(0,300),resposta:v.slice(0,500)});try{localStorage.setItem(CKEY,JSON.stringify(f))}catch(e){}
+  loadHist();renderPais();say('Obrigado! A resposta passou a contar como certa.');enviaRever();sincroniza()}
 const ultimaCopia=()=>{try{return Number(localStorage.getItem('lep-copia'))||0}catch(e){return 0}};
 const msgCopia=t=>{const m=$('#copiamsg');if(m)m.textContent=t};
 /* data e hora no nome do ficheiro: com só a data, a segunda cópia do dia tinha o mesmo nome e os Ficheiros do iPad não a guardavam */
@@ -777,7 +813,7 @@ function renderDone(){
 
 function start(){try{const p=JSON.parse(localStorage.getItem('lep-v1')||'null');if(p){S.name=p.name||'';S.best=p.best||{};S.ans=p.ans&&typeof p.ans==='object'?p.ans:{};S.last=p.last||null}}catch(e){}
   $('#app').innerHTML='<p style="font-weight:800">A carregar as histórias…</p>';
-  fetch('stories.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{STORIES=Array.isArray(d)?d:[];render();loadHist();sincroniza()}).catch(()=>{$('#app').innerHTML='<p style="font-weight:800">Não consegui carregar as histórias. Tenta recarregar a página.</p>'});
+  fetch('stories.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{STORIES=Array.isArray(d)?d:[];render();loadHist();sincroniza();enviaRever()}).catch(()=>{$('#app').innerHTML='<p style="font-weight:800">Não consegui carregar as histórias. Tenta recarregar a página.</p>'});
 }
 start();
 if('speechSynthesis' in window)speechSynthesis.getVoices();

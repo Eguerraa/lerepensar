@@ -42,14 +42,14 @@ try:
                 "respostas": [{"pergunta": "P?", "resposta": "r", "tentadas": ["x", "r"], "certa": True, "tentativas": 2, "pontos": 1, "ajuda": 0, "esperado": "r"}]}]
         pg.evaluate("([p, r]) => { localStorage.setItem('lep-v1', JSON.stringify(p)); localStorage.setItem('lep-resultados', JSON.stringify(r)) }",
                     [{"name": "Teste", "best": {a: 3, b2: 2}, "ans": {}}, res])
-        pg.reload(wait_until="networkidle"); pg.click("#pais")
+        pg.reload(wait_until="networkidle"); pg.click("#pais"); pg.click("#mais summary")
         ok(pg.is_visible("#copia") and "Ainda não foi feita" in pg.inner_text("#copiamsg"), "página dos pais com Guardar o progresso")
         with pg.expect_download() as dl: pg.click("#guardar")
         caminho = os.path.join(tmp, dl.value.suggested_filename); dl.value.save_as(caminho)
         cop = json.load(open(caminho))
         ok(dl.value.suggested_filename.startswith("ler-e-pensar-20") and cop["app"] == "lerepensar" and cop["estrelas"] == {a: 3, b2: 2} and len(cop["resultados"]) == 1, "Guardar uma cópia descarrega o ficheiro com o progresso")
         ok("Cópia guardada" in pg.inner_text("#copiamsg"), "mensagem depois de guardar")
-        pg.evaluate("localStorage.clear()"); pg.reload(wait_until="networkidle"); pg.click("#pais")
+        pg.evaluate("localStorage.clear()"); pg.reload(wait_until="networkidle"); pg.click("#pais"); pg.click("#mais summary")
         pg.set_input_files("#ficheiro", caminho)
         pg.wait_for_function("document.querySelector('#copiamsg').textContent.includes('recuperada')")
         ok("2 histórias com estrelas e 1 resultado" in pg.inner_text("#copiamsg"), "Recuperar uma cópia: " + pg.inner_text("#copiamsg"))
