@@ -68,7 +68,7 @@ O 2.º lote (35 histórias, 2026-12-20) seguiu as Aprendizagens Essenciais do 3.
 - A interface foi revista a 2026-12-20 por três agentes (experiência da criança e acessibilidade, aspeto visual, responsividade em 11 tamanhos de ecrã) e as propostas juntadas numa só versão. Relatórios no scratchpad dessa sessão.
 - Pontos por pergunta: 2 à primeira tentativa, 1 à segunda, 0 depois. Com ajuda, no máximo 1 ponto. À terceira tentativa errada mostra a resposta certa (nas escritas, "Uma boa resposta seria: …"). As estrelas da história são `round(pontos / máximo × 3)`.
 - "Preciso de ajuda": cada clique mostra mais um passo do campo `ajuda`.
-- "Ouvir a história": `speechSynthesis` do browser, com voz pt-PT se existir.
+- "Ouvir a história": `speechSynthesis` do browser, com voz pt-PT se existir. Lê frase a frase (`falar`): as falas compridas falham nos tablets. Se já estava a ler, pára e espera 150 ms antes de começar a leitura nova, porque no Safari do iPad uma fala pedida logo a seguir a `cancel()` acabava sem se ouvir (reproduzido no simulador do iPad a 2026-12-28; o Emanuel tinha dito que não funcionava nos tablets).
 - Progresso e resultados ficam no `localStorage` do browser. `lep-v1` guarda o nome, as melhores estrelas (`best`), as respostas das histórias a meio (`ans`) e a última história aberta (`last`). `lep-resultados` guarda os últimos 200 resultados, com as respostas, tentativas, ajuda, as respostas tentadas (`tentadas`) e se acertou (`certa`). `lep-copia` guarda a data da última cópia feita neste aparelho. `lep-nuvem` guarda o código da família, a última gravação online e a última falha. Fora da gravação online (que é opcional), não há base de dados central.
 
 ## Esquema do `stories.json`

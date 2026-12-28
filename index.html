@@ -1069,9 +1069,19 @@ const ALTIF='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="cur
 function voz(){const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang==='pt-PT')||vs.find(v=>/^pt/i.test(v.lang))||null}
 /* o que está a ser lido fica em "lendo" ('h' para a história, o número da pergunta, ou null) e "fala" é a frase atual:
    os botões são redesenhados a cada resposta e o estado deles vem daqui (antes, ler uma pergunta e responder punha "Parar" no botão da história) */
-function falar(texto,o){const ss=speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(texto);u.lang='pt-PT';u.rate=0.9;u.voice=voz();
-  u.onend=u.onerror=()=>{if(fala!==u)return;fala=lendo=null;botoesVoz()};fala=u;lendo=o;botoesVoz();ss.speak(u)}
-function calar(){fala=lendo=null;speechSynthesis.cancel();botoesVoz()}
+/* lê frase a frase: as falas curtas falham menos nos tablets (o Chrome do Android corta as compridas). Se já estava a falar, pára e espera
+   150 ms antes de começar: no Safari do iPad, uma fala pedida logo a seguir a cancel() acaba sem se ouvir (visto no simulador a 2026-12-28).
+   "fala" é o número da leitura atual: uma leitura nova ou "Parar" mudam-no, e as frases da leitura antiga deixam de continuar. */
+let nFala=0;
+function falar(texto,o){const ss=speechSynthesis,id=++nFala,ocupado=ss.speaking||ss.pending;if(ocupado)ss.cancel();
+  const partes=(String(texto).match(/[^.!?…]+[.!?…]*/g)||[String(texto)]).map(x=>x.trim()).filter(Boolean),v=voz();let k=0;
+  fala=id;lendo=o;botoesVoz();
+  const fim=()=>{if(fala!==id)return;fala=lendo=null;botoesVoz()};
+  const seguinte=()=>{if(fala!==id)return;if(k>=partes.length)return fim();
+    const u=new SpeechSynthesisUtterance(partes[k++]);u.lang='pt-PT';u.rate=0.9;if(v)u.voice=v;
+    u.onend=seguinte;u.onerror=fim;ss.speak(u)};
+  ocupado?setTimeout(seguinte,150):seguinte()}
+function calar(){fala=lendo=null;nFala++;speechSynthesis.cancel();botoesVoz()}
 function botoesVoz(){const h=$('#ouvir');if(h)h.innerHTML=lendo==='h'?'Parar':OUVIR;
   document.querySelectorAll('[data-say]').forEach(x=>{const on=lendo===+x.dataset.say;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
 /* lê a pergunta em voz alta (e as opções, nas de escolha); carregar outra vez pára */
