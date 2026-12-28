@@ -45,13 +45,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 
 <style>
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;max-width:1100px;margin:0 auto}
-.top h1{font-size:clamp(24px,7vw,30px);flex:1;white-space:nowrap}
+.top h1{font-size:clamp(24px,7vw,30px);flex:1 0 auto;white-space:nowrap}
 .top h1 b{color:var(--acc)}
 .score{background:var(--card);border-radius:999px;padding:6px 16px;font-weight:800;display:flex;gap:6px;align-items:center}
 .star{color:var(--sun);font-size:22px;line-height:1}
 </style>
 <header class="top">
   <h1>Ler e <b>pensar</b></h1>
+  <button id="pais" class="paistopo" type="button">Para os pais</button>
   <div class="score" aria-live="polite"><span class="star" aria-hidden="true">★</span><span id="tot">0</span> estrelas</div>
 </header>
 
@@ -117,7 +118,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .cont.treino{border-style:dashed;padding:14px 16px}
 .cont .go{flex:0 0 auto;background:var(--c-btn);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800}
 @media(max-width:560px){.cont{flex-wrap:wrap;gap:10px 12px;padding:10px}.cont img{width:96px}.cont .b{flex:1 1 calc(100% - 112px)}.cont h3{font-size:20px}.cont .go{width:100%;text-align:center}}
-.paislink{text-align:center;margin:18px 0 4px}.paislink button{background:none;color:var(--soft);text-decoration:underline;font-weight:700}
+/* "Para os pais" no topo, só na página inicial (pedido do Emanuel, 2026-12-28) */
+.paistopo{background:var(--card);color:var(--ink);border:2px solid var(--field);border-radius:999px;padding:6px 14px;font-weight:800;min-height:44px}
+html:not([data-view="menu"]) .paistopo{display:none}
 .pais section{background:var(--card);border-radius:22px;padding:16px 20px;margin-bottom:18px}.pais h3{font-size:24px;margin-bottom:8px}
 .pais table{width:100%;border-collapse:collapse;font-size:16px}.pais th,.pais td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}.pais th{color:var(--soft);font-size:14px}
 .pais .nota{color:var(--soft);font-size:15px}
@@ -685,11 +688,9 @@ function renderMenu(){
   ${(l=>l.length?`<button class="cont treino" id="treinar"><span class="b"><small>Treinar o que falhei</small><h3>${nTreino(l)} ${nTreino(l)===1?'pergunta':'perguntas'} para treinar</h3><span class="q2">Começa por: ${esc(l[0].st.title)}</span></span><span class="go" aria-hidden="true">Treinar</span></button>`:'')(porTreinar())}
   <div class="areas">${AREAS.map(ar=>{const l=inArea(ar.id),max=l.length*3,got=l.reduce((t,st)=>t+(S.best[st.id]||0),0);const lvs=[...new Set(l.map(st=>st.lv||4))].sort();const top=lvs.filter(n=>unlocked(n,ar.id)).pop();
     return `<button class="area" data-area="${ar.id}" data-cor="${ar.id}" ${l.length?'':'disabled'}><div class="pic"><img src="img/${esc(ar.img)}.svg" alt="" width="640" height="400">${l.length?'':'<span class="soon" aria-hidden="true">Em breve</span>'}</div><div class="b"><h3>${esc(ar.name)}</h3><p>${esc(ar.txt)}</p>${l.length?`<div class="prog"><span>${l.length} histórias · Nível ${top} · ${esc(lvName(top))}</span><span><span class="star" aria-hidden="true">★</span> ${got} de ${max} estrelas</span></div><div class="barra"><i style="width:${max?Math.round(got/max*100):0}%"></i></div>`:'<div class="prog"><span>Em breve</span></div>'}</div></button>`}).join('')}</div>
-  <section class="hist" id="hist"><h3>Últimas histórias feitas</h3><ul id="hl"></ul></section>
-  <p class="paislink"><button id="pais" type="button">Para os pais</button></p>`;
+  <section class="hist" id="hist"><h3>Últimas histórias feitas</h3><ul id="hl"></ul></section>`;
   if($('#cont')){const c=contCard();$('#cont').onclick=()=>openStory(c.st.id)}
   if($('#treinar'))$('#treinar').onclick=treinar;
-  $('#pais').onclick=()=>{S.view='pais';render();scrollTo(0,0);sincroniza()};
   $('#nf').onsubmit=e=>{e.preventDefault();S.name=maiusc($('#nome').value.trim().slice(0,30));snap();loadHist();const g=$('#nf button');if(g)g.focus();say(S.name?'Olá, '+S.name+'! O teu nome ficou guardado.':'Nome apagado.')};
   document.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{S.area=b.dataset.area;S.view='area';snap();render();scrollTo(0,0)});
   drawHist();
@@ -1124,6 +1125,7 @@ function renderDone(){
   if(stars>=2&&!reduz()){const d=$('#dn');const cs=['#ff7a1a','#ffd23f','#1f9d55','#1d6fb8','#e63946'];for(let k=0;k<40;k++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cs[k%5];c.style.animationDelay=(Math.random()*0.8)+'s';d.append(c)}}
 }
 
+$('#pais').onclick=()=>{S.view='pais';render();scrollTo(0,0);sincroniza()};
 function start(){try{const p=JSON.parse(localStorage.getItem('lep-v1')||'null');if(p){S.name=maiusc(p.name||'');S.best=p.best||{};S.ans=p.ans&&typeof p.ans==='object'?p.ans:{};S.last=p.last||null}}catch(e){}
   $('#app').innerHTML='<p style="font-weight:800">A carregar as histórias…</p>';
   fetch('stories.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{STORIES=Array.isArray(d)?d:[];render();loadHist();sincroniza();enviaRever()}).catch(()=>{$('#app').innerHTML='<p style="font-weight:800">Não consegui carregar as histórias. Tenta recarregar a página.</p>'});
