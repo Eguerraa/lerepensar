@@ -127,7 +127,8 @@ html:not([data-view="menu"]) .paistopo{display:none}
 .pais h4{font-size:18px;margin:16px 0 4px}.pais details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.pais summary{cursor:pointer;font-weight:800;color:var(--soft);min-height:44px;display:flex;align-items:center}
 .pais button.certa{min-height:36px;padding:4px 12px;margin-left:6px;border-radius:10px;font-size:14px;background:var(--card);border:2px solid var(--line)}
 .pais .codigo{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;white-space:nowrap}
-.pais form.botoes{align-items:center}.pais form.botoes[hidden]{display:none}.pais #ct-email,.pais #ct-cod{font:inherit;padding:10px 12px;border:2px solid var(--field);border-radius:12px;background:var(--card);min-width:15em;max-width:100%}.pais #ct-cod{font-family:ui-monospace,Menlo,monospace;letter-spacing:.15em;min-width:8em}.pais #nv-cod{font:inherit;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;padding:10px 12px;border:2px solid var(--field);border-radius:12px;background:var(--card);min-width:15em;max-width:100%}.pais .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.pais form.botoes{align-items:center}.pais form.botoes[hidden]{display:none}.pais .aviso{background:light-dark(#fff4d6,#3a2f12);border-radius:12px;padding:10px 12px;margin:8px 0}
+.pais #ct-email,.pais #ct-cod{font:inherit;padding:10px 12px;border:2px solid var(--field);border-radius:12px;background:var(--card);min-width:15em;max-width:100%}.pais #ct-cod{font-family:ui-monospace,Menlo,monospace;letter-spacing:.15em;min-width:8em}.pais #nv-cod{font:inherit;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;padding:10px 12px;border:2px solid var(--field);border-radius:12px;background:var(--card);min-width:15em;max-width:100%}.pais .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .pais td:not(:first-child){white-space:nowrap}
 .pais .dif,.pais .dif ul,.pais .tent{list-style:none;margin:0;padding:0}.pais .dif>li{border-top:1px solid var(--line);padding:12px 0}.pais .dif>li>small,.pais .meta{color:var(--soft);font-size:14px}
 .pais .qq>li{margin:10px 0 0;padding-left:12px;border-left:4px solid var(--line)}.pais .pq{font-weight:700}
@@ -319,7 +320,7 @@ function aplicaCopia(j){S.name=maiusc(j.nome);S.best=j.estrelas;try{localStorage
    O progresso continua no aparelho e a app funciona sem internet; online fica a mesma cópia do ficheiro (copiaDe).
    lep-nuvem guarda o código, a última gravação (ultima) e a última falha (erro). url vazio desliga tudo. */
 /* email: entrar com email (conta.sql). Fica desligado até o envio de emails estar configurado no Supabase (SMTP do Gmail do Emanuel) e testado. */
-const NUVEM={url:'https://wibgxwnkinwhtxjyuwlp.supabase.co',chave:'sb_publishable_rvsXBOCcClOBUGqth5B8ng_BTNrxdWB',email:false};
+const NUVEM={url:'https://wibgxwnkinwhtxjyuwlp.supabase.co',chave:'sb_publishable_rvsXBOCcClOBUGqth5B8ng_BTNrxdWB',email:true};
 const LETRAS='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',NKEY='lep-nuvem';
 function nuvem(){try{const n=JSON.parse(localStorage.getItem(NKEY)||'null');return n&&typeof n==='object'?n:{}}catch(e){return {}}}
 function poeNuvem(n){try{n?localStorage.setItem(NKEY,JSON.stringify(n)):localStorage.removeItem(NKEY)}catch(e){}}
@@ -819,13 +820,14 @@ function estadoConta(){const c=conta();
 function contaHTML(){const c=conta();
   if(c.refresh)return `<p>Entraste com o email <b>${esc(c.email||'')}</b>. O progresso fica guardado online e aparece em qualquer aparelho onde entres com este email.</p>
   <p class="nota" id="ctmsg" role="status">${esc(estadoConta())}</p>`;
-  if(ctEnviado)return `<p>Enviámos um código para <b>${esc(ctEnviado)}</b>. Abre o email (vê também no spam) e escreve aqui o código.</p>
+  if(ctEnviado)return `<p>Enviámos um código para <b>${esc(ctEnviado)}</b>. Abre o email e escreve aqui o código.</p>
+  <p class="aviso"><b>Não chegou?</b> Procura na pasta <b>Spam</b> (ou Lixo). Se estiver lá, marca-o como «Não é spam» para os próximos chegarem à caixa de entrada.</p>
   <form id="ct-cform" class="botoes"><label for="ct-cod">Código</label><input id="ct-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"><button class="big" type="submit">Entrar</button></form>
   <p class="botoes"><button class="ghost" id="ct-reenviar">Enviar outro código</button><button class="ghost" id="ct-mudar">Mudar o email</button></p>
   <p class="nota" id="ctmsg" role="status"></p>`;
   return `<p>${c.fora?'A sessão terminou. Entra outra vez com o teu email.':'Entra com o teu email. O progresso fica guardado online e aparece noutros aparelhos.'}</p>
   <form id="ct-eform" class="botoes" novalidate><label for="ct-email">O teu email</label><input id="ct-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(c.email||'')}"><button class="big" type="submit">Enviar código</button></form>
-  <p class="nota">Recebes um código no email para entrar. Não há palavra-passe e não enviamos mais nada.</p>
+  <p class="nota">Recebes um código no email para entrar. Se não o vires, procura na pasta Spam. Não há palavra-passe e não enviamos mais nada.</p>
   <p class="nota" id="ctmsg" role="status"></p>`}
 function maisContaHTML(){return `<h4>Conta</h4>
   <p class="nota">A app grava sozinha depois de cada história. Para ver o progresso noutro aparelho, abre lá esta página e entra com o mesmo email.</p>
@@ -852,7 +854,7 @@ function ligaConta(){
     catch(err){msgConta(err.status>=400&&err.status<500?'O código não está certo ou já passou o prazo. Confirma, ou pede outro código.':'Não consegui ligar. Vê se há internet e tenta outra vez.');return}
     guardaSessao(r,ctEnviado);ctEnviado='';await juntaCodigo();msgConta('A gravar…');await sincroniza();
     depois(conta().ultima?'Entraste! O progresso deste aparelho ficou guardado na tua conta.':estadoConta())};
-  if(b('ct-reenviar'))b('ct-reenviar').onclick=async()=>{msgConta('A enviar…');const erro=await pedeCodigo(ctEnviado);msgConta(erro||'Enviámos outro código. Usa o mais recente.')};
+  if(b('ct-reenviar'))b('ct-reenviar').onclick=async()=>{msgConta('A enviar…');const erro=await pedeCodigo(ctEnviado);msgConta(erro||'Enviámos outro código. Usa o mais recente e vê também no Spam.')};
   if(b('ct-mudar'))b('ct-mudar').onclick=()=>{ctEnviado='';renderPais();const c=b('ct-email');if(c)c.focus()};
   if(b('ct-agora'))b('ct-agora').onclick=async()=>{msgConta('A gravar…');await sincroniza();msgConta()};
   if(b('ct-sair'))b('ct-sair').onclick=async()=>{const c=conta();
