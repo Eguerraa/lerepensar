@@ -6,6 +6,7 @@ URL = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000/"
 st = json.load(open(os.path.join(os.path.dirname(__file__), "..", "stories.json")))
 falhas, erros = 0, []
 def resposta(q):
+    if "frase" in q: return q["model"]  # resposta em frase completa
     if q["t"] == "hora": return q["a"].replace(":", "h")
     if q["t"] == "num": return str(q["a"]).replace(".", ",") + " " + q.get("unit", "")
     return q["model"]

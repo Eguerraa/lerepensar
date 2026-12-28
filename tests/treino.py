@@ -9,6 +9,7 @@ falhas, erros = 0, []
 def ok(c, m):
     global falhas; falhas += not c; print("OK   " if c else "FALHA", m)
 def resposta(q):
+    if "frase" in q: return q["model"]  # resposta em frase completa
     if q["t"] == "hora": return q["a"].replace(":", "h")
     if q["t"] == "num": return str(q["a"]).replace(".", ",") + " " + q.get("unit", "")
     return q["model"]
@@ -24,9 +25,9 @@ def responde(pg, i, q, certa=True):
             v = par[1] if certa or r else [p[1] for p in q["pares"] if p[1] != par[1]][0]
             pg.evaluate("([s, v]) => [...document.querySelectorAll(s)].find(b => b.dataset.v === v).click()", [f'[data-lig="{i}:{r}"]', v])
         pg.click(f'[data-ligok="{i}"]'); return
-    sel = f'#in-_treino-{i}'; pg.fill(sel, resposta(q) if certa else ("não sei" if q["t"] == "txt" else "1"))
+    sel = f'#in-_treino-{i}'; pg.fill(sel, resposta(q) if certa else (("Eu não sei a resposta." if q["t"] == "txt" else "A resposta é 999.") if "frase" in q else "não sei" if q["t"] == "txt" else "1"))
     if q["t"] == "txt":
-        if not certa: pg.fill(sel, "não sei bem isto")
+        if not certa: pg.fill(sel, "Eu não sei bem isto." if "frase" in q else "não sei bem isto")
         pg.click(f'[data-f="{i}"] button')
     else: pg.press(sel, "Enter")
 a, b2 = [s for s in st if s["area"] == "matematica" and s["lv"] == 1][:2]

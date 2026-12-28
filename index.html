@@ -109,7 +109,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .hist small{color:var(--soft)}
 /* a capa fica limitada pela imagem (e não pela caixa), para não tapar o título; no telemóvel sai, os cartões já têm ilustração */
 /* "Como funciona?": com display:flex o Chrome tira o triângulo do <summary>; a seta desenhada mostra que abre e roda quando está aberto */
-.como{margin-top:8px;color:var(--soft)}.como summary{cursor:pointer;font-weight:800;color:var(--c-txt,var(--ink));min-height:44px;display:flex;align-items:center;gap:8px;width:fit-content;list-style:none;border-radius:8px}.como p{margin:4px 0 0;font-size:16px}
+.como{margin-top:8px;color:var(--soft)}.como summary{cursor:pointer;font-weight:800;color:var(--c-txt,var(--ink));min-height:44px;display:flex;align-items:center;gap:8px;width:fit-content;list-style:none;border-radius:8px}.como p{margin:4px 0 0;font-size:16px}.como ul{margin:6px 0 0;padding-left:22px;font-size:17px;line-height:1.5}.como li+li{margin-top:8px}
 .como summary::-webkit-details-marker{display:none}.como summary::before{content:"";border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;transition:transform .15s}.como[open] summary::before{transform:rotate(90deg)}
 .cont{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:var(--card);border:4px solid var(--c);border-radius:24px;padding:12px;margin:0 0 22px}
 .cont img{width:150px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:16px;flex:0 0 auto;display:block} /* height:auto: o atributo height="400" ganhava ao aspect-ratio e esticava a imagem */
@@ -124,7 +124,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .pais h4{font-size:18px;margin:16px 0 4px}.pais details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.pais summary{cursor:pointer;font-weight:800;color:var(--soft);min-height:44px;display:flex;align-items:center}
 .pais button.certa{min-height:36px;padding:4px 12px;margin-left:6px;border-radius:10px;font-size:14px;background:var(--card);border:2px solid var(--line)}
 .pais .codigo{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;white-space:nowrap}
-.pais form.botoes{align-items:center}.pais form.botoes[hidden]{display:none}.pais #nv-cod{font:inherit;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;padding:10px 12px;border:2px solid var(--field);border-radius:12px;background:var(--card);min-width:15em;max-width:100%}.pais .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.pais form.botoes{align-items:center}.pais form.botoes[hidden]{display:none}.pais #ct-email,.pais #ct-cod{font:inherit;padding:10px 12px;border:2px solid var(--field);border-radius:12px;background:var(--card);min-width:15em;max-width:100%}.pais #ct-cod{font-family:ui-monospace,Menlo,monospace;letter-spacing:.15em;min-width:8em}.pais #nv-cod{font:inherit;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;padding:10px 12px;border:2px solid var(--field);border-radius:12px;background:var(--card);min-width:15em;max-width:100%}.pais .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .pais td:not(:first-child){white-space:nowrap}
 .pais .dif,.pais .dif ul,.pais .tent{list-style:none;margin:0;padding:0}.pais .dif>li{border-top:1px solid var(--line);padding:12px 0}.pais .dif>li>small,.pais .meta{color:var(--soft);font-size:14px}
 .pais .qq>li{margin:10px 0 0;padding-left:12px;border-left:4px solid var(--line)}.pais .pq{font-weight:700}
@@ -182,6 +182,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row input{width:150px;font-size:22px;font-weight:800;padding:8px 12px;border-radius:14px;border:2px solid var(--field);background:light-dark(#f7fbff,#102740);min-height:52px;text-align:center}
+/* resposta em frase completa nas perguntas de número e de horas: a caixa ocupa a linha toda e o botão fica por baixo */
+.row input.frase{flex:1 1 100%;width:100%;font-size:19px;font-weight:600;text-align:left}
 .unit{font-weight:800;color:var(--soft)}
 textarea{width:100%;min-height:96px;font-size:18px;padding:10px 12px;border-radius:14px;border:2px solid var(--field);background:light-dark(#f7fbff,#102740);resize:vertical}
 /* depois de fechada, a caixa fica legível (sem o cinzento do browser) e o botão "Verificar" desaparece */
@@ -307,13 +309,14 @@ function juntaCopia(atual,copia){
   return {nome:atual.nome||texto(copia.nome,40).trim(),estrelas:Object.fromEntries(best),resultados:res.slice(-200)}}
 const copiaDe=()=>({app:'lerepensar',versao:1,feita:new Date().toISOString(),nome:S.name,estrelas:S.best,resultados:loadResults()});
 /* põe no aparelho o progresso junto; o loadHist volta a contar as estrelas pelos resultados e grava o lep-v1 */
-function aplicaCopia(j){S.name=j.nome;S.best=j.estrelas;try{localStorage.setItem(RKEY,JSON.stringify(j.resultados))}catch(e){}loadHist()}
+function aplicaCopia(j){S.name=maiusc(j.nome);S.best=j.estrelas;try{localStorage.setItem(RKEY,JSON.stringify(j.resultados))}catch(e){}loadHist()}
 
 /* Gravação online no Supabase (decisão do Emanuel, 2026-12-22). A chave é a publicável, feita para estar no site:
    a tabela está fechada e só as funções lep_ler, lep_guardar e lep_apagar lhe mexem, com o código da família (supabase/progresso.sql).
    O progresso continua no aparelho e a app funciona sem internet; online fica a mesma cópia do ficheiro (copiaDe).
    lep-nuvem guarda o código, a última gravação (ultima) e a última falha (erro). url vazio desliga tudo. */
-const NUVEM={url:'https://wibgxwnkinwhtxjyuwlp.supabase.co',chave:'sb_publishable_rvsXBOCcClOBUGqth5B8ng_BTNrxdWB'};
+/* email: entrar com email (conta.sql). Fica desligado até o envio de emails estar configurado no Supabase (SMTP do Gmail do Emanuel) e testado. */
+const NUVEM={url:'https://wibgxwnkinwhtxjyuwlp.supabase.co',chave:'sb_publishable_rvsXBOCcClOBUGqth5B8ng_BTNrxdWB',email:false};
 const LETRAS='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',NKEY='lep-nuvem';
 function nuvem(){try{const n=JSON.parse(localStorage.getItem(NKEY)||'null');return n&&typeof n==='object'?n:{}}catch(e){return {}}}
 function poeNuvem(n){try{n?localStorage.setItem(NKEY,JSON.stringify(n)):localStorage.removeItem(NKEY)}catch(e){}}
@@ -322,23 +325,47 @@ const codigoValido=c=>c.length===16&&[...c].every(x=>LETRAS.includes(x));
 const mostraCodigo=c=>c.replace(/(.{4})(?=.)/g,'$1-');
 /* 16 letras e algarismos sem os que se confundem (0, O, 1, I): 32 símbolos, 80 bits */
 function novoCodigo(){const b=new Uint8Array(16);crypto.getRandomValues(b);return [...b].map(x=>LETRAS[x%32]).join('')}
-async function rpc(fn,corpo){
+async function rpc(fn,corpo,sessao){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
-  try{const h={'Content-Type':'application/json',apikey:NUVEM.chave};if(NUVEM.chave.startsWith('eyJ'))h.Authorization='Bearer '+NUVEM.chave;
+  try{const h={'Content-Type':'application/json',apikey:NUVEM.chave};if(sessao)h.Authorization='Bearer '+sessao;else if(NUVEM.chave.startsWith('eyJ'))h.Authorization='Bearer '+NUVEM.chave;
     const r=await fetch(NUVEM.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(corpo),signal:c.signal});
     if(!r.ok)throw new Error('HTTP '+r.status);
     const txt=await r.text();return txt?JSON.parse(txt):null}
   finally{clearTimeout(t)}}
+/* Conta com email (pedido do Emanuel, 2026-12-28): o pai ou a mãe escreve o email, recebe um código de 6 algarismos (Supabase Auth,
+   sem palavra-passe) e o progresso fica na conta (supabase/conta.sql). lep-conta guarda o email, a sessão (access, refresh, expira),
+   a última gravação (ultima) e a última falha (erro). Com conta, o código da família deixa de ser usado neste aparelho. */
+const CONTA_KEY='lep-conta';
+function conta(){try{const c=JSON.parse(localStorage.getItem(CONTA_KEY)||'null');return c&&typeof c==='object'?c:{}}catch(e){return {}}}
+function poeConta(c){try{c?localStorage.setItem(CONTA_KEY,JSON.stringify(c)):localStorage.removeItem(CONTA_KEY)}catch(e){}}
+const comConta=()=>!!conta().refresh;
+async function auth(caminho,corpo,sessao){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
+  try{const h={'Content-Type':'application/json',apikey:NUVEM.chave};if(sessao)h.Authorization='Bearer '+sessao;
+    const r=await fetch(NUVEM.url.replace(/\/+$/,'')+'/auth/v1/'+caminho,{method:'POST',headers:h,body:JSON.stringify(corpo),signal:c.signal});
+    const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+    if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;e.codigo=j&&(j.error_code||j.code||j.error);throw e}
+    return j}
+  finally{clearTimeout(t)}}
+const guardaSessao=(r,email)=>poeConta({...conta(),email:(r.user&&r.user.email)||email,access:r.access_token,refresh:r.refresh_token,expira:Date.now()+(r.expires_in||3600)*1000,fora:0});
+/* devolve um access token válido; renova com o refresh token (só um pedido de cada vez, porque o refresh token muda a cada renovação) */
+let renovar=null;
+async function sessao(){const c=conta();if(!c.refresh)throw new Error('sem sessão');
+  if(c.access&&Date.now()<(c.expira||0)-60000)return c.access;
+  if(!renovar)renovar=(async()=>{try{const r=await auth('token?grant_type=refresh_token',{refresh_token:c.refresh});guardaSessao(r,c.email);return r.access_token}
+    catch(e){if(e.status===400||e.status===401||e.status===403)poeConta({email:c.email,fora:Date.now()});throw e}})().finally(()=>{renovar=null});
+  return renovar}
 const marca=x=>JSON.stringify([x.nome,Object.entries(x.estrelas||{}).filter(e=>e[1]>0).sort(),(x.resultados||[]).map(r=>r.historia+'|'+r.quando)]);
 /* lê o que está online, junta ao que está no aparelho (juntaCopia, a mesma da cópia em ficheiro) e grava o resultado.
    Se for chamada durante uma gravação, volta a correr no fim, para não perder o resultado que acabou de chegar. */
 let aGravar=null,outraVez=false;
 function sincroniza(){
-  if(!NUVEM.url||!nuvem().codigo)return Promise.resolve();
+  if(!NUVEM.url||(!nuvem().codigo&&!comConta()))return Promise.resolve();
   if(aGravar){outraVez=true;return aGravar}
   aGravar=(async()=>{do{outraVez=false;await umaGravacao()}while(outraVez)})().finally(()=>{aGravar=null});
   return aGravar}
 async function umaGravacao(){
+  if(comConta())return gravaConta();
   const cod=nuvem().codigo;if(!cod)return;
   try{
     const online=await rpc('lep_ler',{codigo:cod});
@@ -350,7 +377,18 @@ async function umaGravacao(){
     if(nuvem().codigo===cod)poeNuvem({...nuvem(),ultima:Date.now(),erro:0});
   }catch(e){if(nuvem().codigo===cod)poeNuvem({...nuvem(),erro:Date.now()})}
   msgNuvem()}
-addEventListener('online',()=>{if(nuvem().erro)sincroniza();enviaRever()});
+async function gravaConta(){
+  try{
+    const online=await rpc('lep_conta_ler',{},await sessao());
+    const local={nome:S.name,estrelas:S.best,resultados:loadResults()};
+    const j=online?juntaCopia(local,online):null;
+    if(j&&marca(j)!==marca(local)){aplicaCopia(j);if(S.view==='pais')renderPais()}
+    if(!comConta())return; /* saiu ou apagou a conta entretanto: não volta a gravar */
+    await rpc('lep_conta_guardar',{dados:copiaDe()},await sessao());
+    if(comConta())poeConta({...conta(),ultima:Date.now(),erro:0});
+  }catch(e){if(comConta())poeConta({...conta(),erro:Date.now()})}
+  msgConta()}
+addEventListener('online',()=>{if(nuvem().erro||conta().erro)sincroniza();enviaRever()});
 function saveResult(row){const all=loadResults();all.push(row);try{localStorage.setItem(RKEY,JSON.stringify(all.slice(-200)))}catch(e){}return row}
 
 /* Corretor local das respostas escritas: ideias-chave, sinónimos, tolerância a erros e exemplos */
@@ -367,22 +405,25 @@ function matchTok(t,k){if(t===k)return true;if(/\d/.test(k))return t.startsWith(
 const NEG=/^(nao|nunca|nem|jamais)$/;
 /* nas ideias erradas, uma expressão com "não", "nunca" ou "nem" nas 4 palavras antes ("não se põe a cabeça para trás") não conta */
 const negada=(tokens,i)=>tokens.slice(Math.max(0,i-4),i).some(t=>NEG.test(t));
-function hasWord(tokens,text,w,fuzzy){const k=norm(w);if(!k)return false;if(fuzzy){const ks=k.split(' ');for(let i=0;i+ks.length<=tokens.length;i++)if(ks.every((x,j)=>matchTok(tokens[i+j],x))&&!negada(tokens,i))return true;return false}
+function hasWord(tokens,text,w,fuzzy,ign){const k=norm(w);if(!k)return false;if(fuzzy){const ks=k.split(' ');for(let i=0;i+ks.length<=tokens.length;i++)if(ks.every((x,j)=>matchTok(tokens[i+j],x))&&!negada(tokens,i))return true;return false}
   if(k.includes(' '))return(' '+text+' ').includes(' '+k+' ');
-  return tokens.some(t=>matchTok(t,k))}
+  return tokens.some(t=>t===k||(!(ign&&ign.has(t))&&matchTok(t,k)))}
 function tri(s){const x='  '+s+' ',m=new Map();for(let i=0;i<x.length-2;i++){const g=x.slice(i,i+3);m.set(g,(m.get(g)||0)+1)}return m}
 function dice(a,b){const A=tri(a),B=tri(b);let n=0,ta=0,tb=0;A.forEach(v=>ta+=v);B.forEach(v=>tb+=v);A.forEach((v,g)=>n+=Math.min(v,B.get(g)||0));return ta+tb?2*n/(ta+tb):0}
 const GOOD=['Muito bem! Percebeste a ideia principal.','Excelente resposta!','Isso mesmo, explicaste muito bem!','Boa! Leste com atenção.'];
 function gradeText(q,resposta){
   const text=norm(resposta),plain=normPlain(resposta),tk=text.split(' ').filter(Boolean),pk=plain.split(' ').filter(Boolean);
-  if(dice(text,norm(q.q))>0.8)return{certo:false,feedback:'Copiaste a pergunta. Agora escreve a resposta por palavras tuas.'};
-  const tem=w=>hasWord(tk,text,w)||hasWord(pk,plain,w);
+  /* com frase completa, a resposta repete as palavras da pergunta: é cópia só se não tiver nenhuma palavra nova,
+     e a semelhança com o modelo e os exemplos mede-se sem as palavras da pergunta */
+  const daPergunta=q.frase?new Set(norm(q.q+' '+q.frase.comeco).split(' ')):null,semP=t=>daPergunta?t.split(' ').filter(x=>!daPergunta.has(x)).join(' '):t;
+  if(daPergunta?!tk.some(t=>!daPergunta.has(t))&&tk.length>=0.6*norm(q.q).split(' ').length:dice(text,norm(q.q))>0.8)return{certo:false,feedback:'Copiaste a pergunta. Agora escreve a resposta por palavras tuas.'};
+  const tem=w=>hasWord(tk,text,w,false,daPergunta)||hasWord(pk,plain,w,false,daPergunta);
   /* ideias erradas conhecidas ("a cobra rasteja com as patas"): a resposta está errada e a pista explica porquê */
   const temErro=w=>hasWord(tk,text,w,true)||hasWord(pk,plain,w,true);
   for(const e of q.erros||[])if(e.palavras.some(temErro))return{certo:false,feedback:'Cuidado! '+e.pista};
   const groups=(q.conceitos||[]).map(c=>({pista:c.pista,essencial:!!c.essencial,ok:c.palavras.some(tem)}));
   const found=groups.filter(g=>g.ok).length,need=q.minimo||groups.length;
-  const ex=Math.max(0,...[q.model,...(q.exemplos||[])].map(e=>dice(text,norm(e))));
+  const ex=Math.max(0,...[q.model,...(q.exemplos||[])].map(e=>dice(semP(text),semP(norm(e)))));
   const falta=groups.find(g=>g.essencial&&!g.ok)||groups.find(g=>!g.ok);
   const nao=()=>({certo:false,feedback:falta?(found?'Quase! ':'Ainda não. ')+falta.pista:'Ainda não. Lê outra vez o texto e tenta explicar por palavras tuas.'});
   /* sem as ideias essenciais a resposta está errada */
@@ -392,6 +433,177 @@ function gradeText(q,resposta){
   if(found>0)return{certo:true,parcial:true,feedback:'Está certo! Uma resposta completa seria assim: '+q.model};
   return nao();
 }
+
+/* Se a criança escreve a conta ("6 x 7 = 42", "24 = 4 x 6", "6 semanas são 42 dias", "17h30 + 1h15 dá 18h45"), conta o lado do "=" (ou "dá", "deu", "são", "fica") que não tem conta */
+const lastPart=t=>{const p=String(t).split(/=|\b(?:dá|deu|s[aã]o|ficam?|dão)(?=\s|$)|\b(?:da|dao)(?=\s+\d)|igual a/i).filter(x=>/\d/.test(x));if(p.length<2)return String(t);
+  const op=/\d\s*(?:x|×|\*|\+|-|−|:|\/|mais|menos|vezes|a dividir por|dividido por)\s*\d/i;return [...p].reverse().find(x=>!op.test(x))||p[p.length-1]};
+const semAcentos=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function parseNum(v,unit){let s=semAcentos(lastPart(v));
+  if(/euro/.test(unit||'')){ /* 1 euro e 55 cêntimos, 1€55, 1 e 55, 155 cêntimos */
+    const m=s.match(/(\d+)\s*(?:€|euros?)\s*(?:e\s*)?(\d{1,2})\s*cent/)||s.match(/(\d+)\s*€\s*(\d{2})\b/)||s.match(/^\s*(\d+)\s*(?:euros?\s*)?e\s+(\d{1,2})\s*$/);
+    if(m)return +m[1]+m[2]/100;const c=s.match(/^\D*(\d+)\s*cent/);if(c)return c[1]/100}
+  s=s.replace(/(\d)[ .](?=\d{3}(?!\d))/g,'$1').replace(',','.'); /* 3 500 e 3.500 são 3500 */
+  const m=s.match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN}
+function parseHora(v){const s=semAcentos(lastPart(v));if(/meio[\s-]*dia/.test(s))return 12*60;
+  /* "10 menos um quarto", "um quarto para as 10", "10 menos 5", "5 para as 10" */
+  const q=s.match(/(\d{1,2})\s*(?:h|horas?)?\s*menos\s+(um\s+quarto|\d{1,2})/)||s.match(/(um\s+quarto|\d{1,2})\s*(?:minutos?\s*)?para\s+as\s+(\d{1,2})/);
+  if(q){const h=/menos/.test(q[0])?+q[1]:+q[2],m=/quarto/.test(q[0])?15:+(/menos/.test(q[0])?q[2]:q[1]);return (h*60-m+1440)%1440}
+  const m=s.match(/(\d{1,2})\s*(?:horas?\s*e?|h\s*e\b|h|:|\.|e)?\s*(\d{1,2})?/);if(!m)return null;
+  const min=m[2]!==undefined?+m[2]:/e\s+meia/.test(s)?30:/e\s+um\s+quarto/.test(s)?15:0,h=+m[1]+(+m[1]<12&&/\bda\s+(tarde|noite)\b/.test(s)?12:0);return h*60+min}
+
+/* Frase completa (pedido do Emanuel, 2026-12-28): nas perguntas de escrever (texto, número e horas) com o campo "frase",
+   a resposta tem de ser uma frase com sujeito e verbo, maiúscula no início e ponto no fim, antes de se ver o conteúdo.
+   frase: {comeco: "A Maria comprou", verbos: ["comprou", "tem"], sujeitos: ["Maria"]} (sujeitos é opcional) */
+const VERBO_ACENTO=new Set(['é','está','estás','estão','dá','dás','dão','há','vê','vês','vêem','pôs','têm','vêm','lê','lêem','crê']);
+const VERBOS=new Set(('era foi sao eram foram estava estavam esteve estiveram tem tinha teve tinham tiveram havia houve fica ficou ficam ficaram ficava '+
+  'vai vao ia iam fez faz fazem fizeram deu deram pode podem podia podiam deve devem devia precisa precisam quer querem queria gosta gostam '+
+  'sabe sabem sabia diz dizem disse disseram ve veem viu viram vem veio vieram poe poem pos puseram serve servem chama chamam '+
+  'come bebe corre anda voa nada vive mora usa ajuda protege respira cresce nasce morre cai sai entra chega leva traz ganha perde sobra '+
+  'falta custa pesa mede cabe acha pensa ouve sente cheira abre fecha tira gasta paga compra vende mostra aparece acontece comeca acaba '+
+  'termina demora dura passa recebe apanha salta brinca joga dorme acorda escova limpa ensina aprende escreve parece significa quis '+
+  'chupa chupam subia doia descia corria saia caia fazia dizia vivia sabia queria vale valem alivia arranja canta consegue cose flutua grela hiberna manda riu transforma trouxe viaja fis fas devidi xupa chamo dei deito medi reparti faco uso fala posso preciso dormia comia bebia repetia gostaste rasteja guarda muda protege sobe desce volta segura liga corta rasga tritura engole mastiga digere bate bombeia leva absorve fabrica produz '+
+  'fiz pus tive fui vou sou estou tenho acho penso sei vi li dividi descobri percebi aprendi escrevi conheci devo quero haveria').split(' '));
+/* formas da 1.ª pessoa: o sujeito (eu, nós) está no verbo ("Somei 30 com 15.") */
+const PRIMEIRA=new Set('devo quero fis fas devidi chamo dei deito medi reparti fiz pus tive fui vou sou estou tenho acho penso sei vi li dividi descobri percebi aprendi escrevi conheci quis'.split(' '));
+const NAO_VERBO=new Set(('meu teu seu ceu chapeu museu europeu pneu judeu ilheu tambem homem nuvem ordem bem sem quem nem alguem ninguem '+
+  'porem alem cem trem ontem jovem item refem armazem dois tres ramos animos margem origem vertigem fuligem virgem oitava brava').split(' '));
+const NAO_RIA=/(padaria|papelaria|pastelaria|livraria|sapataria|peixaria|frutaria|drogaria|carpintaria|serralharia|lotaria|barbearia|charcutaria|mercearia|cervejaria|lavandaria|galeria|bateria|maria|historia|memoria|vitoria|gloria|categoria|teoria|maioria|minoria|bateria|fantasia|livraria)$/;
+const PRONOME=new Set('eu tu ele ela eles elas voce voces todos todas ninguem alguem isto isso aquilo'.split(' ')); /* "nós" só com acento: "levaram-nos" não é sujeito */
+/* números por extenso, que podem ser o sujeito de uma conta ("Mil menos seiscentos dá quatrocentos.") */
+const NUM_EXT=/^(zero|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quinze|dezasseis|dezassete|dezoito|dezanove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|novecentos|mil|meia|metade)$/;
+const CONTR=new Set('da do das dos na no nas nos ao aos pela pelo pelas pelos num numa dum duma'.split(' '));
+const PREPOS=new Set('a com de em para por sem sobre entre ate contra desde quando se como depois antes porque'.split(' '));
+const DETERM=new Set('o a os as um uma uns umas este esta estes estas esse essa esses essas aquele aquela aqueles aquelas cada'.split(' '));
+/* verbos em que o sujeito costuma vir depois: "No sábado aconteceu a história.", "Sobram 6 rebuçados." */
+/* ("É um buraco." não tem sujeito: com "é", "são", "foi", o que vem depois é o predicado) */
+const UNAC=(o,n)=>/^(sobr|falt|fic|hav|houv|cheg|nasc|cab|pass|rest|exist|apare|aconte|vier|veio|vem$|vai$|vao$|ganh|venc|caiu|cai$|morr|sai)/.test(n)||o==='há';
+const primeiraPessoa=n=>PRIMEIRA.has(n)||(n.length>=4&&/ei$/.test(n))||(n.length>=5&&/(amos|emos|imos)$/.test(n)&&!NAO_VERBO.has(n));
+/* os verbos da pergunta sem acentos; "é", "dá" e "há" ficam de fora (sem acento confundem-se com "e", "da" e "ha") e contam pela lista com acento */
+const verbosDe=q=>((q.frase||{}).verbos||[]).map(x=>semAcentos(x).split(/[\s-]+/)[0]).filter(x=>x.length>=3);
+/* um verbo conjugado: um dos verbos da pergunta, um verbo frequente ou uma terminação de verbo (comprou, comeu, partiu, comem, andam, compraram) */
+function eVerbo(o,n,lista){
+  if(VERBO_ACENTO.has(o)||VERBOS.has(n))return true;
+  if(n.length>=4&&/(ar|er|ir)$/.test(n))return false; /* infinitivo: "Para proteger do frio." não é frase */
+  if(lista.some(k=>matchTok(n,k)))return true;
+  if(NAO_VERBO.has(n)||/\d/.test(n)||n.length<4)return false;
+  if(/rá$/.test(o)&&n.length>=5)return true; /* futuro: repetirá */
+  if(n.length>=6&&/(ria|riam)$/.test(n)&&!NAO_RIA.test(n))return true; /* condicional: sofreria, ligariam */
+  return /(ou|eu|iu|aram|eram|iram|avam|ava|iam|am)$/.test(n)||(/em$/.test(n)&&!/(agem|ugem)$/.test(n))||primeiraPessoa(n)}
+/* nomes próprios da história: palavras com maiúscula a meio de uma frase ("o Tomás", "a avó Rosa") que nunca aparecem em minúscula */
+const NOMES=new WeakMap(),NAO_NOME=new Set('Sol Estudo Meio Matemática Educação Dia Saúde Cidade Parque Vale Nova Vila Páscoa'.split(' ')); /* com maiúscula nos textos, mas a criança pode escrevê-los em minúscula */
+function nomesDe(st){if(!st)return [];if(NOMES.has(st))return NOMES.get(st);
+  const txt=[...(st.text||[]),...(st.qs||[]).flatMap(q=>[q.q,q.model||'',...(q.exemplos||[]),...(q.o||[])])].join(' . ');
+  const meio=new Set(),min=new Set();
+  for(const m of txt.matchAll(/(\p{Ll}[\p{L}-]*[\s,]+)(\p{Lu}\p{Ll}{2,})/gu))meio.add(m[2]);
+  for(const m of txt.matchAll(/(?<![\p{L}])(\p{Ll}\p{Ll}{2,})(?![\p{L}])/gu))min.add(semAcentos(m[1]));
+  const r=[...meio].filter(n=>!min.has(semAcentos(n))&&!NAO_NOME.has(n));NOMES.set(st,r);return r}
+function fraseFalta(q,v,nomes){
+  const f=q.frase;if(!f)return null;
+  const orig=String(v).trim().replace(/(\d)\.?[ªº]/g,'$1'),ow=orig.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[],nw=ow.map(semAcentos),ows=orig.match(/[\p{L}\p{N}]+/gu)||[];
+  const comeco=' Começa assim: «'+f.comeco+'…»',frag=m=>({tipo:'fragmento',msg:m+comeco});
+  if(!nw.length)return frag('Escreve uma frase completa.');
+  if(/^(porque|pois)$/.test(nw[0])||(nw[0]==='por'&&nw[1]==='que'))return frag('Uma frase não começa por «Porque».');
+  if(nw[0]==='que')return frag('Uma frase não começa por «Que».');
+  if(nw.every(w=>/^(sim|nao)$/.test(w))||(/^(sim|nao)$/.test(nw[0])&&/^(porque|pois)$/.test(nw[1]||'')))return frag('Responde com uma frase, não só com «'+(nw[0]==='sim'?'Sim':'Não')+'».');
+  const lista=verbosDe(q);
+  /* "35 menos 29 da 6.": entre dois números, "da" sem acento é o verbo dar */
+  /* "esta" sem acento: é "está" se não abrir a frase com um nome a seguir ("A Kiara esta feliz.", "Esta na dobra.") */
+  const demonstr=(o,i)=>DETERM.has(o)&&!(/^(esta|este)$/.test(o)&&(i>0||PREPOS.has(nw[i+1]||'')||CONTR.has(nw[i+1]||'')||/^(sempre|muito|tao|ja|sem|com|a|o)$/.test(nw[i+1]||'')));
+  const vs=ow.map((o,i)=>(eVerbo(o,nw[i],lista)&&!demonstr(o,i)&&!(i>0&&DETERM.has(ow[i-1])&&!(ow[i-1]==='cada'||(/^(um|uma)$/.test(ow[i-1])&&ow[i-2]==='cada'))&&!/^[A-Z]$/.test(ows[i-1])&&!VERBO_ACENTO.has(o)))||(nw[i]==='da'&&i>0&&/^\d/.test(nw[i-1])&&/^\d/.test(nw[i+1]||''))?i:-1).filter(i=>i>=0);
+  if(!vs.length)return frag('Escreve uma frase completa: falta o verbo, a ação.');
+  const suj=(f.sujeitos||[]).map(x=>semAcentos(x));
+  /* o sujeito procura-se na oração principal: antes de "porque", "pois" ou "que" ("Leva um chapéu porque vamos estar ao sol." não tem sujeito),
+     ou depois da vírgula de um começo como "Para saber," ou "No verão," */
+  /* palavras seguidas de vírgula (o sujeito de um verbo não fica do outro lado de uma vírgula) */
+  const VG=new Set();{let k=-1;for(const m of orig.matchAll(/[\p{L}\p{N}]+|,/gu)){if(m[0]===',')VG.add(k);else k++}}
+  const temSujeito=(ini,fim)=>{if(/^(porque|pois|que)$/.test(nw[ini]||''))return false;
+    const ow2=ow.slice(ini,fim),nw2=nw.slice(ini,fim),ows2=ows.slice(ini,fim),vs2=vs.filter(i=>i>=ini&&i<fim).map(i=>i-ini),vg2=new Set([...VG].filter(x=>x>=ini&&x<fim).map(x=>x-ini));
+    return vs2.length>0&&sujeitoEm(ow2,nw2,ows2,vs2,vg2)};
+  const sujeitoEm=(ow,nw,ows,vs,vg)=>{
+  /* o sujeito vem antes do primeiro verbo, ou depois de verbos como "aconteceu" e "sobram"; nunca depois de uma preposição ("dos vasos da Maria") */
+  /* ou logo antes do verbo de outra oração: "Eram os caracóis e elas apanharam-nos." (k: última palavra do sujeito) */
+  const ADV=/^(nao|ja|tambem|nunca|so|ainda|se|lhe|lhes|me|te|nos|sempre|logo|depois|entao)$/;
+  const antesDeVerbo=k=>vs.some(j=>j>k&&j-k<=3&&nw.slice(k+1,j).every(x=>ADV.test(x))&&![...Array(j-k).keys()].some(t=>vg.has(k+t))); /* sem vírgula pelo meio */
+  const antes=(i,k=i)=>i<vs[0]||vs.some(j=>j<i&&UNAC(ow[j],nw[j]))||antesDeVerbo(k),aposPrep=i=>i>0&&(PREPOS.has(nw[i-1])||CONTR.has(nw[i-1]));
+  const igual=(n,k)=>n===k||n===k+'s'||n+'s'===k||n===k+'es';
+  const temSuj=nw.some((n,i)=>(PRONOME.has(n)||ow[i]==='nós'||suj.some(k=>igual(n,k)))&&antes(i)&&!aposPrep(i))||vs.some(i=>primeiraPessoa(nw[i])||(/[^aeiou]o$/.test(nw[i])&&nw[i].length>=4&&lista.includes(nw[i])))|| /* "Inclino a cabeça…", se "inclino" está nos verbos */
+    nw[0]==='quem'|| /* "Quem comeu mais pizza foi o pai." */
+    /* "a Maria", "os dois"; "à" e "às" não contam, nem depois de uma preposição ("Vive com as pessoas.") */
+    ow.some((o,i)=>DETERM.has(o)&&nw[i+1]&&!/^(menos|mais|pe|partir|seguir|meio|tempo)$/.test(nw[i+1])&&(!/^\d/.test(nw[i+1])||/^[a-z]/.test(nw[i+2]||''))&&!(i>0&&PREPOS.has(nw[i-1]))&&(antes(i,i+1)||(/^\p{Lu}/u.test(ows[i+2]||'')&&antes(i,i+2))))||
+    ows.some((o,i)=>i>0&&/^\p{Lu}/u.test(o)&&!/^\d/.test(o)&&antes(i)&&!aposPrep(i))||(/^\p{Lu}/u.test(ows[0])&&!PREPOS.has(nw[0])&&!DETERM.has(nw[0])&&!/^(sim|nao)$/.test(nw[0])&&!vs.includes(0)&&vs.includes(1)); /* um nome: "Maria comprou" */
+  /* com "sobram", "faltam", "nasceram", "há"…, o sujeito é a quantidade que vem depois: "Sobram 6 rebuçados.", "À mãe faltam 1,55 €." */
+  /* o número logo a seguir, ou depois de um complemento que começa por preposição ("para a panela", "ao Bernardo") */
+  const numDepois=i=>{let j=i+1;if(/^(se|mais|ainda|so|apenas|precis|necessari)|(ado|ados|ada|adas|ido|idos|ida|idas)$/.test(nw[j]||'')||(/(ar|er|ir)$/.test(nw[j]||'')&&UNAC('',nw[j])))j++; /* "vão nascer 4 tomates"; "vão pagar 50 euros" não */
+    if(PREPOS.has(nw[j]||'')||CONTR.has(nw[j]||''))for(let k=j+1;k<=j+3&&k<nw.length;k++)if(/^\d/.test(nw[k])){j=k;break}
+    return /^\d/.test(nw[j]||'')?parseFloat(nw[j].replace(',','.')):NaN};
+  const plural=i=>/(m|ao)$/.test(nw[i])||['há','havia','houve'].includes(ow[i]);
+  const quantidade=vs.some(i=>{const x=numDepois(i);if(isNaN(x))return false;
+      if(UNAC(ow[i],nw[i])||/^(foram|eram|sao|estavam|estao|estiveram|falam|falaram|vivem|viviam|moram|cabem)$/.test(nw[i]))return plural(i)||x<2; /* "Sobram 6 rebuçados.", "Falta 1 euro."; "Saiu 4 dias depois." não */
+      if(nw[i+1]==='se'&&plural(i))return true; /* "Formaram-se 7 equipas." */
+      return ['foram','foi','são','é'].includes(ow[i])&&/(ado|ados|ada|adas|ido|idos|ida|idas)$/.test(nw[i+1]||'')})|| /* "Foram regados 2 vasos." */
+    /* "Pode-se tirar a cortiça muitas vezes." */
+    /^(pode|podem|deve|devem|usa|usam|faz|fazem|diz|dizem|tira|tiram|vende|vendem|precisa|come|comem|apanha|ve|ouve|sabe|sabem|chama|chamam)$/.test(nw[vs[0]])&&(nw[vs[0]+1]==='se'||nw[vs[0]-1]==='se')||
+    /* "No inverno faz frio.", "Chove muito." */
+    (/^(faz|fazia|fez)$/.test(nw[vs[0]])&&/^(frio|calor|sol|vento|bom|mau)$/.test(nw[vs[0]+1]||''))||/^(chove|chovia|choveu|neva|nevava|nevou)$/.test(nw[vs[0]])||
+    /* impessoais: "Já não havia tempo.", "É preciso trabalhar." */
+    /* "É bom ajudar os amigos.": o sujeito é o infinitivo */
+    (['é','era','foi','será'].includes(ow[vs[0]])&&/^(bom|boa|mau|ma|importante|melhor|pior|perigoso|preciso|necessario|errado|feio|bonito|util|giro|divertido|dificil|facil)$/.test(nw[vs[0]+1]||'')&&/(ar|er|ir|or)$/.test(nw[vs[0]+2]||''))||
+    (i=>/^(ha|havia|houve|haveria|havera)$/.test(nw[i])||(['é','era','foi','são','eram','foram'].includes(ow[i])&&/^(precis|necessari)/.test(nw[i+1]||'')))(vs[0])|| /* só na oração principal */
+    /* um número ou uma conta antes do verbo: "35 menos 29 dá 6.", "2350 é mais do que 2305." */
+    nw.slice(0,vs[0]).some(x=>/^\d/.test(x)||NUM_EXT.test(x));
+  /* frase clivada: "Foi o pai que comeu mais pizza.", "Foram os caracóis que estragaram a horta." */
+  const clivada=['foi','foram','é','são','era','eram'].includes(ow[vs[0]])&&DETERM.has(nw[vs[0]+1]||'')&&nw.slice(vs[0]+2).some(x=>x==='que'||x==='quem');
+    return temSuj||quantidade||clivada};
+  const corte=k=>{const c=nw.findIndex((x,i)=>i>k&&(/^(porque|pois)$/.test(x)||(x==='que'&&vs.some(j=>j>=k&&j<i))));return c<0?nw.length:c};
+  const virg=orig.includes(',')?(orig.split(',')[0].match(/[\p{L}\p{N}]+/gu)||[]).length:-1;
+  const ok=temSujeito(0,corte(0))||(virg>0&&(PREPOS.has(nw[0])||CONTR.has(nw[0])||/^(nesse|nessa|neste|nesta|ontem|hoje|primeiro|depois|entao|assim|agora|ao|a|sem)$/.test(nw[0]))&&temSujeito(virg,corte(virg)))||
+    /* frase clivada no todo: "Foi o pai que comeu mais pizza." */
+    (vs[0]<corte(0)&&['foi','foram','é','era'].includes(ow[vs[0]])&&(k=>k>0&&temSujeito(k+1,nw.length))(nw.indexOf('que')))||
+    (vs[0]<corte(0)&&['foi','foram','é','são','era','eram'].includes(ow[vs[0]])&&/^(o|a|os|as)$/.test(ow[vs[0]+1]||'')&&nw.slice(vs[0]+2).some(x=>x==='que'||x==='quem'));
+  if(!ok)return frag('Falta dizer quem, o sujeito da frase.');
+  /* maiúscula e ponto: pede para corrigir, sem gastar tentativa */
+  const c=orig.replace(/^[\s«"“'(\-–—]+/,'')[0]||'',mai=/\d/.test(c)||(c!==c.toLowerCase()),pto=/[.!?…]["»”')\]]*$/.test(orig);
+  /* nomes próprios da história escritos com minúscula ("o tomás"); a primeira palavra já foi vista acima */
+  const semMai=[...new Set((nomes||[]).filter(n=>ows.some((o,i)=>i>0&&o===o.toLowerCase()&&semAcentos(o)===semAcentos(n))))];
+  if(!mai||!pto||semMai.length){const p=[!mai&&'começa com letra maiúscula',!pto&&'acaba com ponto final'].filter(Boolean).join(' e ');
+    return{tipo:'pontuacao',msg:(p?p[0].toUpperCase()+p.slice(1)+'.':'')+(semMai.length?(p?' ':'')+(semMai.length>1?'Os nomes começam':'O nome começa')+' com letra maiúscula: '+semMai.join(', ')+'.':'')}}
+  return null}
+/* o número ou a hora dentro da frase: o que está antes de "porque" (a explicação vem depois), o resultado da conta,
+   ou o que vem a seguir ao verbo da pergunta ("O treino começa às 17h30 e acaba às 18h45.": acaba às 18h45) */
+function parteResposta(q,v,hora){
+  let s=String(v);const p=s.split(/\b(?:porque|pois)\b/i);if(p.length>1&&/\d/.test(p[0]))s=p[0];
+  if(lastPart(s)!==s||!q.frase)return s;
+  const n=semAcentos(s),lista=verbosDe(q);
+  const re=/[a-z0-9]+/g;let m,ini=-1;while((m=re.exec(n))){if(lista.some(k=>matchTok(m[0],k))){ini=m.index;break}}
+  let r=ini>=0&&/\d|meio[\s-]*dia/.test(n.slice(ini))?n.slice(ini):n;
+  if(hora){const a=r.search(/\bas\s+(?:\d|meio)|\bao\s+meio/);if(a>=0)r=r.slice(a)}
+  return r}
+/* o último número da frase também pode ser o resultado ("tinha 30 e deu 6, ficou com 24"), mas não se a oração dele tiver
+   outro verbo: em "Cada amigo recebe 4 rebuçados e sobram 6.", o 6 é o que sobra, não o que cada um recebe */
+function ultimaOk(q,s){const o=semAcentos(s).split(/,|\be\b|\bmas\b|\bpor isso\b|\bentao\b|\blogo\b/).filter(x=>/\d/.test(x)).pop()||'',lista=verbosDe(q);
+  const w=o.match(/[a-z]+/g)||[];
+  return !w.some(x=>x.length>=3&&eVerbo(x,x,[])&&!lista.some(k=>matchTok(x,k)))}
+/* corrige uma resposta escrita; jaFrag: a criança já recebeu o aviso de frase incompleta nesta pergunta.
+   estado: espera (não conta tentativa), certo, parcial ou errado */
+function corrige(q,v,jaFrag,nomes){
+  v=String(v||'');if(!v.trim())return{estado:'espera',feedback:'Escreve a tua resposta primeiro.'};
+  const f=fraseFalta(q,v,nomes);
+  if(f){if(f.tipo==='pontuacao')return{estado:'espera',feedback:f.msg};return jaFrag?{estado:'errado',feedback:f.msg}:{estado:'espera',feedback:f.msg,fragmento:true}}
+  if(q.t==='num'){const s=parteResposta(q,v);let n=parseNum(s,q.unit);
+    /* "A cobra não tem patas.", "nenhuma", "zero" */
+    if(isNaN(n)&&/\b(nao|nenhum|nenhuma|zero)\b/.test(semAcentos(s)))n=0;
+    if(isNaN(n))return{estado:'espera',feedback:'Escreve o número com algarismos, por exemplo 24.'};
+    /* o resultado também pode ser o último número da frase: "Nasceram 5 pintainhos e 4 cachorrinhos, 9 ao todo." */
+    const ult=ultimaOk(q,s)?parseNum((s.match(/\d+(?:[ .]\d{3})*(?:,\d+)?(?:\s*€)?\D*$/)||[''])[0],q.unit):NaN; /* "9, 7 equipas" são dois números */
+    /* "14 dias, que são 2 semanas": os dois números dizem o mesmo */
+    const eq=s.split(/,\s*(?:que\s+(?:s[aã]o|[eé])|ou\s+seja)\b/i),antesEq=eq.length>1?parseNum(eq[0].match(/\d+(?:[ .]\d{3})*(?:,\d+)?(?:\s*€)?\D*$/)?.[0]||'',q.unit):NaN;
+    return{estado:[n,ult,antesEq].some(x=>Math.abs(x-q.a)<0.001)?'certo':'errado'}}
+  if(q.t==='hora'){const s=parteResposta(q,v,true),h=parseHora(s),[H,M]=q.a.split(':').map(Number);if(h===null)return{estado:'espera',feedback:'Escreve a hora com algarismos, assim: 15h20.'};
+    /* a última hora da frase, se a oração dela tiver o verbo da pergunta: "A aula acabou às 9h30 e o intervalo acabou às 9h45." */
+    const k=semAcentos(s).lastIndexOf(' as '),h2=k>0&&ultimaOk(q,s)?parseHora(s.slice(k)):null;
+    return{estado:h===H*60+M||h2===H*60+M?'certo':'errado'}}
+  if(!q.frase&&v.trim().split(/\s+/).length<3)return{estado:'espera',feedback:'Escreve uma frase completa, com mais palavras.'};
+  const r=gradeText(q,v);return{estado:r.parcial?'parcial':r.certo?'certo':'errado',feedback:r.feedback}}
 
 const isDone=(st,a)=>!!st&&st.qs.every((q,i)=>(a||{})[i]?.done);
 /* guarda o nome, as estrelas, as respostas das histórias que ficaram a meio e a última história aberta */
@@ -464,9 +676,11 @@ addEventListener('popstate',e=>{const h=e.state;if(!h||!h.v)return;S.view=h.v;S.
   if(S.view==='story'&&!S.ans[S.sid])S.ans[S.sid]={};
   popping=true;render();popping=false;scrollTo(0,0)});
 
-function nameForm(){return `<form class="namebox" id="nf"><label for="nome" class="sr">O teu nome</label><input id="nome" placeholder="Escreve o teu nome" value="${esc(S.name)}" autocomplete="off"><button class="big" type="submit">Guardar</button></form>`}
+/* o nome da criança com maiúscula em cada palavra ("ana sofia" passa a "Ana Sofia"; de, da, do e e ficam em minúscula) */
+const maiusc=t=>String(t||'').replace(/(^|[\s-])(\p{Ll})(\p{L}*)/gu,(m,a,b,c)=>a&&/^(de|da|do|das|dos|e)$/.test(b+c)?m:a+b.toUpperCase()+c);
+function nameForm(){return `<form class="namebox" id="nf"><label for="nome" class="sr">O teu nome</label><input id="nome" autocapitalize="words" placeholder="Escreve o teu nome" value="${esc(S.name)}" autocomplete="off"><button class="big" type="submit">Guardar</button></form>`}
 function renderMenu(){
-  $('#app').innerHTML=`<section class="hero"><div><h2 id="titulo" tabindex="-1">O que queres treinar hoje${esc(nm())}?</h2><p>Escolhe uma disciplina e ganha estrelas em cada história.</p><details class="como"><summary>Como funciona?</summary><p>Cada resposta certa à primeira vale 2 pontos, à segunda vale 1. Se precisares de ajuda, há pistas passo a passo. No fim de cada história ganhas até 3 estrelas e, com 2 estrelas em todas as histórias de um nível, sobes de nível.</p></details>${nameForm()}</div><div class="art"><img src="img/capa.svg" alt="" width="640" height="400"></div></section>
+  $('#app').innerHTML=`<section class="hero"><div><h2 id="titulo" tabindex="-1">O que queres treinar hoje${esc(nm())}?</h2><p>Escolhe uma disciplina e ganha estrelas em cada história.</p><details class="como"><summary>Como funciona?</summary><ul><li>Lê a história e responde às perguntas.</li><li>Quando escreves, responde com uma frase completa: começa com letra maiúscula e acaba com ponto final.</li><li>Certa à primeira vale 2 pontos. À segunda vale 1 ponto.</li><li>Se não souberes, carrega em «Preciso de ajuda» e vê os passos.</li><li>No fim de cada história ganhas até 3 estrelas.</li><li>Com 2 estrelas em todas as histórias de um nível, sobes de nível.</li></ul></details>${nameForm()}</div><div class="art"><img src="img/capa.svg" alt="" width="640" height="400"></div></section>
   ${(c=>c?`<button class="cont" id="cont" data-cor="${areaOf(c.st)}"><img src="img/${esc(c.st.img||'capa')}.svg" alt="" width="640" height="400"><span class="b"><small>${c.meio?'Continua de onde ficaste':'Próxima história de '+esc(areaById(areaOf(c.st)).name)}</small><h3>${esc(c.st.title)}</h3><span class="q2">${c.meio?c.feitas+' de '+c.st.qs.length+' perguntas feitas':esc(c.st.kind)+' · Nível '+(c.st.lv||1)}</span></span><span class="go" aria-hidden="true">${c.meio?'Continuar':'Começar'}</span></button>`:'')(contCard())}
   ${(l=>l.length?`<button class="cont treino" id="treinar"><span class="b"><small>Treinar o que falhei</small><h3>${nTreino(l)} ${nTreino(l)===1?'pergunta':'perguntas'} para treinar</h3><span class="q2">Começa por: ${esc(l[0].st.title)}</span></span><span class="go" aria-hidden="true">Treinar</span></button>`:'')(porTreinar())}
   <div class="areas">${AREAS.map(ar=>{const l=inArea(ar.id),max=l.length*3,got=l.reduce((t,st)=>t+(S.best[st.id]||0),0);const lvs=[...new Set(l.map(st=>st.lv||4))].sort();const top=lvs.filter(n=>unlocked(n,ar.id)).pop();
@@ -476,7 +690,7 @@ function renderMenu(){
   if($('#cont')){const c=contCard();$('#cont').onclick=()=>openStory(c.st.id)}
   if($('#treinar'))$('#treinar').onclick=treinar;
   $('#pais').onclick=()=>{S.view='pais';render();scrollTo(0,0);sincroniza()};
-  $('#nf').onsubmit=e=>{e.preventDefault();S.name=$('#nome').value.trim().slice(0,30);snap();loadHist();const g=$('#nf button');if(g)g.focus();say(S.name?'Olá, '+S.name+'! O teu nome ficou guardado.':'Nome apagado.')};
+  $('#nf').onsubmit=e=>{e.preventDefault();S.name=maiusc($('#nome').value.trim().slice(0,30));snap();loadHist();const g=$('#nf button');if(g)g.focus();say(S.name?'Olá, '+S.name+'! O teu nome ficou guardado.':'Nome apagado.')};
   document.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{S.area=b.dataset.area;S.view='area';snap();render();scrollTo(0,0)});
   drawHist();
 }
@@ -517,9 +731,10 @@ function renderPais(){
   $('#app').innerHTML=`<div class="areah"><button class="ghost" id="menu">Voltar ao início</button><h2 id="titulo" tabindex="-1">Para os pais</h2>${nomes.length>1?'<p class="nota">Há resultados com os nomes: '+nomes.map(esc).join(', ')+'.</p>':''}</div>
   <div class="pais">
   <section id="copia"><h3>Guardar o progresso</h3>
-  ${NUVEM.url?nuvemHTML():''}
+  ${NUVEM.url?(NUVEM.email||comConta()?contaHTML():nuvemHTML()):''}
   <details id="mais"${maisAberto||!NUVEM.url?' open':''}><summary>Mais opções</summary>
-  ${NUVEM.url&&nuvem().codigo?maisNuvemHTML():`<p class="nota">${instalada()?'Sem código, o progresso fica só nesta app.':'Sem código, o progresso fica só neste browser. No iPad e no iPhone, o Safari apaga-o se passarem 7 dias de uso do Safari sem abrir este site.'}</p>`}
+  ${NUVEM.url&&comConta()?maisContaHTML():NUVEM.url&&NUVEM.email?`<h4>Sem email: código da família</h4>${nuvemHTML()}${nuvem().codigo?maisNuvemHTML():''}`:NUVEM.url&&nuvem().codigo?maisNuvemHTML():''}
+  ${!NUVEM.url||(!comConta()&&!nuvem().codigo)?`<p class="nota">${instalada()?'Sem email nem código, o progresso fica só nesta app.':'Sem email nem código, o progresso fica só neste browser. No iPad e no iPhone, o Safari apaga-o se passarem 7 dias de uso do Safari sem abrir este site.'}</p>`:''}
   <h4>Instalar a app</h4>${instalacaoHTML()}
   <h4>Cópia num ficheiro</h4>
   <p>Guarda num ficheiro o nome, as estrelas e os resultados. Para os passar para outro aparelho, recupera lá a cópia. A cópia junta-se ao que já existe e não apaga nada.</p>
@@ -535,7 +750,7 @@ function renderPais(){
   $('#guardar').onclick=guardaCopia;
   $('#mais').ontoggle=e=>{maisAberto=e.target.open};
   $('.pais').addEventListener('click',e=>{const b=e.target.closest('[data-certa]');if(b)estavaCerta(...b.dataset.certa.split('|'))});
-  if(NUVEM.url)ligaNuvem();
+  if(NUVEM.url){ligaNuvem();ligaConta()}
   $('#recuperar').onclick=()=>$('#ficheiro').click();
   $('#ficheiro').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)recuperaCopia(f)};
   const ib=$('#instalar');if(ib)ib.onclick=async()=>{const p=pedidoInstalar;if(!p)return;pedidoInstalar=null;p.prompt();try{await p.userChoice}catch(e){}renderPais()};
@@ -568,8 +783,7 @@ function nuvemHTML(){const n=nuvem();
   <p class="botoes"><button class="big" id="nv-criar">Criar um código</button><button class="ghost" id="nv-tenho">Já tenho um código</button></p>
   <form id="nv-form" class="botoes" hidden><label for="nv-cod">Código da família</label><input id="nv-cod" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24"><button class="big" type="submit">Ligar</button></form>
   <p class="nota" id="nvmsg" role="status"></p>`}
-function maisNuvemHTML(){return `<h4>Gravação online</h4>
-  <p class="nota">A app grava sozinha depois de cada história. Para ligar outro aparelho, abre lá esta página, carrega em "Já tenho um código" e escreve o código. Quem tiver o código vê o progresso.</p>
+function maisNuvemHTML(){return `  <p class="nota">A app grava sozinha depois de cada história. Para ligar outro aparelho, abre lá esta página, carrega em "Já tenho um código" e escreve o código. Quem tiver o código vê o progresso.</p>
   <p class="botoes"><button class="ghost" id="nv-agora">Gravar agora</button><button class="ghost" id="nv-desligar">Desligar neste aparelho</button><button class="ghost" id="nv-apagar">Apagar o progresso online</button></p>`}
 function msgNuvem(t){const m=$('#nvmsg');if(m&&(t||nuvem().codigo))m.textContent=t||estadoNuvem()}
 function ligaNuvem(){
@@ -595,6 +809,61 @@ function ligaNuvem(){
     msgNuvem('A apagar…');const antes=nuvem();poeNuvem(null);if(aGravar)await aGravar.catch(()=>{});
     try{await rpc('lep_apagar',{codigo:cod});depois('Progresso online apagado. Neste aparelho fica tudo como estava.')}
     catch(e){poeNuvem(antes);msgNuvem('Não consegui apagar. Vê se há internet e tenta outra vez.')}};
+}
+/* página dos pais: entrar com email (o código de 6 algarismos vem por email) */
+let ctEnviado='';
+function estadoConta(){const c=conta();
+  if(c.erro&&(!c.ultima||c.erro>c.ultima))return 'Não consegui gravar online'+(c.ultima?' desde '+quandoTexto(c.ultima):'')+'. Sem internet ou o serviço não respondeu. Tento outra vez na próxima história.';
+  return c.ultima?'Última gravação online: '+quandoTexto(c.ultima)+'.':'Ainda não gravou.'}
+function contaHTML(){const c=conta();
+  if(c.refresh)return `<p>Entraste com o email <b>${esc(c.email||'')}</b>. O progresso fica guardado online e aparece em qualquer aparelho onde entres com este email.</p>
+  <p class="nota" id="ctmsg" role="status">${esc(estadoConta())}</p>`;
+  if(ctEnviado)return `<p>Enviámos um código para <b>${esc(ctEnviado)}</b>. Abre o email (vê também no spam) e escreve aqui o código.</p>
+  <form id="ct-cform" class="botoes"><label for="ct-cod">Código</label><input id="ct-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"><button class="big" type="submit">Entrar</button></form>
+  <p class="botoes"><button class="ghost" id="ct-reenviar">Enviar outro código</button><button class="ghost" id="ct-mudar">Mudar o email</button></p>
+  <p class="nota" id="ctmsg" role="status"></p>`;
+  return `<p>${c.fora?'A sessão terminou. Entra outra vez com o teu email.':'Entra com o teu email. O progresso fica guardado online e aparece noutros aparelhos.'}</p>
+  <form id="ct-eform" class="botoes" novalidate><label for="ct-email">O teu email</label><input id="ct-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(c.email||'')}"><button class="big" type="submit">Enviar código</button></form>
+  <p class="nota">Recebes um código no email para entrar. Não há palavra-passe e não enviamos mais nada.</p>
+  <p class="nota" id="ctmsg" role="status"></p>`}
+function maisContaHTML(){return `<h4>Conta</h4>
+  <p class="nota">A app grava sozinha depois de cada história. Para ver o progresso noutro aparelho, abre lá esta página e entra com o mesmo email.</p>
+  <p class="botoes"><button class="ghost" id="ct-agora">Gravar agora</button><button class="ghost" id="ct-sair">Sair neste aparelho</button><button class="ghost" id="ct-apagar">Apagar a conta e o progresso online</button></p>`}
+function msgConta(t){const m=$('#ctmsg');if(m&&(t||comConta()))m.textContent=t||estadoConta()}
+const emailValido=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+async function pedeCodigo(email){
+  try{await auth('otp',{email,create_user:true});return ''}
+  catch(e){return e.status===429?'Já pediste um código há pouco. Espera um minuto e tenta outra vez.':e.status===400||e.status===422?'Não consegui enviar para esse email. Confirma se está bem escrito.':'Não consegui enviar. Vê se há internet e tenta outra vez.'}}
+/* ao entrar: o progresso que estava no código da família junta-se ao deste aparelho, e o código deixa de ser usado aqui (fica online) */
+async function juntaCodigo(){const cod=nuvem().codigo;if(!cod)return;
+  try{const online=await rpc('lep_ler',{codigo:cod});const local={nome:S.name,estrelas:S.best,resultados:loadResults()};
+    if(online){const j=juntaCopia(local,online);if(marca(j)!==marca(local))aplicaCopia(j)}poeNuvem(null)}catch(e){}}
+function ligaConta(){
+  const b=id=>$('#'+id),depois=t=>{renderPais();msgConta(t);const m=$('#ctmsg');if(m)m.scrollIntoView({block:'nearest'})};
+  if(b('ct-eform'))b('ct-eform').onsubmit=async e=>{e.preventDefault();const email=b('ct-email').value.trim().toLowerCase();
+    if(!emailValido(email)){msgConta('Esse email não parece certo. Confirma se está bem escrito.');return}
+    msgConta('A enviar…');const erro=await pedeCodigo(email);if(erro){msgConta(erro);return}
+    ctEnviado=email;depois('');const c=b('ct-cod');if(c)c.focus()};
+  if(b('ct-cform'))b('ct-cform').onsubmit=async e=>{e.preventDefault();const token=b('ct-cod').value.replace(/\D/g,'');
+    if(token.length<6){msgConta('O código tem 6 algarismos.');return}
+    msgConta('A entrar…');let r;
+    try{r=await auth('verify',{type:'email',email:ctEnviado,token})}
+    catch(err){msgConta(err.status>=400&&err.status<500?'O código não está certo ou já passou o prazo. Confirma, ou pede outro código.':'Não consegui ligar. Vê se há internet e tenta outra vez.');return}
+    guardaSessao(r,ctEnviado);ctEnviado='';await juntaCodigo();msgConta('A gravar…');await sincroniza();
+    depois(conta().ultima?'Entraste! O progresso deste aparelho ficou guardado na tua conta.':estadoConta())};
+  if(b('ct-reenviar'))b('ct-reenviar').onclick=async()=>{msgConta('A enviar…');const erro=await pedeCodigo(ctEnviado);msgConta(erro||'Enviámos outro código. Usa o mais recente.')};
+  if(b('ct-mudar'))b('ct-mudar').onclick=()=>{ctEnviado='';renderPais();const c=b('ct-email');if(c)c.focus()};
+  if(b('ct-agora'))b('ct-agora').onclick=async()=>{msgConta('A gravar…');await sincroniza();msgConta()};
+  if(b('ct-sair'))b('ct-sair').onclick=async()=>{const c=conta();
+    if(!confirm('Sair neste aparelho? O progresso continua online e neste aparelho. Para voltar, entra outra vez com o email.'))return;
+    poeConta({email:c.email});if(aGravar)await aGravar.catch(()=>{});auth('logout',{},c.access).catch(()=>{});depois('Saíste neste aparelho. O progresso continua online.')};
+  if(b('ct-apagar'))b('ct-apagar').onclick=async()=>{
+    if(!confirm('Apagar a conta e o progresso guardado online? Neste aparelho fica tudo como está. Nos outros aparelhos onde entraste, a sessão termina.'))return;
+    msgConta('A apagar…');const antes=conta();let tk;try{tk=await sessao()}catch(e){msgConta('Não consegui ligar. Vê se há internet e tenta outra vez.');return}
+    /* sai primeiro e espera pela gravação que estiver a meio, para ela não voltar a gravar o que se apaga */
+    poeConta(null);if(aGravar)await aGravar.catch(()=>{});
+    try{await rpc('lep_conta_apagar',{},tk);depois('Conta e progresso online apagados. Neste aparelho fica tudo como estava.')}
+    catch(e){poeConta(antes);msgConta('Não consegui apagar. Vê se há internet e tenta outra vez.')}};
 }
 /* "Estava certa": a resposta da tentativa k passa a contar como certa, com os pontos dessa tentativa (2 à primeira, 1 à segunda,
    no máximo 1 com ajuda) e as estrelas refeitas. A resposta vai para o Supabase (lep_contestar, sem nome nem código) para melhorar o corretor;
@@ -659,8 +928,10 @@ function loadHist(){
   snap();if(S.view==='menu'||S.view==='area')render();
 }
 
+/* nas perguntas com frase completa, o último passo mostra como começar a frase (vem do campo frase, não da ajuda) */
+const passos=q=>(q.ajuda||[]).concat(q.frase&&q.frase.comeco?['Começa a tua resposta assim: «'+q.frase.comeco+'…»']:[]);
 function helpHTML(q,i,a,done){
-  const steps=q.ajuda||[];if(!steps.length)return '';
+  const steps=passos(q);if(!steps.length)return '';
   const n=Math.min(a.help||0,steps.length);
   const shown=steps.slice(0,n).map((s,k)=>`<li><b>Passo ${k+1}.</b> ${esc(s)}</li>`).join('');
   const more=!done&&n<steps.length;
@@ -681,8 +952,10 @@ function qHTML(q,i,st){
   else if(q.t==='ligar'){const ops=opcoesLigar(q),lig=done?Object.fromEntries(q.pares.map((p,r)=>[r,p[1]])):(a.lig||{}),mal=a.mal||[],todos=q.pares.every((_,r)=>lig[r]!==undefined);
     body=`<div class="lig">${q.pares.map((p,r)=>`<div class="par ${!done&&mal.includes(r)?'mal':''}"><span>${esc(p[0])}</span><div class="ch">${ops.map(o=>`<button class="opt ${lig[r]===o?'sel':''} ${done&&lig[r]===o?'good':''}" data-lig="${i}:${r}" data-v="${esc(o)}" aria-pressed="${lig[r]===o}" ${done?'disabled':''}>${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>${done?'':`<div class="acoes"><button class="big" data-ligok="${i}" ${todos?'':'disabled'}>Verificar</button></div>`}`}
   /* hora: teclado normal (o teclado só de números não tem "h" nem ":"), sem correção automática */
+  /* frase completa: sem maiúscula automática do teclado, para ser a criança a pô-la */
+  else if((q.t==='num'||q.t==='hora')&&q.frase)body=`<form class="row" data-f="${i}"><input class="frase" id="in-${st.id}-${i}" aria-labelledby="qt-${i}" inputmode="text" autocapitalize="off" enterkeyhint="done" placeholder="Escreve uma frase completa." ${done?'disabled':''} value="${esc(a.val||'')}" autocomplete="off"><button class="big" ${done?'disabled':''}>Verificar</button></form>`;
   else if(q.t==='num'||q.t==='hora')body=`<form class="row" data-f="${i}"><input id="in-${st.id}-${i}" aria-labelledby="qt-${i}" inputmode="${q.t==='num'?'decimal':'text'}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${q.t==='hora'?'ex: 15h20':'?'}" ${done?'disabled':''} value="${esc(a.val||'')}" autocomplete="off"><span class="unit">${esc(q.unit||'')}</span><button class="big" ${done?'disabled':''}>Verificar</button></form>`;
-  else body=`<form data-f="${i}"><textarea id="in-${st.id}-${i}" aria-labelledby="qt-${i}" placeholder="Escreve aqui a tua resposta com uma frase completa." ${done?'disabled':''}>${esc(a.val||'')}</textarea><div class="row" style="margin-top:8px"><button class="big" ${done?'disabled':''}>Verificar</button></div></form>`;
+  else body=`<form data-f="${i}"><textarea id="in-${st.id}-${i}" aria-labelledby="qt-${i}" ${q.frase?'autocapitalize="off" ':''}placeholder="Escreve aqui a tua resposta com uma frase completa." ${done?'disabled':''}>${esc(a.val||'')}</textarea><div class="row" style="margin-top:8px"><button class="big" ${done?'disabled':''}>Verificar</button></div></form>`;
   const ptsTxt=done?`<span class="pts" aria-hidden="true">${'★'.repeat(a.pts)}</span>`:'';
   /* acabada: verde se a última resposta foi a certa, moldura neutra se a resposta certa teve de ser mostrada */
   const ouvir='speechSynthesis' in window?`<button class="ouvirq${lendo===i?' on':''}" type="button" data-say="${i}" aria-label="Ouvir a pergunta ${i+1}" aria-pressed="${lendo===i}">${ALTIF}</button>`:'';
@@ -709,7 +982,7 @@ function renderStory(){
   document.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rec,a=rec(st,i);a.sel=[];a.msg='';snap();renderKeep(i)});
   document.querySelectorAll('[data-lig]').forEach(b=>b.onclick=()=>{const [i,r]=b.dataset.lig.split(':').map(Number),a=rec(st,i);a.lig={...(a.lig||{}),[r]:b.dataset.v};a.mal=(a.mal||[]).filter(x=>x!==r);snap();renderKeep(i)});
   document.querySelectorAll('[data-ligok]').forEach(b=>b.onclick=()=>checkLig(st,+b.dataset.ligok));
-  document.querySelectorAll('[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=+f.dataset.f;const v=$(`#in-${st.id}-${i}`).value;st.qs[i].t==='txt'?checkTxt(st,i,v):checkVal(st,i,v)});
+  document.querySelectorAll('[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=+f.dataset.f;const v=$(`#in-${st.id}-${i}`).value;checkEsc(st,i,v)});
   document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;const a=rec(st,i);a.help=(a.help||0)+1;snap();renderKeep(i,'help')});
 }
 
@@ -718,8 +991,8 @@ function rec(st,i){S.ans[st.id]=S.ans[st.id]||{};return S.ans[st.id][i]=S.ans[st
 /* cada resposta dada fica guardada por ordem (na escolha múltipla, a opção escolhida), para a página dos pais */
 function tenta(st,i,a,certa){const q=st.qs[i];(a.tent=a.tent||[]).push(q.t==='mc'?q.o[certa?q.a:a.wrong[a.wrong.length-1]]:String(a.val??''))}
 function right(st,i,extra,parcial){const a=rec(st,i);tenta(st,i,a,true);a.tries++;a.done=true;a.pts=a.tries===1?2:a.tries===2?1:0;if(a.help&&a.pts>1)a.pts=1;a.msg=a.pts?(extra||pick(PRAISE)+nm()+'!'):(parcial?extra:'É essa a resposta certa.')+' Para a próxima já sabes!';a.msgc='ok';fecha(st);snap();renderKeep(i)}
-function wrong(st,i,m){const a=rec(st,i);tenta(st,i,a,false);a.tries++;if(a.tries>=3){a.done=true;a.pts=0;a.msg=(st.qs[i].t==='txt'?'Uma boa resposta seria: ':'A resposta certa é: ')+answerText(st.qs[i])+(st.qs[i].t==='txt'?'':'.')+' Para a próxima já sabes!';a.msgc='no'}else{a.msg=m||pick(RETRY);a.msgc='no'}fecha(st);snap();renderKeep(i)}
-function answerText(q){return q.t==='ordenar'?q.o.join(' → '):q.t==='ligar'?q.pares.map(p=>p[0]+': '+p[1]).join('; '):q.t==='txt'?q.model:q.t==='mc'?q.o[q.a]:q.t==='hora'?q.a.replace(':','h'):(/euro/.test(q.unit||'')&&!Number.isInteger(q.a)?q.a.toFixed(2):String(q.a)).replace('.',',')+' '+(q.unit||'')}
+function wrong(st,i,m){const a=rec(st,i);tenta(st,i,a,false);a.tries++;if(a.tries>=3){a.done=true;a.pts=0;const q=st.qs[i];a.msg=(q.model?'Uma boa resposta seria: ':'A resposta certa é: ')+answerText(q)+(q.model?'':'.')+' Para a próxima já sabes!';a.msgc='no'}else{a.msg=m||pick(RETRY);a.msgc='no'}fecha(st);snap();renderKeep(i)}
+function answerText(q){return q.t==='ordenar'?q.o.join(' → '):q.t==='ligar'?q.pares.map(p=>p[0]+': '+p[1]).join('; '):q.model?q.model:q.t==='mc'?q.o[q.a]:q.t==='hora'?q.a.replace(':','h'):(/euro/.test(q.unit||'')&&!Number.isInteger(q.a)?q.a.toFixed(2):String(q.a)).replace('.',',')+' '+(q.unit||'')}
 function renderKeep(i,how){const y=scrollY,tx=$('.reader .txt'),t=tx?tx.scrollTop:0,ae=document.activeElement,fid=ae&&ae!==document.body?ae.id:'';
   renderStory();scrollTo(0,y);const nt=$('.reader .txt');if(nt)nt.scrollTop=t;moreCue(); /* mantém o sítio do texto que a criança estava a ler */
   if(i<0){const f=fid&&document.getElementById(fid);if(f)f.focus({preventScroll:true});return}
@@ -785,35 +1058,11 @@ function checkLig(st,i){const q=st.qs[i],a=rec(st,i),lig=a.lig||{};a.val=q.pares
   const n=q.pares.length-a.mal.length;a.lig=Object.fromEntries(Object.entries(lig).filter(([r])=>!a.mal.includes(+r)));
   return wrong(st,i,`Tens ${n} de ${q.pares.length} certas. Muda as que ficaram vazias.`)}
 function checkMC(st,i,k){const q=st.qs[i];const a=rec(st,i);if(k===q.a)return right(st,i);a.wrong.push(k);wrong(st,i)}
-/* Se a criança escreve a conta ("6 x 7 = 42", "24 = 4 x 6", "6 semanas são 42 dias", "17h30 + 1h15 dá 18h45"), conta o lado do "=" (ou "dá", "deu", "são", "fica") que não tem conta */
-const lastPart=t=>{const p=String(t).split(/=|\b(?:d[aá]|deu|s[aã]o|ficam?|d[aã]o)(?=\s|$)|igual a/i).filter(x=>/\d/.test(x));if(p.length<2)return String(t);
-  const op=/\d\s*(?:x|×|\*|\+|-|−|:|\/|mais|menos|vezes|a dividir por|dividido por)\s*\d/i;return [...p].reverse().find(x=>!op.test(x))||p[p.length-1]};
-const semAcentos=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function parseNum(v,unit){let s=semAcentos(lastPart(v));
-  if(/euro/.test(unit||'')){ /* 1 euro e 55 cêntimos, 1€55, 1 e 55, 155 cêntimos */
-    const m=s.match(/(\d+)\s*(?:€|euros?)\s*(?:e\s*)?(\d{1,2})\s*cent/)||s.match(/(\d+)\s*€\s*(\d{2})\b/)||s.match(/^\s*(\d+)\s*(?:euros?\s*)?e\s+(\d{1,2})\s*$/);
-    if(m)return +m[1]+m[2]/100;const c=s.match(/^\D*(\d+)\s*cent/);if(c)return c[1]/100}
-  s=s.replace(/(\d)[ .](?=\d{3}(?!\d))/g,'$1').replace(',','.'); /* 3 500 e 3.500 são 3500 */
-  const m=s.match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN}
-function parseHora(v){const s=semAcentos(lastPart(v));if(/meio[\s-]*dia/.test(s))return 12*60;
-  /* "10 menos um quarto", "um quarto para as 10", "10 menos 5", "5 para as 10" */
-  const q=s.match(/(\d{1,2})\s*(?:h|horas?)?\s*menos\s+(um\s+quarto|\d{1,2})/)||s.match(/(um\s+quarto|\d{1,2})\s*(?:minutos?\s*)?para\s+as\s+(\d{1,2})/);
-  if(q){const h=/menos/.test(q[0])?+q[1]:+q[2],m=/quarto/.test(q[0])?15:+(/menos/.test(q[0])?q[2]:q[1]);return (h*60-m+1440)%1440}
-  const m=s.match(/(\d{1,2})\s*(?:horas?\s*e?|h\s*e\b|h|:|\.|e)?\s*(\d{1,2})?/);if(!m)return null;
-  const min=m[2]!==undefined?+m[2]:/e\s+meia/.test(s)?30:/e\s+um\s+quarto/.test(s)?15:0;return (+m[1])*60+min}
-function checkVal(st,i,v){
-  const q=st.qs[i];const a=rec(st,i);a.val=v;
-  if(!String(v).trim()){a.msg='Escreve a tua resposta primeiro.';a.msgc='wait';return renderKeep(i)}
-  if(q.t==='num'){const n=parseNum(v,q.unit);if(isNaN(n)){a.msg='Escreve o número com algarismos, por exemplo 24.';a.msgc='wait';return renderKeep(i)}return Math.abs(n-q.a)<0.001?right(st,i):wrong(st,i)}
-  const h=parseHora(v),[H,M]=q.a.split(':').map(Number);if(h===null){a.msg='Escreve a hora assim: 15h20.';a.msgc='wait';return renderKeep(i)}return h===H*60+M?right(st,i):wrong(st,i,pick(RETRY))
-}
-
-function checkTxt(st,i,v){
-  const q=st.qs[i];const a=rec(st,i);a.val=v;
-  if(v.trim().split(/\s+/).length<3){a.msg='Escreve uma frase completa, com mais palavras.';a.msgc='wait';return renderKeep(i)}
-  const r=gradeText(q,v);
-  return r.certo?right(st,i,r.feedback||pick(PRAISE),r.parcial):wrong(st,i,r.feedback||pick(RETRY));
-}
+/* perguntas de escrever (texto, número e horas): corrige() decide; "espera" pede para corrigir sem gastar tentativa */
+function checkEsc(st,i,v){const q=st.qs[i],a=rec(st,i);a.val=v;const r=corrige(q,v,a.frag,nomesDe(st));
+  if(r.estado==='espera'){if(r.fragmento)a.frag=1;a.msg=r.feedback;a.msgc='wait';return renderKeep(i)}
+  if(r.estado==='errado')return wrong(st,i,r.feedback||pick(RETRY));
+  return right(st,i,q.t==='txt'?r.feedback||pick(PRAISE):undefined,r.estado==='parcial')}
 
 const OUVIR='Ouvir<span class="lg"> a história</span>';
 const ALTIF='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
@@ -865,7 +1114,7 @@ function renderDone(){
   if(stars>=2&&!reduz()){const d=$('#dn');const cs=['#ff7a1a','#ffd23f','#1f9d55','#1d6fb8','#e63946'];for(let k=0;k<40;k++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cs[k%5];c.style.animationDelay=(Math.random()*0.8)+'s';d.append(c)}}
 }
 
-function start(){try{const p=JSON.parse(localStorage.getItem('lep-v1')||'null');if(p){S.name=p.name||'';S.best=p.best||{};S.ans=p.ans&&typeof p.ans==='object'?p.ans:{};S.last=p.last||null}}catch(e){}
+function start(){try{const p=JSON.parse(localStorage.getItem('lep-v1')||'null');if(p){S.name=maiusc(p.name||'');S.best=p.best||{};S.ans=p.ans&&typeof p.ans==='object'?p.ans:{};S.last=p.last||null}}catch(e){}
   $('#app').innerHTML='<p style="font-weight:800">A carregar as histórias…</p>';
   fetch('stories.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{STORIES=Array.isArray(d)?d:[];render();loadHist();sincroniza();enviaRever()}).catch(()=>{$('#app').innerHTML='<p style="font-weight:800">Não consegui carregar as histórias. Tenta recarregar a página.</p>'});
 }

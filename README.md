@@ -11,7 +11,8 @@ Jogo de leitura, problemas de matemática e estudo do meio para o 3.º ano. A cr
 - `img/`: ilustrações de cada história.
 - O progresso e os resultados ficam guardados no browser de cada computador. Na página "Para os pais" dá para guardar uma cópia do progresso num ficheiro e recuperá-la noutro aparelho.
 - `manifest.json`, `sw.js` e `icons/`: a app pode ser instalada no ecrã principal e funciona sem internet.
-- Gravação online opcional no Supabase, com um código da família: o progresso junta-se em todos os aparelhos com o mesmo código. A base de dados está em `supabase/progresso.sql`.
+- Respostas em frase completa: nas perguntas de escrever, a criança responde com sujeito e verbo, maiúscula e ponto final ("A Maria comprou 24 cromos."). A app diz o que falta sem gastar tentativa da primeira vez.
+- Gravação online opcional no Supabase, com um código da família: o progresso junta-se em todos os aparelhos com o mesmo código. A base de dados está em `supabase/progresso.sql`. Entrar com email (código de 6 algarismos) está em `supabase/conta.sql`, ainda desligado.
 
 ## Níveis
 
@@ -42,4 +43,4 @@ python3 -m http.server 8000
 
 e abrir http://localhost:8000.
 
-Testes: `node tests/corretor.js`, `node tests/leitores.js`, `node tests/copia.js`, `python3 tests/estrutura.py`, `python3 tests/browser.py`, `python3 tests/nuvem.py` e `python3 tests/pwa.py`.
+Testes: `node tests/corretor.js`, `node tests/leitores.js`, `node tests/copia.js`, `python3 tests/estrutura.py`, `python3 tests/browser.py`, `python3 tests/nuvem.py`, `python3 tests/conta.py`, `python3 tests/treino.py` e `python3 tests/pwa.py`.

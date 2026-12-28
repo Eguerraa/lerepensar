@@ -1,5 +1,5 @@
 # Valida o stories.json e as ilustrações. Uso: python3 tests/estrutura.py
-import json, os, re, subprocess, sys
+import unicodedata, json, os, re, subprocess, sys
 raiz = os.path.join(os.path.dirname(__file__), "..")
 st = json.load(open(os.path.join(raiz, "stories.json")))
 erros = []
@@ -46,6 +46,24 @@ for s in st:
             for x in q.get("erros", []):
                 if not x.get("palavras") or not x.get("pista"): e(f"{w}: erro sem palavras ou pista")
         else: e(f"{w}: tipo {t} desconhecido")
+        # frase completa (2026-12-28): começo, verbos, e o modelo em frase
+        fr = q.get("frase")
+        if fr is not None:
+            if t not in ("txt", "num", "hora"): e(f"{w}: frase só nas perguntas de escrever")
+            if not (isinstance(fr.get("comeco"), str) and fr["comeco"].strip()): e(f"{w}: frase sem comeco")
+            if not (isinstance(fr.get("verbos"), list) and fr["verbos"] and all(isinstance(x, str) and x for x in fr["verbos"])): e(f"{w}: frase sem verbos")
+            if "sujeitos" in fr and not (isinstance(fr["sujeitos"], list) and all(isinstance(x, str) and x for x in fr["sujeitos"])): e(f"{w}: sujeitos inválidos")
+            if set(fr) - {"comeco", "verbos", "sujeitos"}: e(f"{w}: frase com campos desconhecidos")
+            frases = [q.get("model", "")] + q.get("exemplos", [])
+            if not q.get("model"): e(f"{w}: com frase precisa de model")
+            for x in frases:
+                if x and not (x[0].isupper() and re.search(r"[.!?]$", x)): e(f"{w}: modelo ou exemplo sem maiúscula ou ponto: {x}")
+            # uma palavra de um conceito que está na pergunta ou no começo aparece em todas as respostas
+            daq = set(re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFD", (q["q"] + " " + fr.get("comeco", "")).lower()).encode("ascii", "ignore").decode()).split())
+            for c in q.get("conceitos", []):
+                for pal in c.get("palavras", []):
+                    if " " not in pal.strip() and pal.strip() in daq: e(f"{w}: a palavra «{pal}» do conceito «{c.get('nome')}» está na pergunta ou no começo")
+        elif t in ("num", "hora") and "model" in q: e(f"{w}: model sem frase")
     if s["qs"] and s["qs"][-1]["t"] != "txt" and s["id"] not in ("cromos",): e(f"{i}: não acaba numa pergunta escrita")
 for f in sorted(os.listdir(os.path.join(raiz, "img"))):
     p = os.path.join(raiz, "img", f)

@@ -7,7 +7,7 @@ URL = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000/"
 raiz = os.path.join(os.path.dirname(__file__), "..")
 st = json.load(open(os.path.join(raiz, "stories.json")))
 html = open(os.path.join(raiz, "index.html")).read()
-NURL = re.search(r"const NUVEM=\{url:'([^']*)',chave:'([^']*)'\}", html)
+NURL = re.search(r"const NUVEM=\{url:'([^']*)',chave:'([^']*)'", html)
 assert NURL and NURL.group(1), "NUVEM sem url no index.html"
 loja, estado, chaves = {}, {"falhar": False, "pedidos": 0, "segura": False}, set()
 pendentes = []  # gravações retidas, para simular uma gravação lenta
@@ -28,6 +28,7 @@ def rpc(route, request):
     if fn == "lep_contestar": revisao.append(corpo); return resp(True)
     return route.fulfill(status=404, body="{}")
 def resposta(q):
+    if "frase" in q: return q["model"]  # resposta em frase completa
     if q["t"] == "hora": return q["a"].replace(":", "h")
     if q["t"] == "num": return str(q["a"]).replace(".", ",") + " " + q.get("unit", "")
     return q["model"]
@@ -51,6 +52,8 @@ def joga(pg, s, errada=None):
 falhas, erros = 0, []
 def ok(c, m):
     global falhas; falhas += not c; print("OK   " if c else "FALHA", m)
+def abre(pg):  # "Mais opções" na página dos pais (o código da família está lá dentro desde 2026-12-28)
+    if not pg.evaluate("document.querySelector('#mais').open"): pg.click("#mais summary")
 def espera(cond, pg, ms=5000):
     for _ in range(ms // 100):
         if cond(): return True
@@ -69,7 +72,7 @@ with sync_playwright() as p:
     res = [{"historia": lv1[0]["id"], "titulo": "T", "disciplina": "portugues", "nivel": 1, "nome": "Rita", "pontos": 6, "max": 6, "quando": 1766400000000, "estrelas": 3, "respostas": []}]
     pa.evaluate("([p, r]) => { localStorage.setItem('lep-v1', JSON.stringify(p)); localStorage.setItem('lep-resultados', JSON.stringify(r)) }",
                 [{"name": "Rita", "best": {lv1[0]["id"]: 3}, "ans": {}}, res])
-    pa.reload(wait_until="networkidle"); pa.click("#pais")
+    pa.reload(wait_until="networkidle"); pa.click("#pais"); abre(pa)
     ok(estado["pedidos"] == 0, "sem código, a app não fala com o Supabase")
     ok(pa.is_visible("#nv-criar") and pa.is_visible("#nv-tenho"), "página dos pais com Criar um código e Já tenho um código")
     pa.click("#nv-criar"); pa.wait_for_function("document.querySelector('#nvmsg').textContent.includes('Código criado')")
@@ -78,7 +81,7 @@ with sync_playwright() as p:
     ok(dados and dados["estrelas"] == {lv1[0]["id"]: 3} and len(dados["resultados"]) == 1 and dados["nome"] == "Rita", "o progresso de A ficou online")
     ok(chaves == {NURL.group(2)}, "os pedidos levam a chave publicável")
     # aparelho B, vazio, liga-se com o código
-    pb.goto(URL, wait_until="networkidle"); pb.evaluate("localStorage.clear()"); pb.reload(wait_until="networkidle"); pb.click("#pais")
+    pb.goto(URL, wait_until="networkidle"); pb.evaluate("localStorage.clear()"); pb.reload(wait_until="networkidle"); pb.click("#pais"); abre(pb)
     pb.click("#nv-tenho"); pb.fill("#nv-cod", "ABC"); pb.click("#nv-form button")
     ok("não está certo" in pb.inner_text("#nvmsg"), "código mal escrito é recusado")
     pb.fill("#nv-cod", "2222-2222-2222-2222"); pb.click("#nv-form button")
@@ -102,7 +105,7 @@ with sync_playwright() as p:
     pa.goto(URL, wait_until="networkidle"); pa.click("#pais")
     pa.wait_for_function("document.querySelector('#nvmsg').textContent.includes('Não consegui gravar')")
     # "Estava certa" sem internet: conta logo como certa e a resposta fica guardada para enviar
-    joga(pa, lv1[4], errada="não sei bem mas foi assim"); pa.goto(URL, wait_until="networkidle"); pa.click("#pais")
+    joga(pa, lv1[4], errada="Eu não sei bem como foi."); pa.goto(URL, wait_until="networkidle"); pa.click("#pais")
     antes = pa.evaluate(f"JSON.parse(localStorage.getItem('lep-resultados')).filter(r => r.historia == '{lv1[4]['id']}').pop()")
     pa.click("button.certa >> nth=0"); pa.wait_for_selector("text=certa (corrigida por ti)")
     depois = pa.evaluate(f"JSON.parse(localStorage.getItem('lep-resultados')).filter(r => r.historia == '{lv1[4]['id']}').pop()")
@@ -114,7 +117,7 @@ with sync_playwright() as p:
     estado["falhar"] = False; pa.evaluate("dispatchEvent(new Event('online'))")
     pa.wait_for_function("document.querySelector('#nvmsg').textContent.includes('Última gravação')")
     ok(len(loja[hashlib.sha256(cod.replace("-", "").encode()).hexdigest()]["resultados"]) == 4, "quando a rede volta, grava o que faltava")
-    ok(espera(lambda: len(revisao) == 1, pa) and revisao[0]["resposta"] == "não sei bem mas foi assim" and revisao[0]["historia"] == lv1[4]["id"] and set(revisao[0]) == {"historia", "pergunta", "texto_pergunta", "resposta"},
+    ok(espera(lambda: len(revisao) == 1, pa) and revisao[0]["resposta"] == "Eu não sei bem como foi." and revisao[0]["historia"] == lv1[4]["id"] and set(revisao[0]) == {"historia", "pergunta", "texto_pergunta", "resposta"},
        "quando a rede volta, a resposta segue para rever, sem nome nem código")
     ok(pa.evaluate("JSON.parse(localStorage.getItem('lep-contestar')).length") == 0, "a fila de respostas para rever fica vazia")
     online = loja[hashlib.sha256(cod.replace("-", "").encode()).hexdigest()]
@@ -128,16 +131,16 @@ with sync_playwright() as p:
     loja[h] = {"app": "lerepensar", "nome": "<b>x</b>", "estrelas": {lv1[3]["id"]: 99, "__proto__": 3},
                "resultados": [{"historia": lv1[3]["id"], "quando": 1766400009000, "estrelas": 99, "titulo": "<img src=x onerror=window.mau=1>",
                                "respostas": [{"pergunta": "<img src=x onerror=window.mau=1>", "resposta": "<script>window.mau=1</script>", "certa": False, "tentadas": ["<img src=x onerror=window.mau=1>"]}]}]}
-    pa.click("#mais summary"); pa.click("#nv-agora"); pa.wait_for_function("document.querySelector('#nvmsg').textContent.includes('Última gravação')"); pa.wait_for_timeout(300)
+    abre(pa); pa.click("#nv-agora"); pa.wait_for_function("document.querySelector('#nvmsg').textContent.includes('Última gravação')"); pa.wait_for_timeout(300)
     ok(not pa.evaluate("window.mau") and pa.evaluate("document.querySelectorAll('.pais img, .pais script').length") == 0, "dados online com HTML não correm na página")
     ok(pa.evaluate("JSON.parse(localStorage.getItem('lep-v1')).best")[lv1[3]["id"]] == 3 and pa.evaluate("JSON.parse(localStorage.getItem('lep-v1')).name") == "Rita", "estrelas limitadas a 3 e o nome do aparelho fica")
     # desligar em B, apagar em A
-    pb.goto(URL, wait_until="networkidle"); pb.click("#pais"); pb.click("#mais summary"); pb.click("#nv-desligar")
+    pb.goto(URL, wait_until="networkidle"); pb.click("#pais"); abre(pb); pb.click("#nv-desligar")
     pb.wait_for_selector("#nv-criar"); ok(pb.evaluate("localStorage.getItem('lep-nuvem')") is None and h in loja, "desligar em B tira o código de B e não apaga nada online")
     # apagar com uma gravação a meio: a gravação acaba depois e não pode voltar a criar o que se apagou (erro visto no site)
     estado["segura"] = True; pa.goto(URL, wait_until="networkidle"); pa.click("#pais")
     ok(espera(lambda: len(pendentes) > 0, pa), "gravação lenta a meio")
-    pa.click("#mais summary"); pa.click("#nv-apagar"); pa.wait_for_timeout(300)
+    abre(pa); pa.click("#nv-apagar"); pa.wait_for_timeout(300)
     estado["segura"] = False
     for r, hh, d in pendentes: loja[hh] = d; r.fulfill(status=200, content_type="application/json", body=json.dumps("2026-12-22T10:00:00+00:00"))
     pendentes.clear(); pa.wait_for_selector("#nv-criar"); pa.wait_for_timeout(500)
