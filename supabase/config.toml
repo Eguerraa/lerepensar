@@ -1,0 +1,20 @@
+# Definições da entrada com email no projeto online. Só estão aqui as que a app precisa; o resto (SMTP incluído) fica como está no painel.
+# Ver o que muda: supabase config diff --remote=wibgxwnkinwhtxjyuwlp --agent no
+# Aplicar:        supabase config push --remote=wibgxwnkinwhtxjyuwlp --yes --agent no
+project_id = "lerepensar"
+
+[auth]
+site_url = "https://eguerraa.github.io/lerepensar/"
+
+[auth.email]
+otp_length = 6
+
+# primeira entrada de um email novo
+[auth.email.template.confirmation]
+subject = "O teu código do Ler e pensar"
+content_path = "./supabase/templates/codigo.html"
+
+# entradas seguintes
+[auth.email.template.magic_link]
+subject = "O teu código do Ler e pensar"
+content_path = "./supabase/templates/codigo.html"
