@@ -28209,7 +28209,7 @@
   "cromos",
   3,
   "A Maria comprou vinte e quatro cromos.",
-  "espera"
+  "certo"
  ],
  [
   "treino",
@@ -46318,5 +46318,38 @@
   6,
   "Vão plantar morangos em 12 quadrados.",
   "fragmento"
- ]
+ ],
+ ["poema", 6, "O caracol, fez que: ele sorriu e passeou devagarinho.", "fragmento"],
+ ["poema", 6, "O caracol fez que: sorriu e passeou devagarinho.", "fragmento"],
+ ["poema", 6, "O caracol fez que ele sorriu e passeou.", "fragmento"],
+ ["poema", 6, "O caracol fez que sorriu e passeou.", "fragmento"],
+ ["poema", 6, "O caracol fez sorriu e passeou devagarinho.", "fragmento"],
+ ["poema", 6, "O caracol fez: sorriu e passeou devagarinho.", "fragmento"],
+ ["poema", 6, "O caracol fez ele sorriu e passeou.", "fragmento"],
+ ["poema", 6, "Eu li que: o caracol sorriu e passeou.", "fragmento"],
+ ["poema", 6, "O caracol, sorriu e passeou devagarinho.", "espera"],
+ ["poema", 6, "O caracol sorriu e passeou devagarinho.", "certo"],
+ ["poema", 6, "O caracol fez duas coisas: sorriu e passeou devagarinho.", "certo"],
+ ["poema", 6, "O que o caracol fez foi sorrir e passear.", "certo"],
+ ["poema", 6, "O caracol, contente, sorriu e passeou devagarinho.", "certo"],
+ ["poema", 6, "A seguir, o caracol sorriu e passeou.", "certo"],
+ ["poema", 6, "O caracol fez que sim com a cabeça, sorriu e passeou.", "certo"],
+ ["bd", 4, "Nesta banda desenhada falavam 3 personagens.", "certo"],
+ ["bd", 4, "Nesta banda desenhada falam três personagens.", "certo"],
+ ["bd", 4, "Nesta banda desenhada falavam três personagens.", "certo"],
+ ["bd", 4, "Três personagens falam nesta banda desenhada.", "certo"],
+ ["bd", 4, "três personagens falam nesta banda desenhada.", "pontuacao"],
+ ["bd", 4, "Nesta banda desenhada falam quatro personagens.", "errado"],
+ ["bd", 4, "Três personagens.", "fragmento"],
+ ["avo", 2, "O avô tem setenta e dois anos.", "certo"],
+ ["avo", 2, "O avô tem setenta anos.", "errado"],
+ ["panquecas", 2, "A receita precisa de duzentos gramas de farinha.", "certo"],
+ ["abelhas", 2, "Duas abelhas têm doze patas.", "certo"],
+ ["abelhas", 2, "Duas abelhas têm seis patas.", "errado"],
+ ["precisa", 2, "Foram regados dois vasos.", "certo"],
+ ["inverno", 2, "O coração do ouriço bate cento e setenta vezes a menos.", "certo"],
+ ["cromos", 3, "A Maria comprou alguns cromos.", "espera"],
+ ["panquecas", 5, "Para fazer 16 panquecas, vou usar três ovos.", "errado"],
+ ["panquecas", 5, "Para fazer dezasseis panquecas, vou usar quatro ovos.", "certo"],
+ ["panquecas", 5, "para fazer 16 panquecas, vou usar quatro ovos.", "pontuacao"]
 ]

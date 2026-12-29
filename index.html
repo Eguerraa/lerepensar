@@ -501,7 +501,16 @@ function nomesDe(st){if(!st)return [];if(NOMES.has(st))return NOMES.get(st);
   for(const m of txt.matchAll(/(\p{Ll}[\p{L}-]*[\s,]+)(\p{Lu}\p{Ll}{2,})/gu))meio.add(m[2]);
   for(const m of txt.matchAll(/(?<![\p{L}])(\p{Ll}\p{Ll}{2,})(?![\p{L}])/gu))min.add(semAcentos(m[1]));
   const r=[...meio].filter(n=>!min.has(semAcentos(n))&&!NAO_NOME.has(n));NOMES.set(st,r);return r}
-function fraseFalta(q,v,nomes){
+/* construções que não existem em português, mesmo com sujeito, verbo e as ideias certas (pedido do Emanuel, 2026-12-29):
+   "O caracol fez que: ele sorriu", "O caracol fez sorriu", "Eu li que: …". "Fez duas coisas: …" e "fez que sim" estão certas. */
+function malConstruida(t){const s=semAcentos(t),f='\\b(fez|faz|fizeram|fazem|fiz|fazia|faziam)';
+  let m=s.match(new RegExp(f+'\\s*:?\\s*que\\b(?!\\s+(sim|nao)\\b)'));
+  if(m&&!/\bque\b/.test(s.slice(0,m.index)))return 'Depois de «'+m[1]+'» não se escreve «que». Diz logo a ação.';
+  m=s.match(new RegExp(f+'\\s*:?\\s+(?:(?:ele|ela|eles|elas)\\s+)?([a-z]{2,}(?:ou|eu|iu)|riu|viu|deu|leu)\\b'));
+  if(m&&!NAO_VERBO.has(m[2]))return 'Tira «'+m[1]+'» e diz logo a ação.';
+  if(/\bque\s*:/.test(s))return 'Depois de «que» não se põem dois pontos.';
+  return ''}
+function fraseFalta(q,v,nomes,escrita){
   const f=q.frase;if(!f)return null;
   const orig=String(v).trim().replace(/(\d)\.?[ªº]/g,'$1'),ow=orig.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[],nw=ow.map(semAcentos),ows=orig.match(/[\p{L}\p{N}]+/gu)||[];
   const comeco=' Começa assim: «'+f.comeco+'…»',frag=m=>({tipo:'fragmento',msg:m+comeco});
@@ -515,6 +524,7 @@ function fraseFalta(q,v,nomes){
   const demonstr=(o,i)=>DETERM.has(o)&&!(/^(esta|este)$/.test(o)&&(i>0||PREPOS.has(nw[i+1]||'')||CONTR.has(nw[i+1]||'')||/^(sempre|muito|tao|ja|sem|com|a|o)$/.test(nw[i+1]||'')));
   const vs=ow.map((o,i)=>(eVerbo(o,nw[i],lista)&&!demonstr(o,i)&&!(i>0&&DETERM.has(ow[i-1])&&!(ow[i-1]==='cada'||(/^(um|uma)$/.test(ow[i-1])&&ow[i-2]==='cada'))&&!/^[A-Z]$/.test(ows[i-1])&&!VERBO_ACENTO.has(o)))||(nw[i]==='da'&&i>0&&/^\d/.test(nw[i-1])&&/^\d/.test(nw[i+1]||''))?i:-1).filter(i=>i>=0);
   if(!vs.length)return frag('Escreve uma frase completa: falta o verbo, a ação.');
+  const mal=malConstruida(orig);if(mal)return frag(mal);
   const suj=(f.sujeitos||[]).map(x=>semAcentos(x));
   /* o sujeito procura-se na oração principal: antes de "porque", "pois" ou "que" ("Leva um chapéu porque vamos estar ao sol." não tem sujeito),
      ou depois da vírgula de um começo como "Para saber," ou "No verão," */
@@ -542,7 +552,7 @@ function fraseFalta(q,v,nomes){
     return /^\d/.test(nw[j]||'')?parseFloat(nw[j].replace(',','.')):NaN};
   const plural=i=>/(m|ao)$/.test(nw[i])||['há','havia','houve'].includes(ow[i]);
   const quantidade=vs.some(i=>{const x=numDepois(i);if(isNaN(x))return false;
-      if(UNAC(ow[i],nw[i])||/^(foram|eram|sao|estavam|estao|estiveram|falam|falaram|vivem|viviam|moram|cabem)$/.test(nw[i]))return plural(i)||x<2; /* "Sobram 6 rebuçados.", "Falta 1 euro."; "Saiu 4 dias depois." não */
+      if(UNAC(ow[i],nw[i])||/^(foram|eram|sao|estavam|estao|estiveram|falam|falavam|falaram|vivem|viviam|viveram|moram|moravam|moraram|cabem|cabiam)$/.test(nw[i]))return plural(i)||x<2; /* "Sobram 6 rebuçados.", "Falta 1 euro."; "Saiu 4 dias depois." não */
       if(nw[i+1]==='se'&&plural(i))return true; /* "Formaram-se 7 equipas." */
       return ['foram','foi','são','é'].includes(ow[i])&&/(ado|ados|ada|adas|ido|idos|ida|idas)$/.test(nw[i+1]||'')})|| /* "Foram regados 2 vasos." */
     /* "Pode-se tirar a cortiça muitas vezes." */
@@ -566,7 +576,11 @@ function fraseFalta(q,v,nomes){
     (vs[0]<corte(0)&&['foi','foram','é','são','era','eram'].includes(ow[vs[0]])&&/^(o|a|os|as)$/.test(ow[vs[0]+1]||'')&&nw.slice(vs[0]+2).some(x=>x==='que'||x==='quem'));
   if(!ok)return frag('Falta dizer quem, o sujeito da frase.');
   /* maiúscula e ponto: pede para corrigir, sem gastar tentativa */
-  const c=orig.replace(/^[\s«"“'(\-–—]+/,'')[0]||'',mai=/\d/.test(c)||(c!==c.toLowerCase()),pto=/[.!?…]["»”')\]]*$/.test(orig);
+  /* "O caracol, sorriu…": entre o sujeito e o verbo não há vírgula (só quando a vírgula vem logo antes do verbo; "A seguir, foi…" e "A semana passada, choveu…" não contam) */
+  const mv=orig.match(/^(?:os?|as?)\s+((?:[\p{L}-]+\s+)?[\p{L}-]+)\s*,/iu),kv=mv?(mv[0].match(/[\p{L}\p{N}]+/gu)||[]).length:0;
+  if(kv&&vs.includes(kv)&&vs[0]===kv&&!/(ar|er|ir)$|\b(vez|vezes|dia|dias|noite|tarde|manha|semana|mes|ano|passad[oa]|fim|final|principio|inicio)\b/.test(semAcentos(mv[1])))
+    return{tipo:'pontuacao',msg:'Tira a vírgula antes de «'+ow[kv]+'». Não se separa quem faz a ação do verbo.'};
+  const c=(escrita||orig).trim().replace(/^[\s«"“'(\-–—]+/,'')[0]||'',mai=/\d/.test(c)||(c!==c.toLowerCase()),pto=/[.!?…]["»”')\]]*$/.test(orig);
   /* nomes próprios da história escritos com minúscula ("o tomás"); a primeira palavra já foi vista acima */
   const semMai=[...new Set((nomes||[]).filter(n=>ows.some((o,i)=>i>0&&o===o.toLowerCase()&&semAcentos(o)===semAcentos(n))))];
   if(!mai||!pto||semMai.length){const p=[!mai&&'começa com letra maiúscula',!pto&&'acaba com ponto final'].filter(Boolean).join(' e ');
@@ -589,14 +603,48 @@ function ultimaOk(q,s){const o=semAcentos(s).split(/,|\be\b|\bmas\b|\bpor isso\b
   return !w.some(x=>x.length>=3&&eVerbo(x,x,[])&&!lista.some(k=>matchTok(x,k)))}
 /* corrige uma resposta escrita; jaFrag: a criança já recebeu o aviso de frase incompleta nesta pergunta.
    estado: espera (não conta tentativa), certo, parcial ou errado */
-function corrige(q,v,jaFrag,nomes){
+const UNID={zero:0,um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,catorze:14,quatorze:14,quinze:15,dezasseis:16,dezaseis:16,dezassete:17,dezasete:17,dezoito:18,dezanove:19},
+  DEZ={vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90},
+  CEM={cem:100,cento:100,duzentos:200,duzentas:200,trezentos:300,trezentas:300,quatrocentos:400,quatrocentas:400,quinhentos:500,quinhentas:500,seiscentos:600,seiscentas:600,setecentos:700,setecentas:700,oitocentos:800,oitocentas:800,novecentos:900,novecentas:900};
+/* passa os números por extenso a algarismos ("vinte e quatro" → 24, "mil e duzentos" → 1200), só quando a resposta não tem algarismos (ou com misto).
+   "um" e "uma" sozinhos são quase sempre artigos: só contam se a resposta certa for 1 */
+function numExtenso(t,certa,misto){t=String(t).normalize('NFC');if(!misto&&/\d/.test(t))return t;
+  const ps=[...t.matchAll(/\p{L}+/gu)].map(m=>({p:semAcentos(m[0]),i:m.index,f:m.index+m[0].length}));
+  const tem=(o,p)=>!!p&&Object.prototype.hasOwnProperty.call(o,p.p),liga=k=>ps[k]&&ps[k].p==='e'?k+1:-1,junto=k=>ps[k]&&!t.slice(ps[k-1].f,ps[k].i).trim();
+  /* lê um número até 999 a partir da palavra k: [valor, palavra seguinte] */
+  const ate999=k=>{let n=0,w=k;
+    if(tem(CEM,ps[w])){n=CEM[ps[w].p];w++;const s=liga(w);if(s<0||!junto(w)||!junto(s)||!(tem(DEZ,ps[s])||tem(UNID,ps[s])))return[n,w];w=s}
+    if(tem(DEZ,ps[w])){n+=DEZ[ps[w].p];w++;const s=liga(w);if(s>0&&junto(w)&&junto(s)&&tem(UNID,ps[s])&&UNID[ps[s].p]<10&&UNID[ps[s].p]>0)return[n+UNID[ps[s].p],s+1];return[n,w]}
+    if(tem(UNID,ps[w]))return[n+UNID[ps[w].p],w+1];
+    return null};
+  let r='',fim=0,k=0;
+  while(k<ps.length){const a=ps[k].p==='mil'?[1,k]:ate999(k);if(!a){k++;continue}
+    let [n,w]=a;
+    if(ps[w]&&ps[w].p==='mil'&&(w===k||junto(w))){n*=1000;w++;const s=liga(w)>0?w+1:w,b=ps[s]&&junto(w)&&(s===w||junto(s))?ate999(s):null;if(b){n+=b[0];w=b[1]}}
+    if(!(w===k+1&&/^(um|uma)$/.test(ps[k].p)&&certa!==1)){r+=t.slice(fim,ps[k].i)+n;fim=ps[w-1].f}
+    k=w}
+  return r+t.slice(fim)}
+/* 3 → "três"; fem: "duas", "vinte e duas" (até 100) */
+function porExtenso(n,fem){const U='zero um dois três quatro cinco seis sete oito nove dez onze doze treze catorze quinze dezasseis dezassete dezoito dezanove'.split(' '),D='vinte trinta quarenta cinquenta sessenta setenta oitenta noventa'.split(' ');
+  const w=n===100?'cem':n<20?U[n]:D[Math.floor(n/10)-2]+(n%10?' e '+U[n%10]:'');return fem?w.replace(/um$/,'uma').replace(/dois$/,'duas'):w}
+/* chamada de atenção (pedido do Emanuel, 2026-12-29): a resposta com algarismos está certa, mas numa frase o número escreve-se por extenso.
+   Só em Português e Estudo do Meio, com números inteiros até 100; datas ("6 de agosto") e km/h ficam com algarismos */
+function avisoNumero(area,q,v){const u=q.unit||'';
+  if(area==='matematica'||q.t!=='num'||!Number.isInteger(q.a)||q.a<1||q.a>100||/^de |km/.test(u)||!new RegExp('(^|[^\\d,])'+q.a+'(?![\\d,]\\d|\\d)').test(v))return '';
+  return 'Atenção: numa frase, escreve o número por extenso: «'+porExtenso(q.a,/^(?!dias)\p{L}+as$|^(vezes|personagens)$/u.test(u))+(u?' '+(q.a===1?u.replace(/s$/,''):u):'')+'».'}
+function corrige(q,v,jaFrag,nomes){const r=corrigeUma(q,v,jaFrag,nomes);if(q.t!=='num'||r.estado==='certo'||!/\d/.test(v||''))return r;
+  /* algarismos e extenso na mesma frase: "Para fazer 16 panquecas, vou usar quatro ovos." */
+  const m=numExtenso(v,q.a,true);if(m===String(v).normalize('NFC'))return r;const r2=corrigeUma(q,m,jaFrag,nomes,v);return r2.estado==='certo'?r2:r}
+function corrigeUma(q,v,jaFrag,nomes,original){
   v=String(v||'');if(!v.trim())return{estado:'espera',feedback:'Escreve a tua resposta primeiro.'};
-  const f=fraseFalta(q,v,nomes);
+  /* números por extenso: "falam três personagens" corrige-se como "falam 3 personagens" (a maiúscula vê-se no que a criança escreveu) */
+  const escrita=original||v;if(q.t==='num')v=numExtenso(v,q.a);
+  const f=fraseFalta(q,v,nomes,escrita);
   if(f){if(f.tipo==='pontuacao')return{estado:'espera',feedback:f.msg};return jaFrag?{estado:'errado',feedback:f.msg}:{estado:'espera',feedback:f.msg,fragmento:true}}
   if(q.t==='num'){const s=parteResposta(q,v);let n=parseNum(s,q.unit);
     /* "A cobra não tem patas.", "nenhuma", "zero" */
     if(isNaN(n)&&/\b(nao|nenhum|nenhuma|zero)\b/.test(semAcentos(s)))n=0;
-    if(isNaN(n))return{estado:'espera',feedback:'Escreve o número com algarismos, por exemplo 24.'};
+    if(isNaN(n))return{estado:'espera',feedback:'Falta o número na tua resposta.'};
     /* o resultado também pode ser o último número da frase: "Nasceram 5 pintainhos e 4 cachorrinhos, 9 ao todo." */
     const ult=ultimaOk(q,s)?parseNum((s.match(/\d+(?:[ .]\d{3})*(?:,\d+)?(?:\s*€)?\D*$/)||[''])[0],q.unit):NaN; /* "9, 7 equipas" são dois números */
     /* "14 dias, que são 2 semanas": os dois números dizem o mesmo */
@@ -993,7 +1041,7 @@ function rec(st,i){S.ans[st.id]=S.ans[st.id]||{};return S.ans[st.id][i]=S.ans[st
 /* certa à terceira tentativa (0 pontos): sem parabéns */
 /* cada resposta dada fica guardada por ordem (na escolha múltipla, a opção escolhida), para a página dos pais */
 function tenta(st,i,a,certa){const q=st.qs[i];(a.tent=a.tent||[]).push(q.t==='mc'?q.o[certa?q.a:a.wrong[a.wrong.length-1]]:String(a.val??''))}
-function right(st,i,extra,parcial){const a=rec(st,i);tenta(st,i,a,true);a.tries++;a.done=true;a.pts=a.tries===1?2:a.tries===2?1:0;if(a.help&&a.pts>1)a.pts=1;a.msg=a.pts?(extra||pick(PRAISE)+nm()+'!'):(parcial?extra:'É essa a resposta certa.')+' Para a próxima já sabes!';a.msgc='ok';fecha(st);snap();renderKeep(i)}
+function right(st,i,extra,parcial,aviso){const a=rec(st,i);tenta(st,i,a,true);a.tries++;a.done=true;a.pts=a.tries===1?2:a.tries===2?1:0;if(a.help&&a.pts>1)a.pts=1;a.msg=a.pts?(extra||pick(PRAISE)+nm()+'!'):(parcial?extra:'É essa a resposta certa.')+' Para a próxima já sabes!';if(aviso)a.msg+=' '+aviso;a.msgc='ok';fecha(st);snap();renderKeep(i)}
 function wrong(st,i,m){const a=rec(st,i);tenta(st,i,a,false);a.tries++;if(a.tries>=3){a.done=true;a.pts=0;const q=st.qs[i];a.msg=(q.model?'Uma boa resposta seria: ':'A resposta certa é: ')+answerText(q)+(q.model?'':'.')+' Para a próxima já sabes!';a.msgc='no'}else{a.msg=m||pick(RETRY);a.msgc='no'}fecha(st);snap();renderKeep(i)}
 function answerText(q){return q.t==='ordenar'?q.o.join(' → '):q.t==='ligar'?q.pares.map(p=>p[0]+': '+p[1]).join('; '):q.model?q.model:q.t==='mc'?q.o[q.a]:q.t==='hora'?q.a.replace(':','h'):(/euro/.test(q.unit||'')&&!Number.isInteger(q.a)?q.a.toFixed(2):String(q.a)).replace('.',',')+' '+(q.unit||'')}
 function renderKeep(i,how){const y=scrollY,tx=$('.reader .txt'),t=tx?tx.scrollTop:0,ae=document.activeElement,fid=ae&&ae!==document.body?ae.id:'';
@@ -1065,7 +1113,7 @@ function checkMC(st,i,k){const q=st.qs[i];const a=rec(st,i);if(k===q.a)return ri
 function checkEsc(st,i,v){const q=st.qs[i],a=rec(st,i);a.val=v;const r=corrige(q,v,a.frag,nomesDe(st));
   if(r.estado==='espera'){if(r.fragmento)a.frag=1;a.msg=r.feedback;a.msgc='wait';return renderKeep(i)}
   if(r.estado==='errado')return wrong(st,i,r.feedback||pick(RETRY));
-  return right(st,i,q.t==='txt'?r.feedback||pick(PRAISE):undefined,r.estado==='parcial')}
+  right(st,i,q.t==='txt'?r.feedback||pick(PRAISE):undefined,r.estado==='parcial',avisoNumero(st.area,q,v))}
 
 const OUVIR='Ouvir<span class="lg"> a história</span>';
 const ALTIF='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';

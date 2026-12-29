@@ -208,7 +208,7 @@
     "unit": "dias",
     "ajuda": [
      "Lê o segundo parágrafo.",
-     "A primeira frase diz quantos dias passaram. Escreve esse número com algarismos."
+     "A primeira frase diz quantos dias passaram. Procura lá esse número."
     ],
     "frase": {
      "comeco": "As alfaces estavam cheias de buracos",
@@ -225,7 +225,7 @@
       "alfaces"
      ]
     },
-    "model": "As alfaces estavam cheias de buracos 3 dias depois."
+    "model": "As alfaces estavam cheias de buracos três dias depois."
    },
    {
     "t": "mc",
@@ -383,7 +383,7 @@
       "Leonor"
      ]
     },
-    "model": "A Leonor vai fazer 9 anos."
+    "model": "A Leonor vai fazer nove anos."
    },
    {
     "t": "mc",
@@ -767,7 +767,7 @@
       "poema"
      ]
     },
-    "model": "O poema tem 12 versos ao todo."
+    "model": "O poema tem doze versos ao todo."
    },
    {
     "t": "mc",
@@ -973,7 +973,8 @@
       "têm",
       "tem",
       "existem",
-      "falou"
+      "falou",
+      "falavam"
      ],
      "sujeitos": [
       "personagens",
@@ -981,7 +982,7 @@
       "crianças"
      ]
     },
-    "model": "Nesta banda desenhada falam 3 personagens."
+    "model": "Nesta banda desenhada falam três personagens."
    },
    {
     "t": "mc",
@@ -1222,7 +1223,7 @@
     "unit": "conchas",
     "ajuda": [
      "Procura a palavra \"conchas\" no postal.",
-     "O número está escrito por extenso, antes de \"conchas\". Escreve-o com algarismos."
+     "O número está escrito por extenso, antes de \"conchas\"."
     ],
     "frase": {
      "comeco": "O Simão apanhou",
@@ -1240,7 +1241,7 @@
       "Simão"
      ]
     },
-    "model": "O Simão apanhou 3 conchas para o Diogo."
+    "model": "O Simão apanhou três conchas para o Diogo."
    },
    {
     "t": "mc",
@@ -1736,7 +1737,7 @@
       "abelhas"
      ]
     },
-    "model": "Duas abelhas têm 12 patas ao todo."
+    "model": "Duas abelhas têm doze patas ao todo."
    },
    {
     "t": "mc",
@@ -1898,7 +1899,7 @@
       "receita"
      ]
     },
-    "model": "A receita leva 2 ovos."
+    "model": "A receita leva dois ovos."
    },
    {
     "t": "num",
@@ -1985,7 +1986,7 @@
       "receita"
      ]
     },
-    "model": "Para fazer 16 panquecas, vou usar 4 ovos."
+    "model": "Para fazer 16 panquecas, vou usar quatro ovos."
    },
    {
     "t": "txt",
@@ -2146,7 +2147,7 @@
      ],
      "sujeitos": []
     },
-    "model": "Na parede apareceram 3 sombras de animais."
+    "model": "Na parede apareceram três sombras de animais."
    },
    {
     "t": "mc",
@@ -2370,7 +2371,7 @@
       "Matilde"
      ]
     },
-    "model": "A Matilde quer passar 14 dias com o avô."
+    "model": "A Matilde quer passar catorze dias com o avô."
    },
    {
     "t": "txt",
@@ -2710,7 +2711,7 @@
     "unit": "anos",
     "ajuda": [
      "Lê a segunda frase do texto.",
-     "A idade está escrita por extenso. Escreve-a com algarismos: primeiro as dezenas, depois as unidades."
+     "A idade está escrita por extenso. Procura-a no texto."
     ],
     "frase": {
      "comeco": "O avô tem",
@@ -2728,7 +2729,7 @@
       "Lourenço"
      ]
     },
-    "model": "O avô tem 72 anos."
+    "model": "O avô tem setenta e dois anos."
    },
    {
     "t": "mc",
@@ -3203,7 +3204,7 @@
       "jogador"
      ]
     },
-    "model": "Para ganhar, tenho de atirar a pedra pelo menos 8 vezes."
+    "model": "Para ganhar, tenho de atirar a pedra pelo menos oito vezes."
    },
    {
     "t": "mc",
@@ -3700,7 +3701,7 @@
       "tartaruga"
      ]
     },
-    "model": "A tartaruga esteve 42 dias no centro de recuperação."
+    "model": "A tartaruga esteve quarenta e dois dias no centro de recuperação."
    },
    {
     "t": "txt",
@@ -4260,7 +4261,7 @@
       "ingredientes"
      ]
     },
-    "model": "Para a panela foram 4 ingredientes."
+    "model": "Para a panela foram quatro ingredientes."
    },
    {
     "t": "mc",
@@ -4526,7 +4527,7 @@
       "pastor"
      ]
     },
-    "model": "O pastor gritou em 3 dias diferentes."
+    "model": "O pastor gritou em três dias diferentes."
    },
    {
     "t": "mc",
@@ -12887,7 +12888,7 @@
       "coisas"
      ]
     },
-    "model": "Dentro da caixa havia 4 coisas diferentes."
+    "model": "Dentro da caixa havia quatro coisas diferentes."
    },
    {
     "t": "mc",
@@ -13188,7 +13189,7 @@
      ],
      "sujeitos": []
     },
-    "model": "No segundo parágrafo aparecem 5 revestimentos diferentes."
+    "model": "No segundo parágrafo aparecem cinco revestimentos diferentes."
    },
    {
     "t": "mc",
@@ -13473,7 +13474,7 @@
     "ajuda": [
      "Procura a palavra \"cobra\" no texto.",
      "Lê a frase que vem a seguir. O que diz sobre as patas?",
-     "Responde com um número escrito em algarismos."
+     "Responde com uma frase que diga o número."
     ],
     "frase": {
      "comeco": "A cobra tem",
@@ -13758,7 +13759,7 @@
       "tomateiro"
      ]
     },
-    "model": "O tomateiro vai ter 4 tomates ao todo."
+    "model": "O tomateiro vai ter quatro tomates ao todo."
    },
    {
     "t": "txt",
@@ -14038,7 +14039,7 @@
       "adulto"
      ]
     },
-    "model": "Um adulto tem 12 dentes a mais do que uma criança."
+    "model": "Um adulto tem doze dentes a mais do que uma criança."
    },
    {
     "t": "mc",
@@ -14517,7 +14518,7 @@
       "Miguel"
      ]
     },
-    "model": "O Miguel viu animais em 4 sítios diferentes."
+    "model": "O Miguel viu animais em quatro sítios diferentes."
    },
    {
     "t": "mc",
@@ -14782,7 +14783,7 @@
       "animais"
      ]
     },
-    "model": "Na sala de espera estavam 3 animais domésticos."
+    "model": "Na sala de espera estavam três animais domésticos."
    },
    {
     "t": "mc",
@@ -15057,7 +15058,7 @@
       "Filipa"
      ]
     },
-    "model": "A Filipa apanhou 13 folhas ao todo."
+    "model": "A Filipa apanhou treze folhas ao todo."
    },
    {
     "t": "mc",
@@ -15653,7 +15654,7 @@
       "Marta"
      ]
     },
-    "model": "Depois de correr, a Marta contou 13 batimentos a mais."
+    "model": "Depois de correr, a Marta contou treze batimentos a mais."
    },
    {
     "t": "mc",
@@ -16105,7 +16106,7 @@
       "raiz"
      ]
     },
-    "model": "A raiz saiu 4 dias depois de pôr os feijões nos copos."
+    "model": "A raiz saiu quatro dias depois de pôr os feijões nos copos."
    },
    {
     "t": "mc",
@@ -16146,7 +16147,7 @@
       "folhas"
      ]
     },
-    "model": "As folhas apareceram 3 dias depois de sair a raiz."
+    "model": "As folhas apareceram três dias depois de sair a raiz."
    },
    {
     "t": "mc",
@@ -16400,7 +16401,7 @@
       "mãe"
      ]
     },
-    "model": "A Mariana e a mãe esperaram 14 dias."
+    "model": "A Mariana e a mãe esperaram catorze dias."
    },
    {
     "t": "num",
@@ -16426,7 +16427,7 @@
       "vasos"
      ]
     },
-    "model": "Foram regados 2 vasos."
+    "model": "Foram regados dois vasos."
    },
    {
     "t": "mc",
@@ -16706,7 +16707,7 @@
       "Rafael"
      ]
     },
-    "model": "Ao pequeno-almoço, o Rafael comeu alimentos de 3 grupos diferentes."
+    "model": "Ao pequeno-almoço, o Rafael comeu alimentos de três grupos diferentes."
    },
    {
     "t": "mc",
@@ -16938,7 +16939,7 @@
       "Bernardo"
      ]
     },
-    "model": "Nessa noite, o Bernardo dormiu 8 horas."
+    "model": "Nessa noite, o Bernardo dormiu oito horas."
    },
    {
     "t": "num",
@@ -16964,7 +16965,7 @@
       "Bernardo"
      ]
     },
-    "model": "Nessa noite, faltaram ao Bernardo 2 horas de sono."
+    "model": "Nessa noite, faltaram ao Bernardo duas horas de sono."
    },
    {
     "t": "mc",
@@ -17226,7 +17227,7 @@
       "Xavier"
      ]
     },
-    "model": "Até saírem as borboletas, passaram 6 semanas."
+    "model": "Até saírem as borboletas, passaram seis semanas."
    },
    {
     "t": "mc",
@@ -17583,7 +17584,7 @@
       "alimentos"
      ]
     },
-    "model": "Esses alimentos são de 6 partes diferentes da planta."
+    "model": "Esses alimentos são de seis partes diferentes da planta."
    },
    {
     "t": "mc",
@@ -18329,7 +18330,7 @@
      ],
      "sujeitos": []
     },
-    "model": "Ao todo, nasceram 9 bebés."
+    "model": "Ao todo, nasceram nove bebés."
    },
    {
     "t": "mc",
@@ -18819,7 +18820,7 @@
      ],
      "sujeitos": []
     },
-    "model": "Entre as duas visitas, passaram 3 meses."
+    "model": "Entre as duas visitas, passaram três meses."
    },
    {
     "t": "mc",
@@ -19244,7 +19245,7 @@
      ],
      "sujeitos": []
     },
-    "model": "Ao pé da janela, saíram 26 bolhinhas a mais do que à sombra."
+    "model": "Ao pé da janela, saíram vinte e seis bolhinhas a mais do que à sombra."
    },
    {
     "t": "mc",
@@ -19507,7 +19508,7 @@
       "tio"
      ]
     },
-    "model": "O tio usou água ou gelo em 2 acidentes."
+    "model": "O tio usou água ou gelo em dois acidentes."
    },
    {
     "t": "mc",
@@ -20082,7 +20083,7 @@
       "linces"
      ]
     },
-    "model": "Numa semana, os três linces comem 21 coelhos-bravos."
+    "model": "Numa semana, os três linces comem vinte e um coelhos-bravos."
    },
    {
     "t": "mc",
@@ -20379,7 +20380,7 @@
      ],
      "sujeitos": []
     },
-    "model": "Desde que a professora fechou o saco, passaram 5 horas."
+    "model": "Desde que a professora fechou o saco, passaram cinco horas."
    },
    {
     "t": "mc",
@@ -20688,7 +20689,7 @@
       "turma"
      ]
     },
-    "model": "Nessa poça, a turma contou 24 animais ao todo."
+    "model": "Nessa poça, a turma contou vinte e quatro animais ao todo."
    },
    {
     "t": "mc",
