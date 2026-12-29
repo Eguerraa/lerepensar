@@ -258,6 +258,41 @@ dialog.ver .row{justify-content:flex-end;margin-top:10px}
   .done .row button{width:100%}}
 </style>
 <div id="sr" class="sr" role="status" aria-live="polite"></div>
+<style>
+/* fichas para imprimir: página de escolha (.fichas) e a folha (#papel), que só aparece ao imprimir */
+.fichas .hs{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:2px 16px}
+.fichas label.op{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 0;cursor:pointer;font-weight:700;line-height:1.4}
+.fichas label.op small{display:block;font-weight:400;color:var(--soft);font-size:15px}
+.fichas label.op input{flex:0 0 24px;width:24px;height:24px;margin:0;accent-color:var(--c-btn)}
+.fichas summary{list-style:none;gap:8px}.fichas summary::-webkit-details-marker{display:none}.fichas summary::before{content:"";border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}.fichas details[open]>summary::before{transform:rotate(90deg)}
+.fichas summary b{color:var(--c-txt);font-weight:800;margin-left:8px}
+.fichas .imprimir{position:sticky;bottom:12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--card);border:2px solid var(--field);border-radius:22px;padding:12px 16px}
+.fichas .imprimir p{flex:1 1 200px;margin:0;font-weight:800}.fichas .imprimir button:disabled{opacity:.45;cursor:default}
+#papel{display:none}
+@media print{
+  @page{size:A4;margin:14mm 16mm}
+  html[data-view=fichas]{color-scheme:light}
+  html[data-view=fichas] body{background:#fff;color:#000;overflow:visible}
+  html[data-view=fichas] body>*:not(#papel){display:none!important}
+  html[data-view=fichas] #papel{display:block;font-size:13pt;line-height:1.5}
+  #papel .folha+.folha{break-before:page}
+  #papel .cab{display:flex;gap:8mm;font-size:12pt;margin-bottom:6mm}.cab span{border-bottom:1px solid #555;flex:1}.cab span:last-child{flex:0 0 50mm}
+  #papel h2{font-size:24pt;margin:0 0 3mm}
+  #papel .fig{display:block;width:100mm;height:auto;margin:0 auto 4mm;break-inside:avoid}
+  #papel .tx p{margin:0 0 3mm;white-space:pre-line;orphans:3;widows:3}
+  #papel .per{break-inside:avoid;margin-top:7mm}
+  #papel .per h3{font:700 13pt/1.4 Nunito,sans-serif;margin:0 0 2.5mm;break-after:avoid}
+  #papel .per ul{list-style:none;margin:0;padding:0}#papel .per li{display:flex;gap:3mm;margin:2.5mm 0;align-items:flex-start}
+  #papel .qd{flex:0 0 5.5mm;height:5.5mm;border:1.2px solid #000;border-radius:1mm;margin-top:.6mm}#papel .qd.n{flex-basis:8mm;height:8mm;margin-top:-.6mm}
+  #papel .linha{height:10mm;border-bottom:1px solid #777}
+  #papel .contas{height:30mm;border:1px dashed #888;border-radius:2mm;padding:1mm 2.5mm;font-size:10pt;color:#444;margin-bottom:1mm}
+  #papel .par2{display:grid;grid-template-columns:auto 45mm auto;justify-content:start;row-gap:3mm}
+  #papel .par2 div{display:flex;flex-direction:column;justify-content:space-around;gap:3mm}
+  #papel .par2 span::after{content:" •"}#papel .par2 div:last-child span::after{content:none}#papel .par2 div:last-child span::before{content:"• "}#papel .par2 div:first-child{text-align:right}
+  #papel .sol h3{font:700 13pt/1.4 Nunito,sans-serif;margin:5mm 0 1mm;break-after:avoid}#papel .sol ol{margin:0;padding-left:8mm;font-size:11pt}#papel .sol li{break-inside:avoid}
+}
+</style>
+<div id="papel" aria-hidden="true"></div>
 
 <script>
 {
@@ -710,15 +745,15 @@ function render(){
   $('#tot').textContent=total();
   /* a voz pára quando se sai da história */
   if(S.view!=='story'&&'speechSynthesis' in window){if(speechSynthesis.speaking)speechSynthesis.cancel();lendo=fala=null}
-  if(S.view==='story')renderStory();else if(S.view==='done')renderDone();else if(S.view==='area'&&S.area)renderArea();else if(S.view==='pais')renderPais();else{S.view='menu';renderMenu()}
+  if(S.view==='story')renderStory();else if(S.view==='done')renderDone();else if(S.view==='area'&&S.area)renderArea();else if(S.view==='pais')renderPais();else if(S.view==='fichas')renderFichas();else{S.view='menu';renderMenu()}
   const st=storyById(S.sid),de=document.documentElement;
-  de.dataset.view=S.view;if(S.view!=='story')de.style.scrollPaddingTop='';
+  de.dataset.view=S.view;if(S.view!=='fichas')$('#papel').textContent='';if(S.view!=='story')de.style.scrollPaddingTop='';
   /* a cor da disciplina acompanha a criança: o menu fica com o laranja da marca */
-  document.body.dataset.cor=S.view==='menu'||S.view==='pais'?'':S.view==='area'?S.area:areaOf(st||{});
+  document.body.dataset.cor=S.view==='menu'||S.view==='pais'||S.view==='fichas'?'':S.view==='area'?S.area:areaOf(st||{});
   /* título do separador, foco no título do ecrã novo (leitor de ecrã) e histórico do browser:
      o botão voltar do browser e o gesto de voltar do tablet mudam de ecrã em vez de fechar a aplicação */
   const key=S.view+'|'+(S.area||'')+'|'+(S.view==='story'||S.view==='done'?S.sid:'');
-  document.title=(S.view==='story'&&st?st.title:S.view==='done'?'Resultado':S.view==='area'?areaById(S.area).name:S.view==='pais'?'Para os pais':'Início')+' · Ler e pensar';
+  document.title=(S.view==='story'&&st?st.title:S.view==='done'?'Resultado':S.view==='area'?areaById(S.area).name:S.view==='pais'?'Para os pais':S.view==='fichas'?'Imprimir fichas':'Início')+' · Ler e pensar';
   if(key!==lastView){if(lastView!==null){const h=$('#titulo');if(h)h.focus({preventScroll:true})}
     if(!popping){const h={v:S.view,a:S.area,s:S.sid};if(lastView===null||S.view==='done')history.replaceState(h,'');else history.pushState(h,'')}
     lastView=key}
@@ -751,6 +786,64 @@ function renderArea(){
     return `<section class="lv ${ok?'':'locked'}"><div class="lvh"><h2>${ok?'':'<span class="cad" aria-hidden="true"></span>'}Nível ${n} · ${esc(lvName(n))}</h2><p>${ok?esc(L?L.txt:'Histórias extra.'):'Ainda está fechado. Para abrir, ganha 2 estrelas em cada história do nível '+esc(lvName(n-1))+'. <b>Já tens '+feitas+' de '+prev.length+'</b>'}</p></div><div class="grid">${l.filter(s=>(s.lv||4)===n).map(st=>{const b=S.best[st.id]||0;return `<button class="st" data-go="${esc(st.id)}" ${ok?'':'disabled'}><div class="pic"><img src="img/${esc(st.img||'capa')}.svg" alt="" width="640" height="400" loading="lazy">${ok&&meio(st.id)?`<span class="ameio">A meio: ${nFeitas(st)} de ${st.qs.length}</span>`:''}</div><div class="b"><span class="tag ${tagClass(st)}">${esc(st.kind)}</span><h3>${esc(st.title)}</h3><div class="stars" aria-hidden="true"><i>${'★'.repeat(b)}</i>${'★'.repeat(3-b)}</div><span class="sr">${b} de 3 estrelas${ok?'':', ainda fechada'}</span></div></button>`}).join('')}</div></section>`}).join('')}`;
   $('#menu').onclick=()=>{S.view='menu';snap();render();scrollTo(0,0)};
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openStory(b.dataset.go));
+}
+
+/* Fichas para imprimir (pedido do Emanuel, 2026-12-29): os pais escolhem as histórias e a forma de responder.
+   misto: como no site; escolha: só cruzes, ordenar e ligar (as de número e horas ganham opções geradas, as de texto saem);
+   escrita: só linhas (as de escolha passam a linhas, menos as que não se percebem sem ver as opções). Nada fica guardado. */
+const ficha={ids:new Set(),modo:'misto',img:true,sol:true,aberta:'portugues'};
+const semOpcoes=q=>q.o.includes('Verdadeiro')||/(…|\.\.\.)["”»]?$|\bdest[ae]s\b|ordem certa (do que|para)|Que pergunta te ajuda/i.test(q.q);
+/* três respostas para uma pergunta de número ou de horas: a certa e duas erradas parecidas, uma delas do texto se houver; sempre as mesmas */
+function geraOpcoes(st,q){const h=semente(st.id+q.q),vizinhos=(a,s)=>[[a+s,a+2*s],[a-s,a+s],[a-2*s,a-s]][h%3].concat(a+s,a+2*s,a+3*s);
+  let certas=q.model,mau;
+  if(q.t==='hora'){const [H,M]=q.a.split(':').map(Number),a=H*60+M,f=m=>Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');
+    mau=vizinhos(a,[15,30,60][h%7%3]).filter(m=>m>0&&m<1440).map(m=>q.model.replace(f(a),f(m)))}
+  else{const a=q.a,u=q.unit||'',int=Number.isInteger(a),fem=/^(?!dias)\p{L}+as$|^(vezes|personagens)$/u.test(u);
+    const s=!int?0.1:/^de /.test(u)?1:a>=100&&a%100===0?100:a>=30&&a%10===0?10:a>12&&a<1000?2:1;
+    const num=(n,ext)=>ext&&n<=100?porExtenso(n,fem):int?String(n):n.toFixed(2).replace('.',',');
+    const noTexto=int?[...numExtenso(st.text.join(' '),0,true).matchAll(/(?<![\d,.h:])\d+(?![\d,.h:]*\d|h|:)/g)].map(m=>+m[0]).filter(n=>n!==a&&n>=2&&n>=a/3&&n<=a*3&&!(/^de /.test(u)&&n>30)):[];
+    const nums=[...(noTexto.length?[noTexto[h%noTexto.length]]:[]),...vizinhos(a,s)].map(n=>int?n:Math.round(n*100)/100).filter(n=>n!==a&&(int?n>=2:n>0));
+    /* troca o número no modelo; se não estiver lá uma só vez, ou se mudar o plural (0 e 1), a opção é só o número e a unidade */
+    const acha=x=>new RegExp('(?<![\\p{L}\\d,])'+x+'(?![\\p{L}\\d]|,\\d)','giu'),ext=!acha(num(a)).test(q.model),re=acha(num(a,ext));
+    if(a>1&&(q.model.match(re)||[]).length===1||!int&&(q.model.match(re)||[]).length===1)mau=nums.map(n=>{const x=q.model.replace(re,num(n,ext));return x[0].toUpperCase()+x.slice(1)});
+    else{const c=n=>(n+' '+(a===1&&n!==1?u+'s':u)).trim();certas=c(a);mau=nums.map(c)}}
+  mau=[...new Set(mau)].filter(x=>x!==certas).slice(0,2);const l=[certas,...mau],k=h%3;[l[0],l[k]]=[l[k],l[0]];return{o:l,a:k}}
+/* as perguntas de uma história para a ficha: {tipo: 'opcoes'|'linhas'|'ordenar'|'ligar', q, o, a} */
+function perguntasFicha(st,modo){return st.qs.map((q,i)=>{
+    if(q.t==='ordenar')return modo==='escrita'?null:{tipo:'ordenar',q,o:baralha(q.o.length,st.id+i)};
+    if(q.t==='ligar')return modo==='escrita'?null:{tipo:'ligar',q,o:opcoesLigar(q)};
+    if(q.t==='mc')return modo!=='escrita'?{tipo:'opcoes',q,o:q.o,a:q.a}:semOpcoes(q)?null:{tipo:'linhas',q,certa:q.o[q.a]};
+    if(modo==='escolha')return q.t==='txt'?null:{tipo:'opcoes',q,...geraOpcoes(st,q)};
+    return{tipo:'linhas',q,certa:q.model}}).filter(Boolean)}
+function papelHTML(){const sts=STORIES.filter(s=>ficha.ids.has(s.id)),linhas=n=>'<div class="linha"></div>'.repeat(n);
+  const per=(st,p,i)=>{const contas=areaOf(st)==='matematica'&&['num','hora'].includes(p.q.t)?'<div class="contas">Contas ou desenho</div>':'';
+    return `<div class="per"><h3>${i+1}. ${esc(p.q.q)}</h3>${contas}${p.tipo==='opcoes'?`<ul>${p.o.map(o=>`<li><i class="qd"></i><span>${esc(o)}</span></li>`).join('')}</ul>`:
+      p.tipo==='ordenar'?`<p>Escreve os números de 1 a ${p.o.length} nos quadrados.</p><ul>${p.o.map(k=>`<li><i class="qd n"></i><span>${esc(p.q.o[k])}</span></li>`).join('')}</ul>`:
+      p.tipo==='ligar'?`<div class="par2"><div>${p.q.pares.map(x=>`<span>${esc(x[0])}</span>`).join('')}</div><div></div><div>${p.o.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:
+      linhas(Math.min(5,Math.max(2,Math.ceil(p.certa.length/38))+(p.q.t==='txt'?1:0)))}</div>`};
+  const certa=p=>p.tipo==='opcoes'?p.o[p.a]:p.tipo==='ordenar'?p.q.o.map(o=>o.replace(/\.$/,'')).join(' → '):p.tipo==='ligar'?p.q.pares.map(x=>x[0]+' → '+x[1]).join('; '):p.certa;
+  return sts.map(st=>`<section class="folha"><div class="cab"><span>Nome:</span><span>Data:</span></div><h2>${esc(st.title)}</h2>${ficha.img?`<img class="fig" src="img/${esc(st.img||'capa')}.svg" alt="" width="640" height="400">`:''}<div class="tx">${st.text.map(x=>`<p>${esc(x)}</p>`).join('')}</div>${perguntasFicha(st,ficha.modo).map((p,i)=>per(st,p,i)).join('')}</section>`).join('')+
+    (ficha.sol&&sts.length?`<section class="folha sol"><h2>Soluções</h2>${sts.map(st=>`<h3>${esc(st.title)}</h3><ol>${perguntasFicha(st,ficha.modo).map(p=>`<li>${esc(certa(p))}</li>`).join('')}</ol>`).join('')}</section>`:'')}
+function renderFichas(){
+  const modo=(v,n,d)=>`<label class="op"><input type="radio" name="modo" value="${v}"${ficha.modo===v?' checked':''}><span>${n}<small>${d}</small></span></label>`;
+  $('#app').innerHTML=`<div class="areah"><button class="ghost" id="menu">Voltar</button><h2 id="titulo" tabindex="-1">Imprimir fichas</h2></div>
+  <div class="pais fichas">
+  <section><h3>1. Escolhe as histórias</h3>${AREAS.map(ar=>{const l=inArea(ar.id);return l.length?`<details data-ar="${ar.id}"${ficha.aberta===ar.id?' open':''}><summary>${esc(ar.name)}<b></b></summary>${[...new Set(l.map(s=>s.lv||4))].sort().map(n=>`<h4>Nível ${n} · ${esc(lvName(n))}</h4><ul class="hs">${l.filter(s=>(s.lv||4)===n).map(s=>`<li><label class="op"><input type="checkbox" value="${esc(s.id)}"${ficha.ids.has(s.id)?' checked':''}><span>${esc(s.title)}</span></label></li>`).join('')}</ul>`).join('')}</details>`:''}).join('')}</section>
+  <section><h3>2. Como quer que responda?</h3>${modo('misto','Misturado','Como no site: umas de escolha, outras para escrever.')}${modo('escolha','Escolha múltipla','Só pôr cruzes, ordenar e ligar.')}${modo('escrita','Respostas escritas','Todas com linhas para escrever.')}</section>
+  <section><h3>3. O que sai na folha</h3><label class="op"><input type="checkbox" id="f-img"${ficha.img?' checked':''}><span>Com a imagem da história<small>Algumas perguntas precisam dela, como as dos gráficos e dos relógios.</small></span></label><label class="op"><input type="checkbox" id="f-sol"${ficha.sol?' checked':''}><span>Com as soluções<small>Numa folha à parte, no fim.</small></span></label></section>
+  <div class="imprimir"><p id="f-n" role="status"></p><button class="big" id="f-ok">Imprimir</button></div>
+  </div>`;
+  const conta=()=>{const l=STORIES.filter(s=>ficha.ids.has(s.id)),n=l.reduce((t,s)=>t+perguntasFicha(s,ficha.modo).length,0);
+    $('#f-n').textContent=l.length?l.length+(l.length===1?' ficha, ':' fichas, ')+n+(n===1?' pergunta':' perguntas'):'Escolhe pelo menos uma história.';$('#f-ok').disabled=!l.length;
+    document.querySelectorAll('.fichas details').forEach(d=>{const k=d.querySelectorAll('input:checked').length;d.querySelector('summary b').textContent=k?k+(k===1?' escolhida':' escolhidas'):''});
+    $('#papel').innerHTML=papelHTML()};
+  $('.fichas').onchange=e=>{const i=e.target;if(i.name==='modo')ficha.modo=i.value;else if(i.id==='f-img')ficha.img=i.checked;else if(i.id==='f-sol')ficha.sol=i.checked;else if(i.checked)ficha.ids.add(i.value);else ficha.ids.delete(i.value);conta()};
+  document.querySelectorAll('.fichas details').forEach(d=>d.ontoggle=()=>{if(d.open)ficha.aberta=d.dataset.ar;else if(ficha.aberta===d.dataset.ar)ficha.aberta=''});
+  $('#menu').onclick=()=>{S.view='pais';render();scrollTo(0,0)};
+  /* espera pelas imagens, para não saírem em branco */
+  $('#f-ok').onclick=async()=>{const falta=[...document.querySelectorAll('#papel img')].filter(i=>!i.complete);if(!falta.length)return print(); /* no toque: o Safari pode travar uma impressão pedida mais tarde */
+    await Promise.race([Promise.all(falta.map(i=>i.decode().catch(()=>{}))),new Promise(ok=>setTimeout(ok,4000))]);print()};
+  conta();
 }
 
 /* página para os pais: os resultados que já ficam guardados neste browser (lep-resultados) */
@@ -792,11 +885,13 @@ function renderPais(){
   <p class="nota" id="copiamsg" role="status">${ultimaCopia()?'Última cópia feita neste aparelho: '+data(ultimaCopia())+'.':'Ainda não foi feita nenhuma cópia neste aparelho.'}</p>
   </details>
   </section>
+  <section><h3>Fichas para imprimir</h3><p>Escolhe histórias e imprime-as para fazer em papel.</p><p class="botoes"><button class="big" id="fichas">Escolher fichas</button></p></section>
   <section><h3>Resumo</h3><table><thead><tr><th>Disciplina</th><th>Histórias feitas</th><th>Estrelas</th><th>Nível aberto</th></tr></thead><tbody>${resumo}</tbody></table><p class="nota">${res.length} ${res.length===1?'história feita':'histórias feitas'} no total${res.length?', a última em '+data(res[0].quando):''}.</p></section>
   <section><h3>Onde precisou de ajuda</h3>${dif.length?`<p class="nota">Se a app disse que uma resposta estava errada e não estava, carrega em <b>Estava certa</b>. Passa a contar como certa e ajuda a melhorar a correção.</p><ul class="dif">${dif.map(({r,m})=>`<li><b>${esc(r.titulo||r.historia)}</b> <small>${est(r.estrelas||0)} · ${r.pontos} de ${r.max} pontos · ${data(r.quando)}${quem(r)}</small><ul class="qq">${m.map(({x,i})=>`<li><span class="pq">${esc(x.pergunta)}</span>${tent(x,r,i)}${meta(x)}</li>`).join('')}</ul></li>`).join('')}</ul>`:'<p class="nota">Ainda não há perguntas com erros ou ajuda.</p>'}</section>
   <section><h3>Respostas escritas</h3>${txt.length?`<ul class="dif">${txt.slice(0,20).map(({r,x,i})=>`<li><small>${esc(r.titulo||r.historia)} · ${data(r.quando)}${quem(r)}</small><br><span class="pq">${esc(x.pergunta)}</span>${tent(x,r,i)}${meta(x)}</li>`).join('')}</ul>`:'<p class="nota">Ainda não há respostas escritas.</p>'}</section>
   </div>`;
   $('#menu').onclick=()=>{S.view='menu';render();scrollTo(0,0)};
+  $('#fichas').onclick=()=>{S.view='fichas';render();scrollTo(0,0)};
   $('#guardar').onclick=guardaCopia;
   $('#mais').ontoggle=e=>{maisAberto=e.target.open};
   $('.pais').addEventListener('click',e=>{const b=e.target.closest('[data-certa]');if(b)estavaCerta(...b.dataset.certa.split('|'))});
